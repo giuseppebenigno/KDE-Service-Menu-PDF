@@ -1,0 +1,129 @@
+#
+# 	Part of servicemenu-pdf Version 0.3.5
+# 	Copyright (C) 2009 Giuseppe Benigno <giuseppe.benigno(at)egregorion.net>
+#
+# 	This program is free software: you can redistribute it and/or modify
+# 	it under the terms of the GNU General Public License as published by
+# 	the Free Software Foundation, either version 3 of the License, or
+# 	(at your option) any later version.
+#
+# 	This program is distributed in the hope that it will be useful,
+# 	but WITHOUT ANY WARRANTY; without even the implied warranty of
+# 	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# 	GNU General Public License for more details.
+#
+# 	You should have received a copy of the GNU General Public License
+# 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+[Desktop Entry]
+Version=1.0
+Encoding=UTF-8
+ServiceTypes=application/pdf,application/x-pdf
+Icon=gv
+TryExec=ghostscript_kmenu.sh
+Actions=optimize;_SEPARATOR_;png16m;png256;png16;pnggray;pngmono;pngalpha;_SEPARATOR_;jpeggray;jpeg;_SEPARATOR_;tiffg3;tiffg32d;tiffg4;
+Name=ghostscript service menu
+Name[gl]=Menu de ghostscript
+X-KDE-Submenu=Ghostscript
+
+[Desktop Action optimize]
+Icon=button_ok
+Name=Optimize document
+Name[it]=Ottimizza documento
+Name[gl]=Optimizar documento
+Exec=ghostscript_kmenu.sh en optimize "%f"
+Exec[it]=ghostscript_kmenu.sh it optimize "%f"
+
+################################################################################
+
+[Desktop Action png16m]
+Icon=image
+Name=Convert to png (full colors)
+Name[it]=Converti in png (full colors)
+Name[gl]=Converter em png (todas as cores)
+Exec=ghostscript_kmenu.sh en png16m "%f"
+Exec[it]=ghostscript_kmenu.sh it png16m "%f"
+
+[Desktop Action png256]
+Icon=image
+Name=Convert to png (256 colors)
+Name[it]=Converti in png (256 colors)
+Name[gl]=Converter em png (256 cores)
+Exec=ghostscript_kmenu.sh en png256 "%f"
+Exec[it]=ghostscript_kmenu.sh it png256 "%f"
+
+[Desktop Action png16]
+Icon=image
+Name=Convert to png (16 colors)
+Name[it]=Converti in png (16 colors)
+Name[gl]=Converter em png (16 cores)
+Exec=ghostscript_kmenu.sh en png16 "%f"
+Exec[it]=ghostscript_kmenu.sh it png16 "%f"
+
+[Desktop Action pnggray]
+Icon=image
+Name=Convert to png (gray tones)
+Name[it]=Converti in png (toni di grigio)
+Name[gl]=Converter em png (tons aborralhados)
+Exec=ghostscript_kmenu.sh en pnggray "%f"
+Exec[it]=ghostscript_kmenu.sh it pnggray "%f"
+
+[Desktop Action pngmono]
+Icon=image
+Name=Convert to png (black and white)
+Name[it]=Converti in png (bianco e nero)
+Name[gl]=Converter em png (branco e negro)
+Exec=ghostscript_kmenu.sh en pngmono "%f"
+Exec[it]=ghostscript_kmenu.sh it pngmono "%f"
+
+[Desktop Action pngalpha]
+Icon=image
+Name=Convert to png (transparency)
+Name[it]=Converti in png (con trasparenza)
+Name[gl]=Converter em png (com transparéncia)
+Exec=ghostscript_kmenu.sh en pngalpha "%f"
+Exec[it]=ghostscript_kmenu.sh it pngalpha "%f"
+
+################################################################################
+
+[Desktop Action jpeggray]
+Icon=image
+Name=Convert to jpeg (gray tones)
+Name[it]=Converti in jpeg (toni di grigio)
+Name[gl]=Converter em jpeg (tons aborralhados)
+Exec=ghostscript_kmenu.sh en jpeggray "%f"
+Exec[it]=ghostscript_kmenu.sh it jpeggray "%f"
+
+[Desktop Action jpeg]
+Icon=image
+Name=Convert to jpeg (color)
+Name[it]=Converti in jpeg (colore)
+Name[gl]=Converter em jpeg (cor)
+Exec=ghostscript_kmenu.sh en jpeg "%f"
+Exec[it]=ghostscript_kmenu.sh it jpeg "%f"
+
+################################################################################
+
+[Desktop Action tiffg3]
+Icon=image
+Name=Convert to fax (G3 encoding)
+Name[it]=Converti in fax (codifica G3)
+Name[gl]=Converter em fax (codificaçom G3 encoding)
+Exec=ghostscript_kmenu.sh en tiffg3 "%f"
+Exec[it]=ghostscript_kmenu.sh it tiffg3 "%f"
+
+[Desktop Action tiffg32d]
+Icon=image
+Name=Convert to fax (2-D G3 encoding)
+Name[it]=Converti in fax (codifica 2-D G3)
+Name[gl]=Converter em fax (codificaçom 2-D G3)
+Exec=ghostscript_kmenu.sh en tiffg32d "%f"
+Exec[it]=ghostscript_kmenu.sh it tiffg3 "%f"
+
+[Desktop Action tiffg4]
+Icon=image
+Name=Convert to fax (G4 encoding)
+Name[it]=Converti in fax (codifica G4)
+Name[gl]=Converter em fax (codificaçom G4)
+Exec=ghostscript_kmenu.sh en tiffg4 "%f"
+Exec[it]=ghostscript_kmenu.sh it tiffg4 "%f"

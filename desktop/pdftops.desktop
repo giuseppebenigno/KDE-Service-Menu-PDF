@@ -1,0 +1,77 @@
+#
+# 	Part of servicemenu-pdf Version 0.3.5
+# 	Copyright (C) 2009 Giuseppe Benigno <giuseppe.benigno(at)egregorion.net>
+#
+# 	This program is free software: you can redistribute it and/or modify
+# 	it under the terms of the GNU General Public License as published by
+# 	the Free Software Foundation, either version 3 of the License, or
+# 	(at your option) any later version.
+#
+# 	This program is distributed in the hope that it will be useful,
+# 	but WITHOUT ANY WARRANTY; without even the implied warranty of
+# 	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# 	GNU General Public License for more details.
+#
+# 	You should have received a copy of the GNU General Public License
+# 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+[Desktop Entry]
+Version=1.0
+Encoding=UTF-8
+ServiceTypes=application/pdf,application/x-pdf
+Icon=postscript
+TryExec=pdftops_kmenu.sh
+Actions=all;selected;_SEPARATOR_;all_usrpwd;selected_usrpwd;_SEPARATOR_;all_ownpwd;selected_ownpwd;
+Name=pdftops service menu
+Name[gl]=Menu de pdftops
+X-KDE-Submenu=Convert to PostScript
+X-KDE-Submenu[gl]=Converter em PostScript
+X-KDE-Submenu[it]=Converti in PostScript
+
+[Desktop Action all]
+Icon=postscript
+Name=All pages
+Name[gl]=Todas as páginas
+Name[it]=Tutte le pagine
+Exec=pdftops_kmenu.sh en all "%f"
+Exec[it]=pdftops_kmenu.sh it all "%f"
+
+[Desktop Action all_usrpwd]
+Icon=lock
+Name=All pages (with user password)
+Name[gl]=Todas as páginas (com contra-sinal de usuário)
+Name[it]=Tutte le pagine (con password utente)
+Exec=pdftops_kmenu.sh en all_usr "%f"
+Exec[it]=pdftops_kmenu.sh it all_usr "%f"
+
+[Desktop Action all_ownpwd]
+Icon=lock
+Name=All pages (with owner password)
+Name[gl]=Todas as páginas (com contra-sinal de proprietário)
+Name[it]=Tutte le pagine (con password proprietario)
+Exec=pdftops_kmenu.sh en all_own "%f"
+Exec[it]=pdftops_kmenu.sh it all_own "%f"
+
+[Desktop Action selected]
+Icon=postscript
+Name=Select pages range
+Name[gl]=Um rango de páginas selecionado
+Name[it]=Seleziona le pagine
+Exec=pdftops_kmenu.sh en selected "%f"
+Exec[it]=pdftops_kmenu.sh it selected "%f"
+
+[Desktop Action selected_usrpwd]
+Icon=lock
+Name=Select pages range (with user password)
+Name[gl]=Um rango de páginas selecionado (com contra-sinal de usuário)
+Name[it]=Seleziona le pagine (con password utente)
+Exec=pdftops_kmenu.sh en selected_usr "%f"
+Exec[it]=pdftops_kmenu.sh it selected_usr "%f"
+
+[Desktop Action selected_ownpwd]
+Icon=lock
+Name=Select pages range (with owner password)
+Name[gl]=Um rango de páginas selecionado (com contra-sinal de proprietário)
+Name[it]=Seleziona le pagine (con password proprietario)
+Exec=pdftops_kmenu.sh en selected_own "%f"
+Exec[it]=pdftops_kmenu.sh it selected_own "%f"

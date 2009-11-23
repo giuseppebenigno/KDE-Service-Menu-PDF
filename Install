@@ -1,0 +1,21 @@
+Required software:
+-poppler-utils
+-Ghostscript (http://pages.cs.wisc.edu/~ghost/index.htm)
+-pdftk (http://www.accesspdf.com/pdftk)
+-pdfjam (http://www2.warwick.ac.uk/fac/sci/statistics/staff/academic/firth/software/pdfjam/)
+
+
+Installation for KDE (for kde3 version only)
+Home installation:
+- place the desktop files to ~/.kde/share/apps/konqueror/servicemenus/
+- place or link desktop files to ~/.kde/share/apps/d3lphin/servicemenus/
+- place the sh scripts files in a directory in your path (I have ~/bin)
+
+
+System-wide installation (for debian based distros):
+- place the desktop files to /usr/share/apps/konqueror/servicemenus/
+- place or link desktop files to /usr/share/apps/d3lphin/servicemenus/
+- place the sh scripts files in /usr/bin/ or /usr/local/bin/
+
+
+Enjoy
