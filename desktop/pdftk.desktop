@@ -1,6 +1,6 @@
 #
-# 	Part of servicemenu-pdf Version 0.3.5
-# 	Copyright (C) 2009 Giuseppe Benigno <giuseppe.benigno(at)egregorion.net>
+# 	Part of kde-service-menu-pdf Version 0.6
+# 	Copyright (C) 2014 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
 #
 # 	This program is free software: you can redistribute it and/or modify
 # 	it under the terms of the GNU General Public License as published by
@@ -15,196 +15,304 @@
 # 	You should have received a copy of the GNU General Public License
 # 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
+
 [Desktop Entry]
-Version=1.0
-Encoding=UTF-8
-ServiceTypes=application/pdf,application/x-pdf
-Icon=package_utilities
-TryExec=pdftk_kmenu.sh
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/pdf;
+Icon=preferences-system
+TryExec=pdftk
 Actions=join;add;_SEPARATOR_;extract;extract_all_even;extract_all_odd;burst;remove;_SEPARATOR_;rotate_left;rotate_right;overturn;restore;_SEPARATOR_;repair;watermark;stamp;_SEPARATOR_;lock;unlock;_SEPARATOR_;attach_files;unattach_files;_SEPARATOR_;uncompress;compress;_SEPARATOR_;info;
 Name=pdftk service menu
+Name[de]=pdftk Servicemenü
+Name[es]=Menú de pdftk
 Name[gl]=Menu de pdftk
+Name[ru]=Меню PDFtk
 X-KDE-Submenu=PDFtk
-X-KDE-Submenu[it]=PDFtk
+X-KDE-Submenu[ru]=Изменить через PDFtk
 
 [Desktop Action join]
-Icon=adept_install
+Icon=list-add
 Name=Join selected documents (selection order)
+Name[de]=Ausgewählte Dokumente vereinigen (Auswahlreihenfolge)
+Name[es]=Unir los documentos seleccionados (en orden de selección)
 Name[gl]=Unir documentos selecionados (na orde da seleçom)
 Name[it]=Unisci i documenti selezionati (ordine di selezione)
+Name[ru]=Присоединить выбранные документы (в порядоке выбора)
 Exec=pdftk_kmenu.sh en join %F
+Exec[de]=pdftk_kmenu.sh de join %F
 Exec[it]=pdftk_kmenu.sh it join %F
+Exec[ru]=pdftk_kmenu.sh ru join %F
 
 [Desktop Action add]
-Icon=adept_install
+Icon=document-new
 Name=Add another document
+Name[de]=Ein weiteres Dokument hinzufügen
+Name[es]=Añadir otro documento
 Name[gl]=Engadir outro documento
 Name[it]=Aggiungi un altro documento
+Name[ru]=Добавить другой документ
 Exec=pdftk_kmenu.sh en add "%f"
+Exec[de]=pdftk_kmenu.sh de add "%f"
 Exec[it]=pdftk_kmenu.sh it add "%f"
+Exec[ru]=pdftk_kmenu.sh ru add "%f"
 
 #---------------------------------------------------------------------------------------------------------------------------------------------------
 
 [Desktop Action extract]
-Icon=adept_remove
+Icon=document-export
 Name=Extract pages
+Name[de]=Seiten herausziehen
+Name[es]=Extraer páginas
 Name[gl]=Extrair páginas
 Name[it]=Estrai pagine
+Name[ru]=Извлечь страницы
 Exec=pdftk_kmenu.sh en extract "%f"
+Exec[de]=pdftk_kmenu.sh de extract "%f"
 Exec[it]=pdftk_kmenu.sh it extract "%f"
+Exec[ru]=pdftk_kmenu.sh ru extract "%f"
 
 [Desktop Action extract_all_even]
-Icon=adept_remove
+Icon=document-export
 Name=Extract all even pages
+Name[de]=Alle geraden Seiten herausziehen
+Name[es]=Extraer todas las páginas pares
 Name[gl]=Extrair todas as páginas pares
 Name[it]=Estrai tutte le pagine pari
+Name[ru]=Извлечь все четные страницы
 Exec=pdftk_kmenu.sh en extract_even "%f"
+Exec[de]=pdftk_kmenu.sh de extract_even "%f"
 Exec[it]=pdftk_kmenu.sh it extract_even "%f"
+Exec[ru]=pdftk_kmenu.sh ru extract_even "%f"
 
 [Desktop Action extract_all_odd]
-Icon=adept_remove
+Icon=document-export
 Name=Extract all odd pages
+Name[de]=Alle ungeraden Seiten herausziehen
+Name[es]=Extraer todas las páginas impares
 Name[gl]=Extrair todas as páginas impares
 Name[it]=Estrai tutte le pagine dispari
+Name[ru]=Извлечь все нечетные страницы
 Exec=pdftk_kmenu.sh en extract_odd "%f"
+Exec[de]=pdftk_kmenu.sh de extract_odd "%f"
 Exec[it]=pdftk_kmenu.sh it extract_odd "%f"
+Exec[ru]=pdftk_kmenu.sh ru extract_odd "%f"
 
 [Desktop Action burst]
-Icon=adept_remove
+Icon=document-export
 Name=Burst
+Name[de]=Alle Seiten einzeln herausziehen
+Name[es]=Dividir
 Name[gl]=Dividir
 Name[it]=Dividi completamente
+Name[ru]=Разорвать на страницы
 Exec=pdftk_kmenu.sh en burst "%f"
+Exec[de]=pdftk_kmenu.sh de burst "%f"
 Exec[it]=pdftk_kmenu.sh it burst "%f"
+Exec[ru]=pdftk_kmenu.sh ru burst "%f"
 
 [Desktop Action remove]
-Icon=adept_purge
+Icon=list-remove
 Name=Remove pages
+Name[de]=Seiten entfernen
+Name[es]=Eliminar páginas
 Name[gl]=Eliminar págians
 Name[it]=Rimuovi pagine
+Name[ru]=Удалить страницы
 Exec=pdftk_kmenu.sh en remove "%f"
+Exec[de]=pdftk_kmenu.sh de remove "%f"
 Exec[it]=pdftk_kmenu.sh it remove "%f"
+Exec[ru]=pdftk_kmenu.sh ru remove "%f"
 
 #---------------------------------------------------------------------------------------------------------------------------------------------------
 
 [Desktop Action rotate_left]
-Icon=rotate
+Icon=object-rotate-left
 Name=Rotate to left
+Name[de]=Nach links drehen
+Name[es]=Rotar a la izquierda
 Name[gl]=Rotar para a esquerda
 Name[it]=Ruota a sinistra
+Name[ru]=Повернуть влево
 Exec=pdftk_kmenu.sh en left "%f"
+Exec[de]=pdftk_kmenu.sh de left "%f"
 Exec[it]=pdftk_kmenu.sh it left "%f"
+Exec[ru]=pdftk_kmenu.sh ru left "%f"
 
 [Desktop Action rotate_right]
-Icon=rotate_cw
+Icon=object-rotate-right
 Name=Rotate to right
+Name[de]=Nach rechts drehen
+Name[es]=Rotar a la derecha
 Name[gl]=Rotar para a direita
 Name[it]=Ruota a destra
+Name[ru]=Повернуть вправо
 Exec=pdftk_kmenu.sh en right "%f"
+Exec[de]=pdftk_kmenu.sh de right "%f"
 Exec[it]=pdftk_kmenu.sh it right "%f"
+Exec[ru]=pdftk_kmenu.sh ru right "%f"
 
 [Desktop Action overturn]
-Icon=redo
+Icon=go-down
 Name=Overturn
+Name[de]=Umdrehen
+Name[es]=Invertir
 Name[gl]=Inverter
 Name[it]=Capovolgi
+Name[ru]=Перевернуть
 Exec=pdftk_kmenu.sh en overturn "%f"
+Exec[de]=pdftk_kmenu.sh de overturn "%f"
 Exec[it]=pdftk_kmenu.sh it overturn "%f"
+Exec[ru]=pdftk_kmenu.sh ru overturn "%f"
 
 [Desktop Action restore]
-Icon=undo
+Icon=document-revert
 Name=Restore original rotation
+Name[es]=Restaurar a la rotación original
 Name[gl]=Restaurar a rotaçom original
 Name[it]=Ripristina rotazione originale
+Name[ru]=Восстановить исходный поворот
 Exec=pdftk_kmenu.sh en restore "%f"
+Exec[de]=pdftk_kmenu.sh de restore "%f"
 Exec[it]=pdftk_kmenu.sh it restore "%f"
+Exec[ru]=pdftk_kmenu.sh ru restore "%f"
 
 #---------------------------------------------------------------------------------------------------------------------------------------------------
 
 [Desktop Action repair]
-Icon=configure
+Icon=dialog-ok
 Name=Repair
+Name[de]=Reparieren
+Name[es]=Reparar
 Name[it]=Ripara
 Name[gl]=Reparar
+Name[ru]=Исправление
 Exec=pdftk_kmenu.sh en repair "%f"
+Exec[de]=pdftk_kmenu.sh de repair "%f"
 Exec[it]=pdftk_kmenu.sh it repair "%f"
+Exec[ru]=pdftk_kmenu.sh ru repair "%f"
 
 [Desktop Action watermark]
-Icon=image
+Icon=feed-subscribe
 Name=Watermark pages
+Name[de]=Seiten mit Wasserzeichen versehen
+Name[es]=Poner filigrana a las páginas
 Name[gl]=Filigranar páginas
 Name[it]=Filigrana le pagine
+Name[ru]=Водяной знак на страницы
 Exec=pdftk_kmenu.sh en watermark "%f"
+Exec[de]=pdftk_kmenu.sh de watermark "%f"
 Exec[it]=pdftk_kmenu.sh it watermark "%f"
+Exec[ru]=pdftk_kmenu.sh ru watermark "%f"
 
 [Desktop Action stamp]
-Icon=image
+Icon=feed-subscribe
 Name=Stamp pages
+Name[de]=Seiten stempeln
+Name[es]=Sellar las páginas
 Name[gl]=Cobrir páginas
 Name[it]=Copri le pagine
+Name[ru]=Штамп на страницы
 Exec=pdftk_kmenu.sh en stamp "%f"
+Exec[de]=pdftk_kmenu.sh de stamp "%f"
 Exec[it]=pdftk_kmenu.sh it stamp "%f"
+Exec[ru]=pdftk_kmenu.sh ru stamp "%f"
 
 #---------------------------------------------------------------------------------------------------------------------------------------------------
 
 [Desktop Action lock]
-Icon=encrypted
+Icon=object-locked
 Name=Lock
+Name[de]=Mit Passwort sperren
+Name[es]=Bloquear
 Name[gl]=Trancar
 Name[it]=Blocca
+Name[ru]=Заблокировать
 Exec=pdftk_kmenu.sh en lock "%f"
+Exec[de]=pdftk_kmenu.sh de lock "%f"
 Exec[it]=pdftk_kmenu.sh it lock "%f"
+Exec[ru]=pdftk_kmenu.sh ru lock "%f"
 
 [Desktop Action unlock]
-Icon=decrypted
+Icon=object-unlocked
 Name=Unlock
+Name[de]=Entsperren
+Name[es]=Desbloquear
 Name[gl]=Destrancar
 Name[it]=Sblocca
+Name[ru]=Разблокировать
 Exec=pdftk_kmenu.sh en unlock "%f"
+Exec[de]=pdftk_kmenu.sh de unlock "%f"
 Exec[it]=pdftk_kmenu.sh it unlock "%f"
+Exec[ru]=pdftk_kmenu.sh ru unlock "%f"
 
 #---------------------------------------------------------------------------------------------------------------------------------------------------
 
 [Desktop Action attach_files]
-Icon=attach
+Icon=archive-insert
 Name=Attach arbitrary file
+Name[de]=Datei anhängen
+Name[es]=Adjuntar un fichero
 Name[gl]=Anexar ficheiro
 Name[it]=Aggiungi un allegato
+Name[ru]=Прикрепить произвольный файл
 Exec=pdftk_kmenu.sh en attach "%f"
+Exec[de]=pdftk_kmenu.sh de attach "%f"
 Exec[it]=pdftk_kmenu.sh it attach "%f"
+Exec[ru]=pdftk_kmenu.sh ru attach "%f"
 
 [Desktop Action unattach_files]
-Icon=attach
+Icon=archive-remove
 Name=Extract all attached files
+Name[de]=Alle angehängten Dateien entpacken
+Name[es]=Extraer todos los ficheros adjuntados
 Name[gl]=Extrair todos os ficheiros anexados
 Name[it]=Estrai gli allegati
+Name[ru]=Извлечь все вложенные файлы
 Exec=pdftk_kmenu.sh en unattach "%f"
+Exec[de]=pdftk_kmenu.sh de unattach "%f"
 Exec[it]=pdftk_kmenu.sh it unattach "%f"
+Exec[ru]=pdftk_kmenu.sh ru unattach "%f"
 
 #---------------------------------------------------------------------------------------------------------------------------------------------------
 
 [Desktop Action uncompress]
-Icon=package
+Icon=arrow-up
 Name=Uncompress
+Name[de]=Dekomprimieren
+Name[es]=Descomprimir
 Name[gl]=Descomprimir
 Name[it]=Decomprimi
+Name[ru]=Распаковать
 Exec=pdftk_kmenu.sh en uncompress "%f"
+Exec[de]=pdftk_kmenu.sh de uncompress "%f"
 Exec[it]=pdftk_kmenu.sh it uncompress "%f"
+Exec[ru]=pdftk_kmenu.sh ru uncompress "%f"
 
 [Desktop Action compress]
-Icon=kthememgr
+Icon=arrow-down
 Name=Compress
+Name[de]=Komprimieren
+Name[es]=Comprimir
 Name[gl]=Comprimir
 Name[it]=Comprimi
+Name[ru]=Сжать
 Exec=pdftk_kmenu.sh en compress "%f"
+Exec[de]=pdftk_kmenu.sh de compress "%f"
 Exec[it]=pdftk_kmenu.sh it compress "%f"
+Exec[ru]=pdftk_kmenu.sh ru compress "%f"
 
 #---------------------------------------------------------------------------------------------------------------------------------------------------
 
 [Desktop Action info]
-Icon=messagebox_info
+Icon=help-about
 Name=Document information
+Name[de]=Dokument Informationen
+Name[es]=Información del documento
 Name[gl]=Informações do documento
 Name[it]=Informazioni sul documento
+Name[ru]=Информация о документе
 Exec=pdftk_kmenu.sh en info "%f"
+Exec[de]=pdftk_kmenu.sh de info "%f"
 Exec[it]=pdftk_kmenu.sh it info "%f"
+Exec[ru]=pdftk_kmenu.sh ru info "%f"

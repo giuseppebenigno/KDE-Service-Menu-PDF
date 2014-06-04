@@ -1,6 +1,6 @@
 #
-# 	Part of servicemenu-pdf Version 0.3.5
-# 	Copyright (C) 2009 Giuseppe Benigno <giuseppe.benigno(at)egregorion.net>
+# 	Part of kde-service-menu-pdf Version 0.6
+# 	Copyright (C) 2014 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
 #
 # 	This program is free software: you can redistribute it and/or modify
 # 	it under the terms of the GNU General Public License as published by
@@ -15,20 +15,26 @@
 # 	You should have received a copy of the GNU General Public License
 # 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
+
 [Desktop Entry]
-Version=1.0
-Encoding=UTF-8
-ServiceTypes=application/pdf,application/x-pdf
-Icon=contents
-TryExec=pdftobooklet_kmenu.sh
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/pdf;
+Icon=kjournal
+TryExec=pdfnup
 Actions=all;
 Name=pdftobooklet service menu
+Name[es]=Menú de pdftobooklet
 Name[gl]=Menu de pdftobooklet
+Name[ru]=Меню pdftobooklet
 
 [Desktop Action all]
-Icon=contents
+Icon=kjournal
 Name=Convert to booklet
+Name[es]=Convertir a folleto
 Name[gl]=Converter em folheto
 Name[it]=Converti in opuscolo
+Name[ru]=Преобразовать в буклет
 Exec=pdftobooklet_kmenu.sh en all "%f"
 Exec[it]=pdftobooklet_kmenu.sh it all "%f"
+Exec[ru]=pdftobooklet_kmenu.sh ru all "%f"

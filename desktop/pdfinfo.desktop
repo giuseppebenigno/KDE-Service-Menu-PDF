@@ -1,6 +1,6 @@
 #
-# 	Part of servicemenu-pdf Version 0.3.5
-# 	Copyright (C) 2009 Giuseppe Benigno <giuseppe.benigno(at)egregorion.net>
+# 	Part of kde-service-menu-pdf Version 0.6
+# 	Copyright (C) 2014 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
 #
 # 	This program is free software: you can redistribute it and/or modify
 # 	it under the terms of the GNU General Public License as published by
@@ -15,20 +15,30 @@
 # 	You should have received a copy of the GNU General Public License
 # 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
+
 [Desktop Entry]
-Version=1.0
-Encoding=UTF-8
-ServiceTypes=application/pdf,application/x-pdf
-Icon=messagebox_info
-TryExec=pdfinfo_kmenu.sh
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/pdf;
+Icon=help-about
+TryExec=pdfinfo
 Actions=info;
 Name=pdfinfo service menu
 Name[gl]=Menu de pdfinfo
+Name[de]=pdfinfo Servicemenü
+Name[es]=Menú de pdfinfo
+Name[gl]=Menu de pdfinfo
+Name[ru]=Меню pdfinfo
 
 [Desktop Action info]
-Icon=messagebox_info
+Icon=help-about
 Name=Document information
-Name[it]=Informazioni sul documento
+Name[de]=Dokument-Informationen
+Name[es]=Información del documento
 Name[gl]=Informaçom do documento
+Name[it]=Informazioni sul documento
+Name[ru]=Информация о документе
 Exec=pdfinfo_kmenu.sh en info "%f"
+Exec[de]=pdfinfo_kmenu.sh de info "%f"
 Exec[it]=pdfinfo_kmenu.sh it info "%f"
+Exec[ru]=pdfinfo_kmenu.sh ru info "%f"

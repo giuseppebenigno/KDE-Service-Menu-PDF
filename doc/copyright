@@ -1,0 +1,25 @@
+kde-service-menu-pdf Version 0.6
+
+Copyright (C) 2014 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
+
+Author:
+Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
+
+pdftk extension modified in 2010 by Felix Mauch <felix_mauch(at)web.de>
+for working with python-pdf and renamed pydftk. (only for archlinux)
+
+Print extension by
+Ferdinand Gassauer <gassauer(at)kde.org>
+
+Translations:
+- French translation by Mister Magoo <frenchy(at)infomails.org>
+- Galician translation (menu only) by kax
+- German traslation by Felix Mauch <felix_mauch(at)web.de>
+- Portuguese translation by João Pedro Gomes <jpgnux(at)gmail.com>
+- Russian translation by Виктор <victorr2007(at)narod.ru>
+- Serbian translation (cyrillic and latin scripts) by Filip Brcic <brcha(at)users.sourceforge.net>
+- Spanish translation (menu only) by Pilli <elpilli(at)gmail.com>
+
+Based on idea of:
+PDF Utilities by Kaisermart pinciaes(at)yahoo.es
+PDF Toolkit service menu by Sagittarius (pascal billery-schneider) pascal.billery(at)fnac.net

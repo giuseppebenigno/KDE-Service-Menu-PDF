@@ -5,16 +5,16 @@ Required software:
 -pdfjam (http://www2.warwick.ac.uk/fac/sci/statistics/staff/academic/firth/software/pdfjam/)
 
 
-Installation for KDE (for kde3 version only)
+Installation for KDE (for kde4 version only)
 Home installation:
-- place the desktop files to ~/.kde/share/apps/konqueror/servicemenus/
-- place or link desktop files to ~/.kde/share/apps/d3lphin/servicemenus/
+- place the desktop files in $(kde4-config --localprefix)/share/kde4/services/ServiceMenus/
+(in debian based distros ~/.kde/share/kde4/services/ServiceMenus)
 - place the sh scripts files in a directory in your path (I have ~/bin)
 
 
-System-wide installation (for debian based distros):
-- place the desktop files to /usr/share/apps/konqueror/servicemenus/
-- place or link desktop files to /usr/share/apps/d3lphin/servicemenus/
+System-wide installation:
+- place the desktop files in $(kde4-config --prefix)/share/kde4/services/ServiceMenus/
+(in debian based distros /usr/share/kde4/services/ServiceMenus/)
 - place the sh scripts files in /usr/bin/ or /usr/local/bin/
 
 

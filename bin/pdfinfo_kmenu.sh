@@ -1,7 +1,7 @@
 #! /bin/sh
 #
-# 	Part of servicemenu-pdf Version 0.3.5
-# 	Copyright (C) 2009 Giuseppe Benigno <giuseppe.benigno(at)egregorion.net>
+# 	Part of kde-service-menu-pdf Version 0.6
+# 	Copyright (C) 2014 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
 #
 # 	This program is free software: you can redistribute it and/or modify
 # 	it under the terms of the GNU General Public License as published by
@@ -26,7 +26,7 @@ fileName="${1##*/}"
 baseFileName="${fileName%.*}"
 
 #### languages strings messages #################
-# Sintax for strings name is: msg_[$action]_$window_[$section]
+# Syntax for strings name is: msg_[$action]_$window_[$section]
 # For languages as sr@Latn use srLatn
 
 load_language_en () {
@@ -37,11 +37,19 @@ load_language_it () {
 	msg_info_title="Informazioni su \"${baseFileName}\""
 }
 
+load_language_de () {
+	msg_info_title="Informationen für \"${baseFileName}\""
+}
+
+load_language_ru () {
+	msg_info_title="Информация о \"${baseFileName}\""
+}
+
 ################################################
 
 info () {
 	msg="`pdfinfo "${@}" && echo ' '`"
-	kdialog --title "${msg_info_title}" --caption "${msg_info_title}" --icon messagebox_info --msgbox "${msg}"
+	kdialog --title "${msg_info_title}" --caption "${msg_info_title}" --icon help-about --msgbox "${msg}"
 }
 
 #### main

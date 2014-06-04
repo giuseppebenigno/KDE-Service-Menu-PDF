@@ -1,19 +1,28 @@
 Here are various KDE service menus for PDF documents
 
+- Print menu <- from 0.5
+
+- DjVu menu	<- from 0.4
+-- Convert PDF document to DjVu file.
+    You can choose DPI and other options (monochrome, no-metadata, no-hyperlinks)
+
+Depend on pdf2djvu (http://code.google.com/p/pdf2djvu/)
+
+
 - Ghostscript menu
--- Optimize pdf document <- NEW in 0.2b2
+-- Optimize PDF document <- from 0.2b2
     With ghostscript you can optimizer your document (images too, resize dimension in Byte)
--- Convert pdf document to png images in a subdirectory <- NEW in 0.3
+-- Convert PDF document to png images in a subdirectory <- from 0.3
     You can choose DPI and color (full, 256,16,gray tones, black and white, transparency).
--- Convert pdf document to jpeg images in a subdirectory <- NEW in 0.3
+-- Convert PDF document to jpeg images in a subdirectory <- from 0.3
     You can choose DPI and color (full colors or gray tones).
--- Convert pdf document to fax images in a subdirectory <- NEW in 0.3
+-- Convert PDF document to fax images in a subdirectory <- from 0.3
     You can choose fax format (faxg3, faxg32d or faxg4).
 
 Depend on Ghostscript (http://pages.cs.wisc.edu/~ghost/index.htm).
 
 
-- Convert to PostScript <- NEW in 0.3
+- Convert to PostScript <- from 0.3
 -- There are various options and suboptions
 
 Depend only on pdftops (poppler-utils).
@@ -24,8 +33,8 @@ Depend only on pdftops (poppler-utils).
 Depend only on pdfinfo (poppler-utils).
 
 
-- Convert to booklet <- NEW in 0.2b
-	You can canvert any pdf document to booklet.
+- Convert to booklet <- from 0.2b
+	You can canvert any PDF document to booklet.
 	ie if you convert a document with pager numerated in 1,2,3,4,5,6,7,8 you have a booklet with 8,1,2,7,6,3,4,6,5
 	You can choose pages per booklet, save in one big file or many booklets, read orientation: left to right or right to left.
 
@@ -33,34 +42,32 @@ Depend on pdftk (http://www.accesspdf.com/pdftk).
 Depend on pdfnup (pdfjam http://www2.warwick.ac.uk/fac/sci/statistics/staff/academic/firth/software/pdfjam/).
 
 
-- pdftk service menu:
+- pdftk service menu (for generic linux) or pydftk service menu (for ArcLinux):
 -- Join selected PDF (alphabetic order)
--- Add another pdf to selected file
--- Rotate		<- NEW in 0.1
---- left		<- NEW in 0.1
---- right		<- NEW in 0.1
---- overturn	<- NEW in 0.1
+-- Add another PDF to selected file
+-- Rotate		<- from 0.1
+--- left		<- from 0.1
+--- right		<- from 0.1
+--- overturn	<- from 0.1
 -- Extract pages
 -- Extraxt all even pages
 -- Extract all odd pages
 -- Burst PDF pages
--- Remove pages <- NEW in 0.3
+-- Remove pages <- from 0.3
 -- Repair
 -- Watermark pages of a PDF file
--- Stamp			<- NEW in 0.1
+-- Stamp			<- from 0.1
 -- Lock (give master password, give user password, select permissions)
 -- Unlock (with master password)
 -- Attach arbitrary file (not PDF only, but documents audio image movie too)
-   (For now, you can view attached files with Acrobat Reader only)
 -- Extract all attached files (one or more)
-   (Acrobat Reader not required for this)
 -- Uncompress PDF files (Remove PDF page stream compression)
-   (These are only useful when you  want  to  edit  PDF code  in  a  text editor like vim or emacs)
+   (These are only useful when you  want  to  edit  PDF code  in  a  text editor)
 -- Compress PDF files (Restore page stream compression)
 -- Document information
 
-Depend only on pdftk (http://www.accesspdf.com/pdftk).
-
+Depend only on pdftk (http://www.accesspdf.com/pdftk) (for generic linux).
+Depend only on pydftk script (included) (for ArcLinux).
 
 - pdfjam service menu (pdfnup):
 -- 2 pages per sheet

@@ -1,7 +1,7 @@
 #! /bin/sh
 #
-# 	Part of servicemenu-pdf Version 0.3.5
-# 	Copyright (C) 2009 Giuseppe Benigno <giuseppe.benigno(at)egregorion.net>
+# 	Part of kde-service-menu-pdf Version 0.6
+# 	Copyright (C) 2014 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
 #
 # 	This program is free software: you can redistribute it and/or modify
 # 	it under the terms of the GNU General Public License as published by
@@ -26,7 +26,7 @@ fileName="${1##*/}"
 baseFileName="${fileName%.*}"
 
 #### languages strings messages #################
-# Sintax for strings name is: msg_[$action]_$window_[$section]
+# Syntax for strings name is: msg_[$action]_$window_[$section]
 # For languages as sr@Latn use srLatn
 
 load_language_en () {
@@ -57,10 +57,10 @@ load_language_it () {
 	msg_custom_title="Rimpaginazione personalizzata di \"${baseFileName}\""
 	msg_custom="Imposta le nuove proporzioni per \"${baseFileName}\" (colonne X righe):"
 	msg_frames_title="Preferenza bordi per \"${baseFileName}\""
-	msg_frames="Vuoi i bordi per ogni attuale pagina di \"${baseFileName}\"?"
+	msg_frames="Vuoi i bordi per ogni pagina di \"${baseFileName}\"?"
 	msg_frames_no="No"
 	msg_frames_yes="Si"
-	msg_saveFile_title="Salva documento"
+	msg_saveFile_title="Salva documento rimpaginato"
 	msg_finish_title="Rimpaginazione del documento \"${baseFileName}\""
 	msg_finish="Conclusa."
 }
@@ -101,40 +101,63 @@ load_language_pt () {
 	msg_finish="Concluído."
 }
 
+load_language_de() {
+	msg_custom_title="Eigene Aufteilung für \"${baseFileName}\""
+	msg_custom="Neue Seitenaufteilung für \"${baseFileName}\" (Spalten X Zeilen):"
+	msg_frames_title="Rahmen Einstellungen für \"${baseFileName}\""
+	msg_frames="Wollen Sie einen Rahmen um jede Seite von \"${baseFileName}\"?"
+	msg_frames_no="Nein"
+	msg_frames_yes="Ja"
+	msg_saveFile_title="Dokument speichern"
+	msg_finish_title="Umwandeln von Dokument \"${baseFileName}\""
+	msg_finish="Fertig."
+}
+load_language_ru () {
+	msg_custom_title="Пользовательская нумерация страниц \"${baseFileName}\""
+	msg_custom="Установить новые пропорции (столбцы X строки) для \"${baseFileName}\" :"
+	msg_frames_title="Предпочитаемые кромки для \"${baseFileName}\""
+	msg_frames="Вы хотите кромки для каждой страницы \"${baseFileName}\"?"
+	msg_frames_no="Нет"
+	msg_frames_yes="Да"
+	msg_saveFile_title="Сохранить документ"
+	msg_finish_title="Преобразование документа \"${baseFileName}\""
+	msg_finish="Готово."
+}
+
 ################################################
 
 nup_2x1 () {
-	frame="--frame `kdialog --title "${msg_frames_title}" --caption "${msg_frames_title}" --icon view_icon --radiolist "${msg_frames}" false "${msg_frames_no}" on true "${msg_frames_yes}" off`" || exit
-	outputFileName="`kdialog --title "${msg_saveFile_title}" --caption "${msg_saveFile_title}" --icon filesaveas --getsavefilename "${workDir}/${baseFileName} (2x1).pdf" application/pdf`" || exit
+	frame="--frame `kdialog --title "${msg_frames_title}" --caption "${msg_frames_title}" --icon configure --radiolist "${msg_frames}" false "${msg_frames_no}" on true "${msg_frames_yes}" off`" || exit
+	outputFileName="`kdialog --title "${msg_saveFile_title}" --caption "${msg_saveFile_title}" --icon document-save --getsavefilename "${workDir}/${baseFileName} (2x1).pdf" application/pdf`" || exit
 	pdfnup "${@}" --nup 2x1 ${frame} --outfile "${outputFileName}" && \
 	kdialog --title "${msg_finish_title}" --passivepopup "${msg_finish}" 5
 }
 
 nup_2x2 () {
-	frame="--frame `kdialog --title "${msg_frames_title}" --caption "${msg_frames_title}" --icon view_icon --radiolist "${msg_frames}" false "${msg_frames_no}" on true "${msg_frames_yes}" off`" || exit
-	outputFileName="`kdialog --title "${msg_saveFile_title}" --caption "${msg_saveFile_title}" --icon filesaveas --getsavefilename "${workDir}/${baseFileName} (2x2).pdf" application/pdf`" || exit
+	frame="--frame `kdialog --title "${msg_frames_title}" --caption "${msg_frames_title}" --icon configure --radiolist "${msg_frames}" false "${msg_frames_no}" on true "${msg_frames_yes}" off`" || exit
+	outputFileName="`kdialog --title "${msg_saveFile_title}" --caption "${msg_saveFile_title}" --icon document-save --getsavefilename "${workDir}/${baseFileName} (2x2).pdf" application/pdf`" || exit
 	pdfnup "${@}" --nup 2x2 ${frame} --outfile "${outputFileName}" && \
 	kdialog --title "${msg_finish_title}" --passivepopup "${msg_finish}" 5
 }
 
 nup_2x3 () {
-	frame="--frame `kdialog --title "${msg_frames_title}" --caption "${msg_frames_title}" --icon view_icon --radiolist "${msg_frames}" false "${msg_frames_no}" on true "${msg_frames_yes}" off`" || exit
-	outputFileName="`kdialog --title "${msg_saveFile_title}" --caption "${msg_saveFile_title}" --icon filesaveas --getsavefilename "${workDir}/${baseFileName} (2x3).pdf" application/pdf`" || exit
+	frame="--frame `kdialog --title "${msg_frames_title}" --caption "${msg_frames_title}" --icon configure --radiolist "${msg_frames}" false "${msg_frames_no}" on true "${msg_frames_yes}" off`" || exit
+	outputFileName="`kdialog --title "${msg_saveFile_title}" --caption "${msg_saveFile_title}" --icon document-save --getsavefilename "${workDir}/${baseFileName} (2x3).pdf" application/pdf`" || exit
 	pdfnup "${@}" --nup 2x3 ${frame} --outfile "${outputFileName}" && \
 	kdialog --title "${msg_finish_title}" --passivepopup "${msg_finish}" 5
 }
 
 nup_2x4 () {
-	frame="--frame `kdialog --title "${msg_frames_title}" --caption "${msg_frames_title}" --icon view_icon --radiolist "${msg_frames}" false "${msg_frames_no}" on true "${msg_frames_yes}" off`" || exit
-	outputFileName="`kdialog --title "${msg_saveFile_title}" --caption "${msg_saveFile_title}" --icon filesaveas --getsavefilename "${workDir}/${baseFileName} (2x4).pdf" application/pdf`" || exit
+	frame="--frame `kdialog --title "${msg_frames_title}" --caption "${msg_frames_title}" --icon configure --radiolist "${msg_frames}" false "${msg_frames_no}" on true "${msg_frames_yes}" off`" || exit
+	outputFileName="`kdialog --title "${msg_saveFile_title}" --caption "${msg_saveFile_title}" --icon document-save --getsavefilename "${workDir}/${baseFileName} (2x4).pdf" application/pdf`" || exit
 	pdfnup "${@}" --nup 2x4 ${frame} --outfile "${outputFileName}" && \
 	kdialog --title "${msg_finish_title}" --passivepopup "${msg_finish}" 5
 }
 
 nup_custom () {
-	nup="`kdialog --title "${msg_custom_title}" --caption "${msg_custom_title}" --icon view_icon --inputbox "${msg_custom}" "1x1"`" || exit
-	frame=`kdialog --title "${msg_frames_title}" --caption "${msg_frames_title}" --icon view_icon --radiolist "${msg_frames}" false "${msg_frames_no}" on true "${msg_frames_yes}" off` || exit
-	outputFileName="`kdialog --title "${msg_saveFile_title}" --caption "${msg_saveFile_title}" --icon filesaveas --getsavefilename "${workDir}/${baseFileName} (${nup}).pdf" application/pdf`" || exit
+	nup="`kdialog --title "${msg_custom_title}" --caption "${msg_custom_title}" --icon page-4sides --inputbox "${msg_custom}" "1x1"`" || exit
+	frame=`kdialog --title "${msg_frames_title}" --caption "${msg_frames_title}" --icon configure --radiolist "${msg_frames}" false "${msg_frames_no}" on true "${msg_frames_yes}" off` || exit
+	outputFileName="`kdialog --title "${msg_saveFile_title}" --caption "${msg_saveFile_title}" --icon document-save --getsavefilename "${workDir}/${baseFileName} (${nup}).pdf" application/pdf`" || exit
 	pdfnup "${@}" --nup ${nup} --frame ${frame} --outfile "${outputFileName}" && \
 	kdialog --title "${msg_finish_title}" --passivepopup "${msg_finish}" 5
 }

@@ -1,6 +1,39 @@
-servicemenu-pdf for KDE
+kde-service-menu-pdf for KDE4
+
+Version 0.6
+Added Russian translation tnx to Виктор <victorr2007(at)narod.ru>
+Adapted pdftk menu script for new version of pdftk software.
+Changed the TryExec line in all desktop files. Now you see menu only if related software is installed.
+
+Version 0.5
+Fix problem in "remove pages" of pdftk_menu
+Change the default name of save file when remove pages in pdftk_menu.
+Fix typo error in pdf2djvu_kmenu.sh in djvu conversion, tnx to fermishell (Michel V) from www.kde-apps.org.
+Fix typo error in ghostscript_kmenu.sh in color jpeg conversion, tnx to Yiannis and Alejo.
+Print multiple pdf files (tnx to Ferdinand Gassauer <gassauer(at)kde.org>)
+Removed Konqueror dependency (Konqueror is now an alternative of Dolphin).
+Changed name of package: from servicemenu-pdf to kde-service-menu-pdf.
+Rewrite of pdftobooklet for compatibility with new version of pdfjam.
+
+Version 0.4 (codename: Frosini alternative :-)
+Split package in two: for generic linux and for Arch Linux
+- In the package for Arch Linux removed use of pdftk and added binary pydftk, script pydftk_kmenu.sh and file pydftk.desktop (tnx to Felix Mauch)
+- Package for generic linux use pdftk and have pdftk_kmenu.sh and pdftk.desktop, same previous versions.
+Added djvu support (djvu.desktop and pdf2djvu_kmenu.sh)
+- Convert at 300 DPI
+- Convert at 600 DPI
+- Custom resolution
+- Advanced options (monochrome, no-metadata, no-hyperlinks)
+Added initial support for managing more selected files (at this time is only for DjVu menu)
+- now the save dialog window appared only if the destination file exist already.
+- it's possible to choose if overwrite all destination files or no.
+- when you select more file, the options window appared only the first time and applied for all selected files.
+Added German translation tnx to Felix Mauch <felix_mauch(at)web.de>
+Added Spanish translation (only menu) tnx to Pilli <elpilli(at)gmail.com>
+Changed some icons
 
 Version 0.3.5
+Adapted for knewstuff2 with http://www.kde-apps.org/content/show.php/Service+Menu+Manager?content=94996
 Added Galician translation (only menu) (tnx to kax)
 
 Version 0.3.4
@@ -59,5 +92,5 @@ Added new menu "Convert to booklet"
 Version 0.1
 Finished porting of old konq-pdf for KDE3 to KDE4
 
-Copyright (C) 2009  Giuseppe Benigno
-<giuseppe.benigno(at)egregorion.net>
+Copyright (C) 2010  Giuseppe Benigno
+<giuseppe.benigno(at)gmail.com>

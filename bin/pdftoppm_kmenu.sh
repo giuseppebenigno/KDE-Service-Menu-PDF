@@ -1,7 +1,7 @@
 #! /bin/sh
 #
-# 	Part of servicemenu-pdf Version 0.3.5
-# 	Copyright (C) 2009 Giuseppe Benigno <giuseppe.benigno(at)egregorion.net>
+# 	Part of kde-service-menu-pdf Version 0.6
+# 	Copyright (C) 2014 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
 #
 # 	This program is free software: you can redistribute it and/or modify
 # 	it under the terms of the GNU General Public License as published by
@@ -26,7 +26,7 @@ fileName="${1##*/}"
 baseFileName="${fileName%.*}"
 
 #### languages strings messages #################
-# Sintax for strings name is: msg_[$action]_$window_[$section]
+# Syntax for strings name is: msg_[$action]_$window_[$section]
 # For languages as sr@Latn use srLatn
 
 load_language_en () {
@@ -91,68 +91,132 @@ load_language_it () {
 	msg_finish="Conclusa."
 }
 
+load_language_de () {
+	msg_insertPasswd_title="Passwort eingeben"
+	msg_insertPasswd_usr="Bitte das Benutzerpasswort für \"${baseFileName}\" eingeben:"
+	msg_insertPasswd_own="Bitte das Masterpasswort für \"${baseFileName}\" eingeben:"
+
+	msg_inputPagesRange_title="Seitenbereich eingeben"
+	#msg_inputPagesRange="Notes: The keyword \"end\" may be used to reference the final page of a document instead of a page number.\n\nPlease input page range to convert from \"${baseFileName}\":"
+	msg_inputPagesRange="Beachte: Das Schlüsselwort \"end\" kann für die letzte Seite benutzt werden, anstatt deren Seitenzahl anzugeben. Bitte Seitenbereich von \"${baseFileName}\" angeben, der umgewandelt werden soll:"
+
+	msg_options_title="Eigenschaften"
+	msg_options="Optionen für die Umwandlung von \"${baseFileName}\" auswählen"
+
+	msg_DPI_title="Auflösung, in DPI"
+	#msg_DPI="Conversion of \"${baseFileName}\".\nSet resolution in DPI (default is 150):"
+	msg_DPI="Umwandlung von \"${baseFileName}\". Auflösung in DPI festlegen (standard ist 150):"
+
+
+	msg_options_color="Eine farbige PPM-Datei erstellen"
+	msg_options_gray="Eine Graustufen-PGM-Datei erstellen"
+	msg_options_mono="Eine s/w PBM-Datei erstellen"
+
+	msg_imagesRootName_title="Bilderpräfix eingeben"
+	#msg_imagesRootName="The images name will be made by a prefix (without spaces) followed by a progressive number\n(${baseFileName}-000.ppm, ${baseFileName}-001.ppm ...).\n\nChange prefix for images or leave default value:"
+	msg_imagesRootName="Die Bilder werden nach einem Präfix (ohne Leerzeichen) gefolgt von einer Nummer benannt. (${baseFileName}-000.ppm, ${baseFileName}-001.ppm ...). Präfix ändern oder den Standardwert lassen:"
+
+	msg_destDir="${baseFileName} (bilder)"
+	msg_createDir_error="Kann das Zielverzeichnis für die Bilddateien nicht erstellen!"
+
+	msg_finish_title="Umwandlung aller Seiten von \"${baseFileName}\""
+	msg_selected_finish_title="Umwandlung ausgewählter Seiten von \"${baseFileName}\""
+	msg_finish="Fertig."
+}
+
+load_language_ru () {
+	msg_insertPasswd_title="Вставить пароль"
+	msg_insertPasswd_usr="Пожалуйста, вставьте пароль пользователя для документа \"${baseFileName}\":"
+	msg_insertPasswd_own="Пожалуйста, вставьте основной пароль для документа \"${baseFileName}\":"
+
+	msg_inputPagesRange_title="Диапазон входящих страниц"
+	#msg_inputPagesRange="Notes: The keyword \"end\" may be used to reference the final page of a document instead of a page number.\n\nPlease input page range to convert from \"${baseFileName}\":"
+	msg_inputPagesRange="Примечание: Ключевое слово \"end\" может использоваться, чтобы сослаться на заключительную страницу документа вместо номера страницы. Пожалуйста, вставьте диапазон страниц для преобразования из \"${baseFileName}\":"
+
+	msg_DPI_title="Разрешение в DPI"
+	#msg_DPI="Conversion of \"${baseFileName}\".\nSet resolution in DPI (default is 150):"
+	msg_DPI="Преобразование \"${baseFileName}\". Установить разрешение в DPI (по умолчанию 150):"
+
+	msg_options_title="Параметры"
+	msg_options="Выбор параметров для конвертации \"${baseFileName}\""
+	msg_options_color="Генерировать цветной файл PPM"
+	msg_options_gray="Генерировать файл серых оттенков PGM"
+	msg_options_mono="Генерировать монохромный файл PBM"
+
+	msg_imagesRootName_title="Вставить префикс изображений"
+	#msg_imagesRootName="The images name will be made by a prefix (without spaces) followed by a progressive number\n(${baseFileName}-000.ppm, ${baseFileName}-001.ppm ...).\n\nChange prefix for images or leave default value:"
+	msg_imagesRootName="Примечание: Названия изображений будут присваиваться с помощью префикса, за которым следуют числа в прогрессии (${baseFileName}-000.ppm, ${baseFileName}-001.ppm ...). Измените префикс для изображений или оставить значение по умолчанию:"
+
+	msg_destDir="${baseFileName} (изображения)"
+	msg_createDir_error="Невозможно создать каталог назначения для изображений!"
+
+	msg_finish_title="Преобразование всех страниц документа \"${baseFileName}\":"
+	msg_selected_finish_title="Преобразование выбранных страниц документа \"${baseFileName}\":"
+	msg_finish="Готово."
+}
+
 ################################################
 
 all () {
 	options=`kdialog --title "${msg_options_title}" --caption "${msg_options_title}" --icon image --radiolist "${msg_options}" _color "${msg_options_color}" on _gray "${msg_options_gray}" off _mono "${msg_options_mono}" off --separate-output | sed 's/_color//' | sed 'y/_/-/'`
-	dpi=`kdialog --title "${msg_DPI_title}" --caption "${msg_DPI_title}" --icon image --inputbox "${msg_DPI}" "150" | grep [0-9] | grep -v [^0-9] | sed 's/^/-r /'`
-	imagesRootName=`kdialog --title "${msg_imagesRootName_title}" --caption "${msg_imagesRootName_title}" --icon image --inputbox "${msg_imagesRootName}" "${baseFileName}"`
-	mkdir -p "${msg_destDir}" || ( kdialog --error "${msg_createDir_error}" && exit )
+	dpi=`kdialog --title "${msg_DPI_title}" --caption "${msg_DPI_title}" --icon configure --inputbox "${msg_DPI}" "150" | grep [0-9] | grep -v [^0-9] | sed 's/^/-r /'`
+	imagesRootName=`kdialog --title "${msg_imagesRootName_title}" --caption "${msg_imagesRootName_title}" --icon edit-rename --inputbox "${msg_imagesRootName}" "${baseFileName}"`
+	mkdir -p "${msg_destDir}" || ( kdialog --icon folder --error "${msg_createDir_error}" && exit )
 	pdftoppm ${options} ${dpi} "${@}" "${msg_destDir}/${imagesRootName}" && \
 	kdialog --title "${msg_finish_title}" --passivepopup "${msg_finish}" 5
 }
 
 all_usr () {
-	usr_passwd=`kdialog --title "${msg_insertPasswd_title}" --caption "${msg_insertPasswd_title}" --icon password --password "${msg_insertPasswd_usr}" | grep '^.' |sed 's/^/-opw /'`
+	usr_passwd=`kdialog --title "${msg_insertPasswd_title}" --caption "${msg_insertPasswd_title}" --password "${msg_insertPasswd_usr}" | grep '^.' |sed 's/^/-opw /'`
 	options=`kdialog --title "${msg_options_title}" --caption "${msg_options_title}" --icon image --radiolist "${msg_options}" _color "${msg_options_color}" on _gray "${msg_options_gray}" off _mono "${msg_options_mono}" off --separate-output | sed 's/_color//' | sed 'y/_/-/'`
-	dpi=`kdialog --title "${msg_DPI_title}" --caption "${msg_DPI_title}" --icon image --inputbox "${msg_DPI}" "150" | grep [0-9] | grep -v [^0-9] | sed 's/^/-r /'`
-	imagesRootName=`kdialog --title "${msg_imagesRootName_title}" --caption "${msg_imagesRootName_title}" --icon image --inputbox "${msg_imagesRootName}" "${baseFileName}"`
-	mkdir -p "${msg_destDir}" || ( kdialog --error "${msg_createDir_error}" && exit )
+	dpi=`kdialog --title "${msg_DPI_title}" --caption "${msg_DPI_title}" --icon configure --inputbox "${msg_DPI}" "150" | grep [0-9] | grep -v [^0-9] | sed 's/^/-r /'`
+	imagesRootName=`kdialog --title "${msg_imagesRootName_title}" --caption "${msg_imagesRootName_title}" --icon edit-rename --inputbox "${msg_imagesRootName}" "${baseFileName}"`
+	mkdir -p "${msg_destDir}" || ( kdialog --icon folder --error "${msg_createDir_error}" && exit )
 	pdftoppm "${usr_passwd}" ${options} ${dpi} "${@}" "${msg_destDir}/${imagesRootName}" && \
 	kdialog --title "${msg_finish_title}" --passivepopup "${msg_finish}" 5
 }
 
 all_own () {
-	own_passwd=`kdialog --title "${msg_insertPasswd_title}" --caption "${msg_insertPasswd_title}" --icon image --password "${msg_insertPasswd_own}" | grep '^.' |sed 's/^/-opw /'`
-	options=`kdialog --title "${msg_options_title}" --caption "${msg_options_title}" --icon password --radiolist "${msg_options}" _color "${msg_options_color}" on _gray "${msg_options_gray}" off _mono "${msg_options_mono}" off --separate-output | sed 's/_color//' | sed 'y/_/-/'`
-	dpi=`kdialog --title "${msg_DPI_title}" --caption "${msg_DPI_title}" --icon image --inputbox "${msg_DPI}" "150" | grep [0-9] | grep -v [^0-9] | sed 's/^/-r /'`
-	imagesRootName=`kdialog --title "${msg_imagesRootName_title}" --caption "${msg_imagesRootName_title}" --icon image --inputbox "${msg_imagesRootName}" "${baseFileName}"`
-	mkdir -p "${msg_destDir}" || ( kdialog --error "${msg_createDir_error}" && exit )
+	own_passwd=`kdialog --title "${msg_insertPasswd_title}" --caption "${msg_insertPasswd_title}" --password "${msg_insertPasswd_own}" | grep '^.' |sed 's/^/-opw /'`
+	options=`kdialog --title "${msg_options_title}" --caption "${msg_options_title}" --icon image --radiolist "${msg_options}" _color "${msg_options_color}" on _gray "${msg_options_gray}" off _mono "${msg_options_mono}" off --separate-output | sed 's/_color//' | sed 'y/_/-/'`
+	dpi=`kdialog --title "${msg_DPI_title}" --caption "${msg_DPI_title}" --icon configure --inputbox "${msg_DPI}" "150" | grep [0-9] | grep -v [^0-9] | sed 's/^/-r /'`
+	imagesRootName=`kdialog --title "${msg_imagesRootName_title}" --caption "${msg_imagesRootName_title}" --icon edit-rename --inputbox "${msg_imagesRootName}" "${baseFileName}"`
+	mkdir -p "${msg_destDir}" || ( kdialog --icon folder --error "${msg_createDir_error}" && exit )
 	pdftoppm "${own_passwd}" ${options} ${dpi} "${@}" "${msg_destDir}/${imagesRootName}" && \
 	kdialog --title "${msg_finish_title}" --passivepopup "${msg_finish}" 5
 }
 
 selected () {
-	range=`kdialog --title "${msg_inputPagesRange_title}" --caption "${msg_inputPagesRange_title}" --icon image --inputbox "${msg_inputPagesRange}" "1-end"`
+	range=`kdialog --title "${msg_inputPagesRange_title}" --caption "${msg_inputPagesRange_title}" --icon edit-copy --inputbox "${msg_inputPagesRange}" "1-end"`
 	range=`echo "${range}" | sed 's/[[:blank:]]*//g' | sed 's/-end//' | sed 's/\(^[0-9][0-9]*\)/-f \1/' | sed 's/\(^-f [0-9][0-9]*\)-\([0-9][0-9]*\)/\1 -l \2/'| sed 's/^-\([0-9][0-9]*\)/-l \1/'`
 	options=`kdialog --title "${msg_options_title}" --caption "${msg_options_title}" --icon image --radiolist "${msg_options}" _color "${msg_options_color}" on _gray "${msg_options_gray}" off _mono "${msg_options_mono}" off --separate-output | sed 's/_color//' | sed 'y/_/-/'`
-	dpi=`kdialog --title "${msg_DPI_title}" --caption "${msg_DPI_title}" --icon image --inputbox "${msg_DPI}" "150" | grep [0-9] | grep -v [^0-9] | sed 's/^/-r /'`
-	imagesRootName=`kdialog --title "${msg_imagesRootName_title}" --caption "${msg_imagesRootName_title}" --icon image --inputbox "${msg_imagesRootName}" "${baseFileName}"`
-	mkdir -p "${msg_destDir}" || ( kdialog --error "${msg_createDir_error}" && exit )
+	dpi=`kdialog --title "${msg_DPI_title}" --caption "${msg_DPI_title}" --icon configure --inputbox "${msg_DPI}" "150" | grep [0-9] | grep -v [^0-9] | sed 's/^/-r /'`
+	imagesRootName=`kdialog --title "${msg_imagesRootName_title}" --caption "${msg_imagesRootName_title}" --icon edit-rename --inputbox "${msg_imagesRootName}" "${baseFileName}"`
+	mkdir -p "${msg_destDir}" || ( kdialog --icon folder --error "${msg_createDir_error}" && exit )
 	pdftoppm ${options} ${dpi} ${range} "${@}" "${msg_destDir}/${imagesRootName}" && \
 	kdialog --title "${msg_selected_finish_title}" --passivepopup "${msg_finish}" 5
 }
 
 selected_usr () {
-	usr_passwd=`kdialog --title "${msg_insertPasswd_title}" --caption "${msg_insertPasswd_title}" --icon password --password "${msg_insertPasswd_usr}" | grep '^.' |sed 's/^/-opw /'`
-	range=`kdialog --title "${msg_inputPagesRange_title}" --caption "${msg_inputPagesRange_title}" --icon image --inputbox "${msg_inputPagesRange}" "1-end"`
+	usr_passwd=`kdialog --title "${msg_insertPasswd_title}" --caption "${msg_insertPasswd_title}" --password "${msg_insertPasswd_usr}" | grep '^.' |sed 's/^/-opw /'`
+	range=`kdialog --title "${msg_inputPagesRange_title}" --caption "${msg_inputPagesRange_title}" --icon edit-copy --inputbox "${msg_inputPagesRange}" "1-end"`
 	range=`echo "${range}" | sed 's/[[:blank:]]*//g' | sed 's/-end//' | sed 's/\(^[0-9][0-9]*\)/-f \1/' | sed 's/\(^-f [0-9][0-9]*\)-\([0-9][0-9]*\)/\1 -l \2/'| sed 's/^-\([0-9][0-9]*\)/-l \1/'`
 	options=`kdialog --title "${msg_options_title}" --caption "${msg_options_title}" --icon image --radiolist "${msg_options}" _color "${msg_options_color}" on _gray "${msg_options_gray}" off _mono "${msg_options_mono}" off --separate-output | sed 's/_color//' | sed 'y/_/-/'`
-	dpi=`kdialog --title "${msg_DPI_title}" --caption "${msg_DPI_title}" --icon image --inputbox "${msg_DPI}" "150" | grep [0-9] | grep -v [^0-9] | sed 's/^/-r /'`
-	imagesRootName=`kdialog --title "${msg_imagesRootName_title}" --caption "${msg_imagesRootName_title}" --icon image --inputbox "${msg_imagesRootName}" "${baseFileName}"`
-	mkdir -p "${msg_destDir}" || ( kdialog --error "${msg_createDir_error}" && exit )
+	dpi=`kdialog --title "${msg_DPI_title}" --caption "${msg_DPI_title}" --icon configure --inputbox "${msg_DPI}" "150" | grep [0-9] | grep -v [^0-9] | sed 's/^/-r /'`
+	imagesRootName=`kdialog --title "${msg_imagesRootName_title}" --caption "${msg_imagesRootName_title}" --icon edit-rename --inputbox "${msg_imagesRootName}" "${baseFileName}"`
+	mkdir -p "${msg_destDir}" || ( kdialog --icon folder --error "${msg_createDir_error}" && exit )
 	pdftoppm "${usr_passwd}" ${options} ${dpi} ${range} "${@}" "${msg_destDir}/${imagesRootName}" && \
 	kdialog --title "${msg_selected_finish_title}" --passivepopup "${msg_finish}" 5
 }
 
 selected_own () {
-	own_passwd=`kdialog --title "${msg_insertPasswd_title}" --caption "${msg_insertPasswd_title}" --icon password --password "${msg_insertPasswd_own}" | grep '^.' |sed 's/^/-opw /'`
-	range=`kdialog --title "${msg_inputPagesRange_title}" --caption "${msg_inputPagesRange_title}" --icon image --inputbox "${msg_inputPagesRange}" "1-end"`
+	own_passwd=`kdialog --title "${msg_insertPasswd_title}" --caption "${msg_insertPasswd_title}" --password "${msg_insertPasswd_own}" | grep '^.' |sed 's/^/-opw /'`
+	range=`kdialog --title "${msg_inputPagesRange_title}" --caption "${msg_inputPagesRange_title}" --icon edit-copy --inputbox "${msg_inputPagesRange}" "1-end"`
 	range=`echo "${range}" | sed 's/[[:blank:]]*//g' | sed 's/-end//' | sed 's/\(^[0-9][0-9]*\)/-f \1/' | sed 's/\(^-f [0-9][0-9]*\)-\([0-9][0-9]*\)/\1 -l \2/'| sed 's/^-\([0-9][0-9]*\)/-l \1/'`
 	options=`kdialog --title "${msg_options_title}" --caption "${msg_options_title}" --icon image --radiolist "${msg_options}" _color "${msg_options_color}" on _gray "${msg_options_gray}" off _mono "${msg_options_mono}" off --separate-output | sed 's/_color//' | sed 'y/_/-/'`
-	dpi=`kdialog --title "${msg_DPI_title}" --caption "${msg_DPI_title}" --icon image --inputbox "${msg_DPI}" "150" | grep [0-9] | grep -v [^0-9] | sed 's/^/-r /'`
-	imagesRootName=`kdialog --title "${msg_imagesRootName_title}" --caption "${msg_imagesRootName_title}" --icon image --inputbox "${msg_imagesRootName}" "${baseFileName}"`
-	mkdir -p "${msg_destDir}" || ( kdialog --error "${msg_createDir_error}" && exit )
+	dpi=`kdialog --title "${msg_DPI_title}" --caption "${msg_DPI_title}" --icon configure --inputbox "${msg_DPI}" "150" | grep [0-9] | grep -v [^0-9] | sed 's/^/-r /'`
+	imagesRootName=`kdialog --title "${msg_imagesRootName_title}" --caption "${msg_imagesRootName_title}" --icon edit-rename --inputbox "${msg_imagesRootName}" "${baseFileName}"`
+	mkdir -p "${msg_destDir}" || ( kdialog --icon folder --error "${msg_createDir_error}" && exit )
 	pdftoppm "${own_passwd}" ${options} ${dpi} ${range} "${@}" "${msg_destDir}/${imagesRootName}" && \
 	kdialog --title "${msg_selected_finish_title}" --passivepopup "${msg_finish}" 5
 }

@@ -1,6 +1,6 @@
 #
-# 	Part of servicemenu-pdf Version 0.3.5
-# 	Copyright (C) 2009 Giuseppe Benigno <giuseppe.benigno(at)egregorion.net>
+# 	Part of kde-service-menu-pdf Version 0.6
+# 	Copyright (C) 2014 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
 #
 # 	This program is free software: you can redistribute it and/or modify
 # 	it under the terms of the GNU General Public License as published by
@@ -15,63 +15,100 @@
 # 	You should have received a copy of the GNU General Public License
 # 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
+
 [Desktop Entry]
-Version=1.0
-Encoding=UTF-8
-ServiceTypes=application/pdf,application/x-pdf
-Icon=html
-TryExec=pdftohtml_kmenu.sh
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/pdf;
+Icon=text-html
+TryExec=pdftohtml
 Actions=all;selected;_SEPARATOR_;all_usrpwd;selected_usrpwd;_SEPARATOR_;all_ownpwd;selected_ownpwd;
 Name=pdftohtml service menu
+Name[de]=pdftohtml Servicemenü
+Name[es]=Menú de pdftohtml
 Name[gl]=Menu de pdftohtml
+Name[ru]=Меню pdftohtml
 X-KDE-Submenu=Convert to HTML
+X-KDE-Submenu[de]=Als HTML umwandeln
+X-KDE-Submenu[es]=Convertir a HTML
 X-KDE-Submenu[gl]=Converter em HTML
 X-KDE-Submenu[it]=Converti in HTML
+X-KDE-Submenu[ru]=Преобразовать в HTML
 
 [Desktop Action all]
-Icon=html
+Icon=text-html
 Name=All pages
+Name[de]=Alle Seiten
+Name[es]=Todas las páginas
 Name[gl]=Todas as páginas
 Name[it]=Tutte le pagine
+Name[ru]=Все страницы
 Exec=pdftohtml_kmenu.sh en all "%f"
+Exec[de]=pdftohtml_kmenu.sh de all "%f"
 Exec[it]=pdftohtml_kmenu.sh it all "%f"
+Exec[ru]=pdftohtml_kmenu.sh ru all "%f"
 
 [Desktop Action all_usrpwd]
-Icon=lock
+Icon=preferences-desktop-user-password
 Name=All pages (with user password)
+Name[de]=Alle Seiten (mit Benutzerpasswort)
+Name[es]=Todas las páginas (con clave de usuario)
 Name[gl]=Todas as páginas (com contra-sinal de usuário)
 Name[it]=Tutte le pagine (con password utente)
+Name[ru]=Все страницы (с паролем пользователя)
 Exec=pdftohtml_kmenu.sh en all_usr "%f"
+Exec[de]=pdftohtml_kmenu.sh de all_usr "%f"
 Exec[it]=pdftohtml_kmenu.sh it all_usr "%f"
+Exec[ru]=pdftohtml_kmenu.sh ru all_usr "%f"
 
 [Desktop Action all_ownpwd]
-Icon=lock
+Icon=preferences-desktop-cryptography
 Name=All pages (with owner password)
+Name[de]=Alle Seiten(mit Masterpasswort)
+Name[es]=Todas las páginas (con clave de proprietario)
 Name[gl]=Todas as páginas (com contra-sinal de proprietário)
 Name[it]=Tutte le pagine (con password proprietario)
+Name[ru]=Все страницы (с паролем владельца)
 Exec=pdftohtml_kmenu.sh en all_own "%f"
+Exec[de]=pdftohtml_kmenu.sh de all_own "%f"
 Exec[it]=pdftohtml_kmenu.sh it all_own "%f"
+Exec[ru]=pdftohtml_kmenu.sh ru all_own "%f"
 
 [Desktop Action selected]
-Icon=html
+Icon=text-html
 Name=Select pages range
-Name[gl]=Um rango de paǵinas selecionado
+Name[de]=Seitenbereich wählen
+Name[es]=Rango de páginas seleccionado
+Name[gl]=Um rango de páginas selecionado
 Name[it]=Seleziona le pagine
+Name[ru]=Выбрать диапазон страниц
 Exec=pdftohtml_kmenu.sh en selected "%f"
+Exec[de]=pdftohtml_kmenu.sh de selected "%f"
 Exec[it]=pdftohtml_kmenu.sh it selected "%f"
+Exec[ru]=pdftohtml_kmenu.sh ru selected "%f"
 
 [Desktop Action selected_usrpwd]
-Icon=lock
+Icon=preferences-desktop-user-password
 Name=Select pages range (with user password)
-Name[gl]=Um rango de paǵinas selecionado (com contra-sinal de usuário)
+Name[de]=Seitenbereich wählen (mit Benutzerpasswort)
+Name[es]=Rango de páginas seleccionado (con clave de usuario)
+Name[gl]=Um rango de páginas selecionado (com contra-sinal de usuário)
 Name[it]=Seleziona le pagine (con password utente)
+Name[ru]=Выбрать диапазон страниц (с паролем пользователя)
 Exec=pdftohtml_kmenu.sh en selected_usr "%f"
+Exec[de]=pdftohtml_kmenu.sh de selected_usr "%f"
 Exec[it]=pdftohtml_kmenu.sh it selected_usr "%f"
+Exec[ru]=pdftohtml_kmenu.sh ru selected_usr "%f"
 
 [Desktop Action selected_ownpwd]
-Icon=lock
+Icon=preferences-desktop-cryptography
 Name=Select pages range (with owner password)
-Name[gl]=Um rango de paǵinas selecionado (com contra-sinal de proprietário)
+Name[de]=Seitenbereich wählen (mit Masterpasswort)
+Name[es]=Rango de páginas seleccionado (con clave de proprietário)
+Name[gl]=Um rango de páginas selecionado (com contra-sinal de proprietário)
 Name[it]=Seleziona le pagine (con password proprietario)
+Name[ru]=Выбрать диапазон страниц (с паролем владельца)
 Exec=pdftohtml_kmenu.sh en selected_own "%f"
+Exec[de]=pdftohtml_kmenu.sh de selected_own "%f"
 Exec[it]=pdftohtml_kmenu.sh it selected_own "%f"
+Exec[ru]=pdftohtml_kmenu.sh ru selected_own "%f"

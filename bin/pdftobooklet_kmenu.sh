@@ -1,7 +1,7 @@
 #! /bin/sh
 #
-# 	Part of servicemenu-pdf Version 0.3.5
-# 	Copyright (C) 2009 Giuseppe Benigno <giuseppe.benigno(at)egregorion.net>
+# 	Part of kde-service-menu-pdf Version 0.6
+# 	Copyright (C) 2014 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
 #
 # 	This program is free software: you can redistribute it and/or modify
 # 	it under the terms of the GNU General Public License as published by
@@ -24,30 +24,18 @@ shift
 workDir="${1%/*}"; if [ ! -d "${workDir}" ]; then workDir="./"; fi
 fileName="${1##*/}"
 baseFileName="${fileName%.*}"
-totalPages=`pdftk "${@}" dump_data | grep "NumberOfPages" | cut -d" " -f 2-`
-
-## This is minimal content of empty pdf file.
-emptyPDF='%PDF-1.4
-5 0 obj <</Length 6 0 R/Filter /FlateDecode>> endobj
-4 0 obj <</Type/Page/MediaBox [0 0 612 792] /Parent 3 0 R /Resources<</ProcSet[/PDF] >> /Contents 5 0 R >> endobj
-3 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
-1 0 obj <</Type /Catalog /Pages 3 0 R /Metadata 7 0 R >> endobj
-7 0 obj <</Type/Metadata /Subtype/XML/Length 1287>>stream endstream endobj
-xref
-0 8
-trailer
-<< /Size 8 /Root 1 0 R /Info 2 0 R >>
-startxref
-%%EOF'
+workFile="${@}"
+originalTotalPages=`pdftk "${workFile}" dump_data | grep "NumberOfPages" | cut -d" " -f 2-`
+[ $((originalTotalPages % 4)) -eq 0 ] && [ ${originalTotalPages} -le 20 ] && pagesPerBookletHint=${originalTotalPages} || pagesPerBookletHint=20
 
 #### languages strings messages #################
-# Sintax for strings name is: msg_[$action]_$window_[$section]
+# Syntax for strings name is: msg_[$action]_$window_[$section]
 # For languages as sr@Latn use srLatn
 
 load_language_en () {
 	msg_pagesPerBooklet_title="Document \"${baseFileName}\""
-	msg_pagesPerBooklet="Pages per booklet (Total pages: $totalPages)"
-	msg_orientation_title="Document \"${baseFileName}\""
+	msg_pagesPerBooklet="Pages per booklet (suggest: $pagesPerBookletHint, total pages: $originalTotalPages)"
+	msg_orientation_title="Orientation of document \"${baseFileName}\""
 	msg_orientation_text="Select orientation of document \"${baseFileName}\""
 	msg_orientation_leftToRight="The document is in left-to-right language"
 	msg_orientation_rightToLeft="The document is in right-to-left language (such as Arabic or Hebrew)"
@@ -65,8 +53,8 @@ load_language_en () {
 
 load_language_it () {
 	msg_pagesPerBooklet_title="Documento \"${baseFileName}\""
-	msg_pagesPerBooklet="Pagine per opuscolo (Pagine totali: $totalPages)"
-	msg_orientation_title="Documento \"${baseFileName}\""
+	msg_pagesPerBooklet="Pagine per opuscolo (suggerite: $pagesPerBookletHint, pagine totali: $originalTotalPages)"
+	msg_orientation_title="Orientazione del documento \"${baseFileName}\""
 	msg_orientation_text="Seleziona l'orientazione del documento \"${baseFileName}\""
 	msg_orientation_leftToRight="Lingua da sinistra a destra (come inglese o italiano)"
 	msg_orientation_rightToLeft="Lingua da destra a sinistra (come arabo o ebraico)"
@@ -82,74 +70,97 @@ load_language_it () {
 	msg_finish="Completata."
 }
 
+load_language_de () {
+	msg_pagesPerBooklet_title="Dokument \"${baseFileName}\""
+	msg_pagesPerBooklet="Seiten pro Booklet (vorschlagen: $pagesPerBookletHint, Gesamte Seiten: $originalTotalPages)"
+	msg_orientation_title="Dokument \"${baseFileName}\""
+	msg_orientation_text="Ausrichtung des Dokuments \"${baseFileName}\" auswählen"
+	msg_orientation_leftToRight="Das Dokument liest sich von links nach rechts"
+	msg_orientation_rightToLeft="Das Dokument liest sich von rechts nach links (z.B. Hebräisch oder Arabisch)"
+	msg_oneFile="Wollen Sie alle Booklets in einer Datei?"
+	msg_oneFile_outputFileName="${baseFileName} (Booklet)"
+	msg_saveFile_title="Dokument speichern"
+	msg_progressbarDialog_title="Dokument \"${baseFileName}\""
+	msg_progressbarDialog_text="Wandle Dokument \"${baseFileName}\" in Booklet um"
+	msg_progressbarDialog_text2="Seiten werden umgewandelt ... "
+	msg_progressbarDialog_saving="Speichere Boocklet Nr."
+	msg_progressbarDialog_saving2="Speichere Booklet ..."
+	msg_finish_title="Umwandlung von \"${baseFileName}\""
+	msg_finish="Fertig."
+}
+
+load_language_ru () {
+	msg_pagesPerBooklet_title="Документ \"${baseFileName}\""
+	msg_pagesPerBooklet="Страниц в буклете (Предлагаю: $pagesPerBookletHint, Всего страниц: $originalTotalPages)"
+	msg_orientation_title="Orientation of document \"${baseFileName}\""
+	msg_orientation_text="Выбор ориентации для документа \"${baseFileName}\""
+	msg_orientation_leftToRight="Язык в документе слева на право"
+	msg_orientation_rightToLeft="Язык в документе справа на лево (такой как арабский или иврит)"
+	msg_oneFile="Вы хотите сделать весь буклет только в одном файле?"
+	msg_oneFile_outputFileName="${baseFileName} (буклет)"
+	msg_saveFile_title="Сохранить документ"
+	msg_progressbarDialog_title="Документ \"${baseFileName}\""
+	msg_progressbarDialog_text="Преобразование документа \"${baseFileName}\" в буклет"
+	msg_progressbarDialog_text2="Преобразование страниц ... "
+	msg_progressbarDialog_saving="Сохранение буклета N."
+	msg_progressbarDialog_saving2="Сохранение буклета ..."
+	msg_finish_title="Преобразование документа \"${baseFileName}\""
+	msg_finish="Готово."
+}
+
 ################################################
 
 all () {
-	pagesPerBooklet=`kdialog --caption "${msg_pagesPerBooklet_title}" --icon contents --combobox "${msg_pagesPerBooklet}" $(seq 4 4 $((totalPages*2+2)))` || exit
-	if [ x"$pagesPerBooklet" = x ]; then exit 0; fi
+	pagesPerBooklet=`kdialog --caption "${msg_pagesPerBooklet_title}" --icon configure --combobox "${msg_pagesPerBooklet}" $(seq 4 4 $((originalTotalPages*2+2)))` || exit
+	[ "$pagesPerBooklet" ] || pagesPerBooklet=$pagesPerBookletHint
 
-	case "`kdialog --caption "${msg_orientation_title}" --icon contents --radiolist "${msg_orientation_text}" 1 "${msg_orientation_leftToRight}" on 0 "${msg_orientation_rightToLeft}" off --geometry 350x150`" in
+	case "`kdialog --caption "${msg_orientation_title}" --icon format-text-direction-ltr --radiolist "${msg_orientation_text}" 1 "${msg_orientation_leftToRight}" on 0 "${msg_orientation_rightToLeft}" off --geometry 350x150`" in
 		0) rightToLeft="TRUE";;
 		1) rightToLeft="FALSE";;
 		*) exit 0;;
 	esac
 
-	## if necessary, add empty pages to document
-	empty_pages_to_add=$((pagesPerBooklet - (totalPages % pagesPerBooklet)))
-	if [ $empty_pages_to_add -eq 0 ];
-		then workFile="${@}"
-		else string=""
-			echo "${emptyPDF}" > "~empty.pdf"
-			for i in $(seq $empty_pages_to_add); do
-				string="${string} ~empty.pdf"
-			done
-			workFile="${workDir}/~${baseFileName}.pdf"
-			pdftk "${@}" ${string} cat output "${workFile}"
-			rm "${workDir}/~empty.pdf"
-			totalPages=$((totalPages + empty_pages_to_add))
-	fi
+	## calculate empty pages to add and final total pages
+	[ $originalTotalPages -eq $pagesPerBooklet ] && empty_pages_to_add=0 || empty_pages_to_add=$((pagesPerBooklet - (originalTotalPages % pagesPerBooklet)))
+	totalPages=$((originalTotalPages + empty_pages_to_add))
 
 	kdialog --yesno "${msg_oneFile}"
 	case "$?" in
 		0) oneFile="TRUE";
-			outputFileName=`kdialog --title "${msg_saveFile_title}" --caption "${msg_saveFile_title}" --icon filesaveas --getsavefilename "${workDir}/${msg_oneFile_outputFileName}.pdf" application/pdf` || exit;;
+			outputFileName=`kdialog --title "${msg_saveFile_title}" --caption "${msg_saveFile_title}" --icon document-save --getsavefilename "${workDir}/${msg_oneFile_outputFileName}.pdf" application/pdf` || exit;;
 		1) oneFile="FALSE";;
 		*) exit 0;;
 	esac
 
 	n='0'; startPage='0'; string=''
-	progressbarDialog=`kdialog -title "${msg_progressbarDialog_title}" --icon contents --progressbar "${msg_progressbarDialog_text}" $totalPages`
-	#qdbus $progressbarDialog org.kde.kdialog.ProgressDialog.showCancelButton true
-	#until test "true" = `qdbus $progressbarDialog wasCancelled`; do
+	progressbarDialog=`kdialog -title "${msg_progressbarDialog_title}" --icon kjournal --progressbar "${msg_progressbarDialog_text}" $totalPages`
+	##qdbus $progressbarDialog org.kde.kdialog.ProgressDialog.showCancelButton true
+	##until test "true" = `qdbus $progressbarDialog wasCancelled`; do
 		while [ "$(($startPage+$pagesPerBooklet))" -le "$totalPages" ]; do
-			a=$(($startPage+1))
-			b=$(($startPage+$pagesPerBooklet))
+			a=$((startPage+1))
+			b=$((startPage+pagesPerBooklet))
 			while [ "$a" -lt "$b" ]; do
-				if [ x"$rightToLeft" = x'FALSE' ];
-					then string="${string},${b},${a},$((a+1)),$((b-1))";
-					else string="${string},${a},${b},$((b-1)),$((a+1))";
-				fi
+				[ "$a" -gt "${originalTotalPages}" ] && aa='{}' && aa1='{}' || { aa=$a; aa1=$((a+1)); }
+				[ "$b" -gt "${originalTotalPages}" ] && bb='{}' && bb1='{}' || { bb=$b; bb1=$((b-1)); }
+				[ x"$rightToLeft" = x'FALSE' ] && string="${string},${bb},${aa},${aa1},${bb1}" || string="${string},${aa},${bb},${bb1},${aa1}"
 				a=$((a+2))
 				b=$((b-2))
 				qdbus $progressbarDialog org.kde.kdialog.ProgressDialog.setLabelText "${msg_progressbarDialog_saving} $(($startPage+1))-$(($startPage+$pagesPerBooklet))"
 				qdbus $progressbarDialog Set org.kde.kdialog.ProgressDialog value $a
 			done
+
 			if [ x"$oneFile" = x'FALSE' ];
 				then qdbus $progressbarDialog org.kde.kdialog.ProgressDialog.setLabelText "${msg_progressbarDialog_saving} ${n} ..."
 					n=$((n+1))
-					pdfnup "${workFile}" --pages "${string#,}" --outfile "${msg_oneFile_outputFileName} ($(($startPage+1))-$(($startPage+$pagesPerBooklet))).pdf";
+					pdfnup --outfile "${outputFileName}" -- "${workFile}" "${string#,}"
 					string=''
 					sleep 1
 			fi
 			startPage=$(($startPage+$pagesPerBooklet))
 		done
-		if [ x"$oneFile" = x'TRUE' ];
-			then qdbus $progressbarDialog org.kde.kdialog.ProgressDialog.setLabelText "${msg_progressbarDialog_saving2}"
-				pdfnup "${workFile}" --pages "${string#,}" --outfile "${outputFileName}"
-		fi
-	#done
+		[ x"$oneFile" = x'TRUE' ] && qdbus $progressbarDialog org.kde.kdialog.ProgressDialog.setLabelText "${msg_progressbarDialog_saving2}" && pdfnup --outfile "${outputFileName}" -- "${workFile}" "${string#,}"
+	##done
 	qdbus $progressbarDialog org.kde.kdialog.ProgressDialog.close
-	rm "${workFile}"
 	kdialog --title "${msg_finish_title}" --passivepopup "${msg_finish}" 5
 }
 

@@ -1,6 +1,6 @@
 #
-# 	Part of servicemenu-pdf Version 0.3.5
-# 	Copyright (C) 2009 Giuseppe Benigno <giuseppe.benigno(at)egregorion.net>
+# 	Part of kde-service-menu-pdf Version 0.6
+# 	Copyright (C) 2014 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
 #
 # 	This program is free software: you can redistribute it and/or modify
 # 	it under the terms of the GNU General Public License as published by
@@ -15,115 +15,180 @@
 # 	You should have received a copy of the GNU General Public License
 # 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
+
 [Desktop Entry]
-Version=1.0
-Encoding=UTF-8
-ServiceTypes=application/pdf,application/x-pdf
-Icon=gv
-TryExec=ghostscript_kmenu.sh
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=application/pdf;
+Icon=application-pdf
+TryExec=gs
 Actions=optimize;_SEPARATOR_;png16m;png256;png16;pnggray;pngmono;pngalpha;_SEPARATOR_;jpeggray;jpeg;_SEPARATOR_;tiffg3;tiffg32d;tiffg4;
 Name=ghostscript service menu
+Name[de]=Gehostscript Servicemenü
+Name[es]=Menú de ghostscript
 Name[gl]=Menu de ghostscript
+Name[ru]=Меню службы ghostscript
 X-KDE-Submenu=Ghostscript
+X-KDE-Submenu[ru]=Изменить через Ghostscript
 
 [Desktop Action optimize]
-Icon=button_ok
+Icon=dialog-ok
 Name=Optimize document
-Name[it]=Ottimizza documento
+Name[de]=Dokument optimieren
+Name[es]=Optimizar documento
 Name[gl]=Optimizar documento
+Name[it]=Ottimizza documento
+Name[ru]=Оптимизация документа
 Exec=ghostscript_kmenu.sh en optimize "%f"
+Exec[de]=ghostscript_kmenu.sh de optimize "%f"
 Exec[it]=ghostscript_kmenu.sh it optimize "%f"
+Exec[ru]=ghostscript_kmenu.sh ru optimize "%f"
 
 ################################################################################
 
 [Desktop Action png16m]
-Icon=image
+Icon=image-png
 Name=Convert to png (full colors)
-Name[it]=Converti in png (full colors)
+Name[de]=Als PNG umwandeln (alle Farben)
+Name[es]=Convertir a png (todos los colores)
 Name[gl]=Converter em png (todas as cores)
+Name[it]=Converti in png (full colors)
+Name[ru]=Преобразовать в PNG (полный диапазон цветов)
 Exec=ghostscript_kmenu.sh en png16m "%f"
+Exec[de]=ghostscript_kmenu.sh de png16m "%f"
 Exec[it]=ghostscript_kmenu.sh it png16m "%f"
+Exec[ru]=ghostscript_kmenu.sh ru png16m "%f"
 
 [Desktop Action png256]
-Icon=image
+Icon=image-png
 Name=Convert to png (256 colors)
-Name[it]=Converti in png (256 colors)
+Name[de]=Als PNG umwandeln (256 Farben)
+Name[es]=Convertir a png (256 colores)
 Name[gl]=Converter em png (256 cores)
+Name[it]=Converti in png (256 colors)
+Name[ru]=Преобразовать в PNG (256 цветов)
 Exec=ghostscript_kmenu.sh en png256 "%f"
+Exec[de]=ghostscript_kmenu.sh de png256 "%f"
 Exec[it]=ghostscript_kmenu.sh it png256 "%f"
+Exec[ru]=ghostscript_kmenu.sh ru png256 "%f"
 
 [Desktop Action png16]
-Icon=image
+Icon=image-png
 Name=Convert to png (16 colors)
-Name[it]=Converti in png (16 colors)
+Name[de]=Als PNG umwandeln (16 Farben)
+Name[es]=Convertir a png (16 colores)
 Name[gl]=Converter em png (16 cores)
+Name[it]=Converti in png (16 colors)
+Name[ru]=Преобразовать в PNG (16 цветов)
 Exec=ghostscript_kmenu.sh en png16 "%f"
+Exec[de]=ghostscript_kmenu.sh de png16 "%f"
 Exec[it]=ghostscript_kmenu.sh it png16 "%f"
+Exec[ru]=ghostscript_kmenu.sh ru png16 "%f"
 
 [Desktop Action pnggray]
-Icon=image
+Icon=image-png
 Name=Convert to png (gray tones)
-Name[it]=Converti in png (toni di grigio)
+Name[de]=Als PNG umwandeln (Graustufen)
+Name[es]=Convertir a png (tonos de gris)
 Name[gl]=Converter em png (tons aborralhados)
+Name[it]=Converti in png (toni di grigio)
+Name[ru]=Преобразовать в PNG (серые тона)
 Exec=ghostscript_kmenu.sh en pnggray "%f"
+Exec[de]=ghostscript_kmenu.sh de pnggray "%f"
 Exec[it]=ghostscript_kmenu.sh it pnggray "%f"
+Exec[ru]=ghostscript_kmenu.sh ru pnggray "%f"
 
 [Desktop Action pngmono]
-Icon=image
+Icon=image-png
 Name=Convert to png (black and white)
-Name[it]=Converti in png (bianco e nero)
+Name[de]=Als PNG umwandeln (schwarz / weiß)
+Name[es]=Convertir a png (blanco y negro)
 Name[gl]=Converter em png (branco e negro)
+Name[it]=Converti in png (bianco e nero)
+Name[ru]=Преобразовать в PNG (черно белый)
 Exec=ghostscript_kmenu.sh en pngmono "%f"
+Exec[de]=ghostscript_kmenu.sh de pngmono "%f"
 Exec[it]=ghostscript_kmenu.sh it pngmono "%f"
+Exec[ru]=ghostscript_kmenu.sh ru pngmono "%f"
 
 [Desktop Action pngalpha]
-Icon=image
+Icon=image-png
 Name=Convert to png (transparency)
-Name[it]=Converti in png (con trasparenza)
+Name[de]=Als PNG umwandeln (transparent)
+Name[es]=Convertir a png (con transparencia)
 Name[gl]=Converter em png (com transparéncia)
+Name[it]=Converti in png (con trasparenza)
+Name[ru]=Преобразовать в PNG (прозрачный)
 Exec=ghostscript_kmenu.sh en pngalpha "%f"
+Exec[de]=ghostscript_kmenu.sh de pngalpha "%f"
 Exec[it]=ghostscript_kmenu.sh it pngalpha "%f"
+Exec[ru]=ghostscript_kmenu.sh ru pngalpha "%f"
 
 ################################################################################
 
 [Desktop Action jpeggray]
-Icon=image
+Icon=image-jpeg
 Name=Convert to jpeg (gray tones)
-Name[it]=Converti in jpeg (toni di grigio)
+Name[de]=Als JPG umwandeln (Graustufen)
+Name[es]=Convertir a jpeg (tonos de gris)
 Name[gl]=Converter em jpeg (tons aborralhados)
+Name[it]=Converti in jpeg (toni di grigio)
+Name[ru]=Преобразовать в JPEG (серые тона)
 Exec=ghostscript_kmenu.sh en jpeggray "%f"
+Exec[de]=ghostscript_kmenu.sh de jpeggray "%f"
 Exec[it]=ghostscript_kmenu.sh it jpeggray "%f"
+Exec[ru]=ghostscript_kmenu.sh ru jpeggray "%f"
 
 [Desktop Action jpeg]
-Icon=image
+Icon=image-jpeg
 Name=Convert to jpeg (color)
-Name[it]=Converti in jpeg (colore)
+Name[de]=Als JPG umwandeln (Farbe)
+Name[es]=Convertir a jpeg (color)
 Name[gl]=Converter em jpeg (cor)
+Name[it]=Converti in jpeg (colore)
+Name[ru]=Преобразовать в JPEG (цветой)
 Exec=ghostscript_kmenu.sh en jpeg "%f"
+Exec[de]=ghostscript_kmenu.sh de jpeg "%f"
 Exec[it]=ghostscript_kmenu.sh it jpeg "%f"
+Exec[ru]=ghostscript_kmenu.sh ru jpeg "%f"
 
 ################################################################################
 
 [Desktop Action tiffg3]
-Icon=image
+Icon=application-postscript
 Name=Convert to fax (G3 encoding)
-Name[it]=Converti in fax (codifica G3)
+Name[de]=Als tiff umwandeln (G3 encoding)
+Name[es]=Convertir a fax (codificación G3)
 Name[gl]=Converter em fax (codificaçom G3 encoding)
+Name[it]=Converti in fax (codifica G3)
+Name[ru]=Преобразование на факс (кодирование G3)
 Exec=ghostscript_kmenu.sh en tiffg3 "%f"
+Exec[de]=ghostscript_kmenu.sh de tiffg3 "%f"
 Exec[it]=ghostscript_kmenu.sh it tiffg3 "%f"
+Exec[ru]=ghostscript_kmenu.sh ru tiffg3 "%f"
 
 [Desktop Action tiffg32d]
-Icon=image
+Icon=application-postscript
 Name=Convert to fax (2-D G3 encoding)
-Name[it]=Converti in fax (codifica 2-D G3)
+Name[de]=Als tiff umwandeln (2-D G3 encoding)
+Name[es]=Convertir a fax (codificación 2-D G3)
 Name[gl]=Converter em fax (codificaçom 2-D G3)
+Name[it]=Converti in fax (codifica 2-D G3)
+Name[ru]=Преобразование на факс (кодирование 2-D G3)
 Exec=ghostscript_kmenu.sh en tiffg32d "%f"
+Exec[de]=ghostscript_kmenu.sh de tiffg3 "%f"
 Exec[it]=ghostscript_kmenu.sh it tiffg3 "%f"
+Exec[ru]=ghostscript_kmenu.sh ru tiffg3 "%f"
 
 [Desktop Action tiffg4]
-Icon=image
+Icon=application-postscript
 Name=Convert to fax (G4 encoding)
-Name[it]=Converti in fax (codifica G4)
+Name[de]=Als tiff umwandeln (G4 encoding)
+Name[es]=Convertir a fax (codificación G4)
 Name[gl]=Converter em fax (codificaçom G4)
+Name[it]=Converti in fax (codifica G4)
+Name[ru]=Преобразование на факс (G4)
 Exec=ghostscript_kmenu.sh en tiffg4 "%f"
+Exec[de]=ghostscript_kmenu.sh de tiffg4 "%f"
 Exec[it]=ghostscript_kmenu.sh it tiffg4 "%f"
+Exec[ru]=ghostscript_kmenu.sh ru tiffg4 "%f"
