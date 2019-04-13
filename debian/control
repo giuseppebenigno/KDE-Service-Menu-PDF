@@ -1,0 +1,22 @@
+Source: kde-service-menu-pdf
+Section: kde
+Priority: optional
+Maintainer: Giuseppe Benigno <giuseppe.benigno@gmail.com>
+Build-Depends: debhelper (>= 9)
+Standards-Version: 3.9.8
+Homepage: http://www.egregorion.net
+
+Package: kde-service-menu-pdf
+Architecture: all
+Depends: dolphin (>= 18) | konqueror (>= 18), ghostscript, pdf2djvu, poppler-utils, texlive-extra-utils
+Description: Manage and modify PDF documents using Dolphin/Konqueror
+ kde-service-menu-pdf is a package that extends the functionalities of Dolphin
+ or Konqueror adding many additionally sensible menu, reachables with right
+ click on the files. It's similar to gnome nautilus actions.
+ These actions are related to pdf files.
+ .
+ You can extract pages or images, optimize, join, print, rotate,
+ detach files, repaginate, converto to djvu, html, plain text, ps,
+ image (png, jpg, fax), converto to booklet and many others actions.
+ .
+ Copyright (C) 2007-2019 Giuseppe Benigno <giuseppe.benigno@gmail.com>

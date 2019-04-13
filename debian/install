@@ -1,0 +1,5 @@
+data/bin/* /usr/bin/
+
+data/doc/* /usr/share/doc/kde-service-menu-pdf/
+
+data/ServiceMenus/* /usr/share/kservices5/ServiceMenus/pdf/
