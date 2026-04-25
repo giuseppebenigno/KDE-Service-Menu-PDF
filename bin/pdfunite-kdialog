@@ -212,6 +212,11 @@ merge () {
 	## Reload language strings with current variables
 	load_language
 
+	## Limit filename length to avoid filesystem errors (max 255, we stay safe at 150)
+	if [ ${#base_file_name_list} -gt 150 ]; then
+		base_file_name_list="merged_documents"
+	fi
+
 	output_file_name="${work_dir}/${base_file_name_list}.pdf"
 	if [ -f "${output_file_name}" ]; then
 		output_file_name=$("${kdialog_bin}" --title "${msg_common_save_file_title}" --getsavefilename "${work_dir}/${output_file_name}" application/pdf) || exit 0
@@ -237,6 +242,10 @@ add () {
 		load_language
 
 		output_file_name="${work_dir}/${base_file_name}, ${pdf_to_addBaseFileName}.pdf"
+		if [ ${#output_file_name} -gt 255 ]; then
+			output_file_name="${work_dir}/merged.pdf"
+		fi
+
 		if [ -e "${output_file_name}" ]; then
 			output_file_name=$("${kdialog_bin}" --title "${msg_common_save_file_title}" --getsavefilename "${output_file_name}" application/pdf) || exit 0
 		fi

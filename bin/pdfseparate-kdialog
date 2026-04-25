@@ -402,6 +402,13 @@ burst () {
 		fi
 
 		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		
+		## Check if file is protected (pdfseparate doesn't support passwords)
+		is_protected=$("${pdfinfo_bin}" "${input}" 2>&1 | grep -q "Incorrect password\|Command Line Error" && echo "yes" || echo "no")
+		if [ "${is_protected}" = "yes" ]; then
+			"${kdialog_bin}" --title "${msg_burst_finish_title}" --error "${msg_common_finish_error}: Encrypted PDF not supported by pdfseparate"
+			continue
+		fi
 
 		output_file_name="${output_dir_name}/"${len}".pdf"
 
