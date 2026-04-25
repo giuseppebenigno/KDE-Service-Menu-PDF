@@ -257,7 +257,7 @@ kdialog_bin=$(command -v kdialog)
 [ -z "${kdialog_bin}" ] && echo "kdialog not found!" && exit 1
 
 pdfunite_bin=$(command -v pdfunite)
-[ -z "${pdfunite_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfunite_not_found_text}" && exit 2
+[ -z "${pdfunite_bin}" ] && { "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfunite_not_found_text}"; exit 2; }
 
 action="${1}"
 shift

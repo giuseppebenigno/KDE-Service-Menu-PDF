@@ -165,7 +165,7 @@ load_language_es () {
 	msg_insert_password_own="Por favor, introduzca la contraseña principal:"
 
 	msg_input_pages_range_title="Rango de páginas"
-	msg_input_pages_range="El rango se define con la siguiente sintaxis: PRIMERA-ULTIMA${new_line}PRIMERA e ULTIMA son, respectivamente, la primera e última página del rango.${new_line}Si desea referirse a la última página del documento, omita el número.${new_line}${new_line}Ejemplos:${new_line}  3 se procesará solo la página 3${new_line}  3- se procesarán le páginas desde la número 3 hasta la última${new_line}  5-8 se procesarán le páginas 5 a 8${new_line}  -8 se procesarán le páginas de la 1 a la 8${new_line}${new_line}Introduzca el rango de páginas a procesar:"
+	msg_input_pages_range="El rango se define con la siguiente sintaxis: PRIMERA-ULTIMA${new_line}PRIMERA e ULTIMA son, respectivamente, la primera e última página del rango.${new_line}Si desea referirse a la última página del documento, omita el número.${new_line}${new_line}Ejemplos:${new_line}  3 se procesará solo la página 3${new_line}  3- se procesarán las páginas desde la número 3 hasta la última${new_line}  5-8 se procesarán las páginas 5 a 8${new_line}  -8 se procesarán las páginas de la 1 a la 8${new_line}${new_line}Introduzca el rango de páginas a procesar:"
 
 	msg_dest_dir="${file_name} (imágenes extraídas)"
 	msg_create_dir_error="¡No se puede crear el directorio de destino para las imágenes!"
@@ -303,10 +303,10 @@ kdialog_bin=$(command -v kdialog)
 [ -z "${kdialog_bin}" ] && echo "kdialog not found!" && exit 1
 
 pdfinfo_bin=$(command -v pdfinfo)
-[ -z "${pdfinfo_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfinfo_not_found_text}" && exit 2
+[ -z "${pdfinfo_bin}" ] && { "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfinfo_not_found_text}"; exit 2; }
 
 pdfimages_bin=$(command -v pdfimages)
-[ -z "${pdfimages_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfimages_not_found_text}" && exit 2
+[ -z "${pdfimages_bin}" ] && { "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfimages_not_found_text}"; exit 2; }
 
 action="${1}"
 shift

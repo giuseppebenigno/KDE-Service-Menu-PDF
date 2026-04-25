@@ -621,7 +621,7 @@ kdialog_bin=$(command -v kdialog)
 [ -z "${kdialog_bin}" ] && echo "kdialog not found!" && exit 1
 
 gs_bin=$(command -v gs)
-[ -z "${gs_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_gs_not_found_text}" && exit 2
+[ -z "${gs_bin}" ] && { "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_gs_not_found_text}"; exit 2; }
 
 pdfinfo_bin=$(command -v pdfinfo)
 

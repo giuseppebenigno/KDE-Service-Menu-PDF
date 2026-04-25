@@ -299,10 +299,10 @@ kdialog_bin=$(command -v kdialog)
 [ -z "${kdialog_bin}" ] && echo "kdialog not found!" && exit 1
 
 pdfinfo_bin=$(command -v pdfinfo)
-[ -z "${pdfinfo_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfinfo_not_found_text}" && exit 2
+[ -z "${pdfinfo_bin}" ] && { "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfinfo_not_found_text}"; exit 2; }
 
 pdfnup_bin=$(command -v pdfnup)
-[ -z "${pdfnup_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfnup_not_found_text}" && exit 2
+[ -z "${pdfnup_bin}" ] && { "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfnup_not_found_text}"; exit 2; }
 
 nup="${1}"
 shift

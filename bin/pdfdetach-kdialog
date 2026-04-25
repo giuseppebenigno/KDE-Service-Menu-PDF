@@ -234,7 +234,7 @@ kdialog_bin=$(command -v kdialog)
 [ -z "${kdialog_bin}" ] && echo "kdialog not found!" && exit 1
 
 pdfdetach_bin=$(command -v pdfdetach)
-[ -z "${pdfdetach_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfdetach_not_found_text}" && exit 2
+[ -z "${pdfdetach_bin}" ] && { "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfdetach_not_found_text}"; exit 2; }
 
 action="${1}"
 shift

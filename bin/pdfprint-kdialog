@@ -115,7 +115,7 @@ load_language_fa () {
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_lpstat_not_found_text="¡No se ha encontrado el software lpstat! Por favor, instale CUPS."
-	msg_common_lpr_not_found_text="¡No se ha trovato il software lpr! Por favor, instale CUPS."
+	msg_common_lpr_not_found_text="¡No se ha encontrado el software lpr! Por favor, instale CUPS."
 	msg_common_finish_ok="Completado."
 	msg_common_finish_error="Ha ocurrido un error."
 	msg_common_file_not_found="Archivo no encontrado."
@@ -204,9 +204,9 @@ kdialog_bin=$(command -v kdialog)
 [ -z "${kdialog_bin}" ] && echo "kdialog not found!" && exit 1
 
 lpstat_bin=$(command -v lpstat)
-[ -z "${lpstat_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_lpstat_not_found_text}" && exit 2
+[ -z "${lpstat_bin}" ] && { "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_lpstat_not_found_text}"; exit 2; }
 
 lpr_bin=$(command -v lpr)
-[ -z "${lpr_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_lpr_not_found_text}" && exit 2
+[ -z "${lpr_bin}" ] && { "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_lpr_not_found_text}"; exit 2; }
 
 print "${@}" && exit 0

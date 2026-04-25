@@ -183,7 +183,7 @@ kdialog_bin=$(command -v kdialog)
 [ -z "${kdialog_bin}" ] && echo "kdialog not found!" && exit 1
 
 pdfbook_bin=$(command -v pdfbook)
-[ -z "${pdfbook_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfbook_not_found_text}" && exit 2
+[ -z "${pdfbook_bin}" ] && { "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfbook_not_found_text}"; exit 2; }
 
 booklet "${@}"
 
