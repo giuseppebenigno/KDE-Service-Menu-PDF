@@ -164,6 +164,34 @@ load_language_pt () {
 	msg_save_file_title="Salvar documento"
 }
 
+load_language_pl () {
+	msg_common_software_not_found_title="Nie znaleziono komponentu"
+	msg_common_pdfinfo_not_found_text="Nie znaleziono oprogramowania pdfinfo! Proszę zainstalować poppler-utils."
+	msg_common_pdftotext_not_found_text="Nie znaleziono oprogramowania pdftotext! Proszę zainstalować poppler-utils."
+	msg_common_action_not_found_text="Żądana akcja nie jest zaimplementowana."
+	msg_common_file_not_found="Nie znaleziono pliku."
+	msg_common_finish_title="Konwersja dokumentu \"${file_name}\""
+	msg_common_finish_ok="Zakończono."
+	msg_common_finish_error="Wystąpił błąd."
+
+	msg_insert_password_title="Wprowadź hasło"
+	msg_insert_password_usr="Proszę podać hasło użytkownika:"
+	msg_insert_password_own="Proszę podać główne hasło:"
+
+	msg_input_pages_range_title="Zakres stron"
+	msg_input_pages_range="Zakres jest zdefiniowany przez następującą składnię: PIERWSZA-OSTATNIA${new_line}PIERWSZA i OSTATNIA to odpowiednio pierwsza i ostatnia strona zakresu.${new_line}Jeśli chcesz odnieść się do ostatniej strony dokumentu, pomiń numer.${new_line}${new_line}Przykłady:${new_line}  3 przetworzona zostanie tylko strona 3${new_line}  3- przetworzone zostaną strony od numeru 3 do ostatniej${new_line}  5-8 przetworzone zostaną strony od 5 do 8${new_line}  -8 przetworzone zostaną strony od 1 do 8${new_line}${new_line}Wprowadź zakres stron do przetworzenia:"
+
+	msg_options_title="Preferencje"
+	msg_options="Wybierz opcje konwersji"
+	msg_options_layout="Zachowaj oryginalny układ fizyczny"
+	msg_options_html="Wygeneruj prosty plik HTML"
+	msg_options_no_breaks="Nie wstawiaj podziałów stron (wszystko na jednej stronie)"
+
+	msg_alert_overwrite_title="Zastąpić wszystko?"
+	msg_alert_overwrite_text="Jeden lub więcej plików docelowych już istnieje! Zastąpić wszystko?"
+	msg_save_file_title="Zapisz dokument"
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."

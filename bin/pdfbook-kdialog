@@ -96,6 +96,18 @@ load_language_es () {
 	msg_common_finish_title="Fin"
 }
 
+load_language_pl () {
+	msg_common_software_not_found_title="Nie znaleziono komponentu"
+	msg_common_pdfbook_not_found_text="Nie znaleziono oprogramowania pdfbook! Proszę zainstalować texlive-extra-utils."
+	msg_common_file_not_found="Nie znaleziono pliku."
+
+	msg_booklet_suffix="Broszura"
+	msg_booklet_finish_title="Paginacja dokumentu \"${base_file_name}\""
+	msg_booklet_finish_ok="Zakończono."
+	msg_common_finish_error="Wystąpił błąd."
+	msg_common_finish_title="Koniec"
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_pdfbook_not_found_text="Программное обеспечение pdfbook не найдено! Установите texlive-extra-utils."

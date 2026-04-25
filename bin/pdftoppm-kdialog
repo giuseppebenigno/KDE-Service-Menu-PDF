@@ -190,6 +190,39 @@ load_language_pt () {
 	msg_create_dir_error="Não é possível criar o diretório de destino para as imagens!"
 }
 
+load_language_pl () {
+	msg_common_software_not_found_title="Nie znaleziono komponentu"
+	msg_common_pdfinfo_not_found_text="Nie znaleziono oprogramowania pdfinfo! Proszę zainstalować poppler-utils."
+	msg_common_pdftoppm_not_found_text="Nie znaleziono oprogramowania pdftoppm! Proszę zainstalować poppler-utils."
+	msg_common_action_not_found_text="Żądana akcja nie jest zaimplementowana."
+	msg_common_file_not_found="Nie znaleziono pliku."
+	msg_common_finish_title="Konwersja dokumentu \"${file_name}\""
+	msg_common_finish_ok="Zakończono."
+	msg_common_finish_error="Wystąpił błąd."
+
+	msg_insert_password_title="Wprowadź hasło"
+	msg_insert_password_usr="Proszę podać hasło użytkownika dla dokumentu \"${file_name}\":"
+	msg_insert_password_own="Proszę podać główne hasło dla dokumentu \"${file_name}\":"
+
+	msg_input_pages_range_title="Zakres stron"
+	msg_input_pages_range="Zakres jest zdefiniowany przez następującą składnię: PIERWSZA-OSTATNIA${new_line}PIERWSZA i OSTATNIA to odpowiednio pierwsza i ostatnia strona zakresu.${new_line}Jeśli chcesz odnieść się do ostatniej strony dokumentu, pomiń numer.${new_line}${new_line}Przykłady:${new_line}  3 przetworzona zostanie tylko strona 3${new_line}  3- przetworzone zostaną strony od numeru 3 do ostatniej${new_line}  5-8 przetworzone zostaną strony od 5 do 8${new_line}  -8 przetworzone zostaną strony od 1 do 8${new_line}${new_line}Wprowadź zakres stron do przetworzenia:"
+
+	msg_dpi_title="Rozdzielczość w DPI"
+	msg_dpi="Konwersja \"${file_name}\". Ustaw rozdzielczość w DPI (domyślnie 150):"
+
+	msg_options_title="Preferencje"
+	msg_options="Wybierz opcje konwersji dla \"${file_name}\""
+	msg_options_color="wygeneruj kolorowy plik PPM"
+	msg_options_gray="wygeneruj plik PGM w skali szarości"
+	msg_options_mono="wygeneruj monochromatyczny plik PBM"
+
+	msg_images_root_name_title="Wprowadź prefiks obrazów"
+	msg_images_root_name="Nazwa obrazów będzie się składać z prefiksu (bez spacji) oraz kolejnego numeru (${file_name}-000.ppm, ${file_name}-001.ppm ...). Zmień prefiks lub pozostaw wartość domyślną:"
+
+	msg_dest_dir="${base_file_name} (obrazy)"
+	msg_create_dir_error="Nie można utworzyć katalogu docelowego dla obrazów!"
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."

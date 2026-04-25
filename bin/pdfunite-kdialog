@@ -104,6 +104,22 @@ load_language_pt () {
 	msg_add_finish_title="Adicionado um documento a \"${base_file_name}\""
 }
 
+load_language_pl () {
+	msg_common_software_not_found_title="Nie znaleziono komponentu"
+	msg_common_pdfunite_not_found_text="Nie znaleziono oprogramowania pdfunite! Proszę zainstalować poppler-utils."
+	msg_common_action_not_found_text="Żądana akcja nie jest zaimplementowana."
+	msg_common_file_not_found="Nie znaleziono pliku."
+	msg_common_save_file_title="Zapisz plik ..."
+	msg_common_finish_ok="Zakończono."
+	msg_common_finish_error="Wystąpił błąd."
+
+	msg_merge_one_file_only="Nie można połączyć tylko jednego pliku. Proszę wybrać co najmniej dwa."
+	msg_merge_finish_title="Połączenie dokumentów \"${base_file_name_list}\""
+
+	msg_add_open_file="Wybierz dokument do dodania"
+	msg_add_finish_title="Dodano dokument do \"${base_file_name}\""
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_pdfunite_not_found_text="¡No si ha encontrado el software pdfunite! Por favor, instale poppler-utils."

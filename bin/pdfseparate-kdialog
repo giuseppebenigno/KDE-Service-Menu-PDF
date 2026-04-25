@@ -145,6 +145,31 @@ load_language_pt () {
 	msg_burst_finish_title="Dividir o documento \"${file_name}\" em páginas individuais"
 }
 
+load_language_pl () {
+	msg_common_software_not_found_title="Nie znaleziono komponentu"
+	msg_common_pdfinfo_not_found_text="Nie znaleziono oprogramowania pdfinfo! Proszę zainstalować poppler-utils."
+	msg_common_pdfseparate_not_found_text="Nie znaleziono oprogramowania pdfseparate! Proszę zainstalować poppler-utils."
+	msg_common_action_not_found_text="Żądana akcja nie jest zaimplementowana."
+	msg_common_file_not_found="Nie znaleziono pliku."
+	msg_common_finish_ok="Zakończono."
+	msg_common_finish_error="Wystąpił błąd."
+	msg_common_finish_title="Koniec"
+	msg_common_select_output_dir="Wybierz katalog docelowy"
+
+	msg_range_input_pages_range_title="Zakres ekstrakcji"
+	msg_range_input_pages_range="Wprowadź jeden lub więcej zakresów stron do wyodrębnienia.${new_line}Każdy zakres należy określić za pomocą następującej składni: PIERWSZA-OSTATNIA${new_line}PIERWSZA i OSTATNIA to odpowiednio pierwsza i ostatnia strona zakresu.${new_line}Aby wprowadzić więcej zakresów, oddziel je przecinkiem lub spacją.${new_line}Jeśli chcesz odnieść się do ostatniej strony, pomiń numer.${new_line}${new_line}Na przykład: wpisując 1 5-8 15- wyodrębnisz strony 1, 5, 6, 7, 8 oraz od 15 do ostatniej strony."
+
+	msg_range_finish_title="Wyodrębnienie stron z dokumentu \"${file_name}\""
+
+	msg_odd_output_dir_name="${base_file_name} (strony nieparzyste)"
+	msg_odd_finish_title="Wyodrębnienie wszystkich nieparzystych stron z dokumentu \"${file_name}\""
+
+	msg_even_output_dir_name="${base_file_name} (strony parzyste)"
+	msg_even_finish_title="Wyodrębnienie wszystkich parzystych stron z dokumentu \"${file_name}\""
+
+	msg_burst_finish_title="Podział dokumentu \"${file_name}\" na pojedyncze strony"
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."

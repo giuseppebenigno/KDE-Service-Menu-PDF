@@ -134,6 +134,28 @@ load_language_pt () {
 	msg_rotate_flip_finish_title="Espelhar o documento \"${base_file_name}\""
 }
 
+load_language_pl () {
+	msg_common_software_not_found_title="Nie znaleziono komponentu"
+	msg_common_pdfinfo_not_found_text="Nie znaleziono oprogramowania pdfinfo! Proszę zainstalować poppler-utils."
+	msg_common_pdfjam_not_found_text="Nie znaleziono oprogramowania pdfjam! Proszę zainstalować texlive-extra-utils."
+	msg_common_action_not_found_text="Żądana akcja nie jest zaimplementowana."
+	msg_common_file_not_found="Nie znaleziono pliku."
+	msg_common_finish_ok="Zakończono."
+	msg_common_finish_error="Wystąpił błąd."
+
+	msg_rotate_left_save_file_name=" (obrócony w lewo)"
+	msg_rotate_left_finish_title="Obrót w lewo dokumentu \"${base_file_name}\""
+
+	msg_rotate_right_save_file_name=" (obrócony w prawo)"
+	msg_rotate_right_finish_title="Obrót w prawo dokumentu \"${base_file_name}\""
+
+	msg_rotate_overturn_save_file_name=" (odwrócony)"
+	msg_rotate_overturn_finish_title="Odwrócenie dokumentu \"${base_file_name}\""
+
+	msg_rotate_flip_save_file_name=" (odbity)"
+	msg_rotate_flip_finish_title="Odbicie lustrzane dokumentu \"${base_file_name}\""
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."

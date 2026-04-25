@@ -92,6 +92,19 @@ load_language_pt () {
 	msg_info_title="Informação"
 }
 
+load_language_pl () {
+	msg_common_software_not_found_title="Nie znaleziono komponentu"
+	msg_common_finish_error="Wystąpił błąd."
+	msg_common_finish_title="Koniec"
+	msg_common_file_not_found="Nie znaleziono pliku."
+
+	msg_insert_password_title="Wprowadź hasło"
+	msg_insert_password_usr="Proszę podać hasło użytkownika:"
+	msg_insert_password_own="Proszę podać główne hasło:"
+
+	msg_info_title="Informacje"
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_finish_error="Ha ocurrido un error."

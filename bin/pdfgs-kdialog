@@ -200,6 +200,50 @@ load_language_pt () {
 	msg_tiff_finish_title="Conversão do documento \"${file_name}\""
 }
 
+load_language_pl () {
+	msg_common_software_not_found_title="Nie znaleziono komponentu"
+	msg_common_gs_not_found_text="Nie znaleziono oprogramowania gs! Proszę zainstalować Ghostscript."
+	msg_common_create_dir_error="Nie można utworzyć katalogu docelowego dla obrazów!"
+	msg_common_action_not_found_text="Żądana akcja nie jest zaimplementowana."
+	msg_common_finish_ok="Zakończono."
+	msg_common_finish_error="Wystąpił błąd."
+	msg_common_file_not_found="Nie znaleziono pliku."
+	msg_common_save_file_title="Zapisz dokument"
+	msg_common_finish_title="Koniec"
+
+	msg_optimize_pdfsettings_title="Rozdzielczość dokumentu"
+	msg_optimize_pdfsettings_text="Wybierz rozdzielczość"
+	msg_optimize_initial_output_file_name="${work_dir}/${base_file_name} (zoptymalizowany).pdf"
+	msg_optimize_finish_title="Optymalizacja dokumentu \"${file_name}\""
+
+	msg_pdfa1b_finish_title="Konwersja do PDF/A-1b"
+	msg_pdfa2b_finish_title="Konwersja do PDF/A-2b"
+
+	msg_png_select_output_dir_title="Wybierz pusty katalog docelowy dla plików png"
+	msg_png_dest_dir_png16m="${work_dir}/${base_file_name} (png pełne kolory)"
+	msg_png_dest_dir_png256="${work_dir}/${base_file_name} (png 256 kolorów)"
+	msg_png_dest_dir_png16="${work_dir}/${base_file_name} (png 16 kolorów)"
+	msg_png_dest_dir_pnggray="${work_dir}/${base_file_name} (png odcienie szarości)"
+	msg_png_dest_dir_pngmono="${work_dir}/${base_file_name} (png czarno-biały)"
+	msg_png_dest_dir_pngalpha="${work_dir}/${base_file_name} (png z przezroczystością)"
+	msg_png_dpi_title="Rozdzielczość (DPI) dla \"${base_file_name}\""
+	msg_png_dpi_text="Proszę podać rozdzielczość (DPI) dla obrazów. Zwykłe monitory mają 72x72 DPI."
+	msg_png_finish_title="Konwersja dokumentu \"${file_name}\""
+
+	msg_jpg_select_output_dir_title="Wybierz pusty katalog docelowy dla plików jpg"
+	msg_jpg_dest_dir_jpeggray="${work_dir}/${base_file_name} (jpeg odcienie szarości)"
+	msg_jpg_dest_dir_jpeg="${work_dir}/${base_file_name} (jpeg kolory)"
+	msg_jpg_dpi_title="Rozdzielczość (DPI) dla \"${base_file_name}\""
+	msg_jpg_dpi_text="Proszę podać rozdzielczość (DPI) dla obrazów. Zwykłe monitory mają 72x72 DPI."
+	msg_jpg_finish_title="Konwersja dokumentu \"${file_name}\""
+
+	msg_tiff_select_output_dir_title="Wybierz pusty katalog docelowy dla plików tiff"
+	msg_tiff_dest_dir_tiffg3="${work_dir}/${base_file_name} (kodowanie fax G3)"
+	msg_tiff_dest_dir_tiffg32d="${work_dir}/${base_file_name} (kodowanie fax 2-D G3)"
+	msg_tiff_dest_dir_tiffg4="${work_dir}/${base_file_name} (kodowanie fax G4)"
+	msg_tiff_finish_title="Konwersja dokumentu \"${file_name}\""
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_gs_not_found_text="¡No si ha encontrado el software gs! Por favor, instale Ghostscript."

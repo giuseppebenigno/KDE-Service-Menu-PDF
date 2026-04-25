@@ -168,6 +168,24 @@ load_language_pt () {
 	msg_finish_title="Converter o documento \"${file_name}\""
 }
 
+load_language_pl () {
+	msg_common_software_not_found_title="Nie znaleziono komponentu"
+	msg_common_pdfinfo_not_found_text="Nie znaleziono oprogramowania pdfinfo! Proszę zainstalować poppler-utils."
+	msg_common_pdfnup_not_found_text="Nie znaleziono oprogramowania pdfnup! Proszę zainstalować texlive-extra-utils."
+	msg_common_file_not_found="Nie znaleziono pliku."
+	msg_common_finish_ok="Zakończono."
+	msg_common_finish_error="Wystąpił błąd."
+
+	msg_custom_title="Niestandardowa konwersja \"${base_file_name}\""
+	msg_custom="Proporcje (kolumny X wiersze):"
+	msg_frames_title="Ramki do \"${base_file_name}\""
+	msg_frames="Czy chcesz dodać ramki do każdej strony?"
+	msg_frames_no="Nie"
+	msg_frames_yes="Tak"
+	msg_save_file_title="Zapisz plik"
+	msg_finish_title="Konwersja dokumentu \"${file_name}\""
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_pdfinfo_not_found_text="Программное обеспечение pdfinfo не найдено! Установите poppler-utils."

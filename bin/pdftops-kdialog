@@ -234,6 +234,48 @@ load_language_pt () {
 	msg_save_file_title="Salvar documento"
 }
 
+load_language_pl () {
+	msg_common_software_not_found_title="Nie znaleziono komponentu"
+	msg_common_pdfinfo_not_found_text="Nie znaleziono oprogramowania pdfinfo! Proszę zainstalować poppler-utils."
+	msg_common_pdftops_not_found_text="Nie znaleziono oprogramowania pdftops! Proszę zainstalować poppler-utils."
+	msg_common_action_not_found_text="Żądana akcja nie jest zaimplementowana."
+	msg_common_file_not_found="Nie znaleziono pliku."
+	msg_common_finish_title="Konwersja dokumentu \"${file_name}\""
+	msg_common_finish_ok="Zakończono."
+	msg_common_finish_error="Wystąpił błąd."
+
+	msg_insert_password_title="Wprowadź hasło"
+	msg_insert_password_usr="Proszę podać hasło użytkownika:"
+	msg_insert_password_own="Proszę podać główne hasło:"
+
+	msg_input_pages_range_title="Zakres stron"
+	msg_input_pages_range="Zakres jest zdefiniowany przez następującą składnię: PIERWSZA-OSTATNIA${new_line}PIERWSZA i OSTATNIA to odpowiednio pierwsza i ostatnia strona zakresu.${new_line}Jeśli chcesz odnieść się do ostatniej strony dokumentu, pomiń numer.${new_line}${new_line}Przykłady:${new_line}  3 przetworzona zostanie tylko strona 3${new_line}  3- przetworzone zostaną strony od numeru 3 do ostatniej${new_line}  5-8 przetworzone zostaną strony od 5 do 8${new_line}  -8 przetworzone zostaną strony od 1 do 8${new_line}${new_line}Wprowadź zakres stron do przetworzenia:"
+
+	msg_options_title="Preferencje"
+	msg_options="Wybierz opcje konwersji dla \"${base_file_name}\""
+	msg_options_1="Nie osadzaj czcionek Type 1"
+	msg_options_2="Nie osadzaj czcionek TrueType"
+	msg_options_3="Nie osadzaj czcionek CID PostScript"
+	msg_options_4="Nie osadzaj czcionek CID TrueType"
+	msg_options_5="Powiększ strony mniejsze niż rozmiar papieru"
+	msg_options_6="Nie zmniejszaj stron większych niż rozmiar papieru"
+	msg_options_7="Nie wyśrodkowuj stron mniejszych niż rozmiar papieru"
+	msg_options_8="Włącz drukowanie dwustronne"
+
+	msg_level_options_title="Poziom Postscript"
+	msg_level_options="Wybierz poziom PostScript do wygenerowania"
+	msg_level_options_1="PostScript Poziom 1"
+	msg_level_options_2="PostScript Poziom 2 (domyślnie)"
+	msg_level_options_3="PostScript Poziom 3"
+	msg_level_options_1sep="PostScript Poziom 1 rozdzielny"
+	msg_level_options_2sep="PostScript Poziom 2 rozdzielny"
+	msg_level_options_3sep="PostScript Poziom 3 rozdzielny"
+
+	msg_alert_overwrite_title="Zastąpić wszystko?"
+	msg_alert_overwrite_text="Jeden lub więcej plików docelowych już istnieje! Zastąpić wszystko?"
+	msg_save_file_title="Zapisz dokument"
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."
