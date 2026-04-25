@@ -1,3 +1,17 @@
+kde-service-menu-pdf (2.5) unstable; urgency=medium
+
+  * Hardened dependency checks: scripts now strictly exit if required binaries are missing.
+  * Security: removed unsafe 'eval' usage and replaced with secure 'case' statements.
+  * Improved locale detection: more reliable fallback ($LANGUAGE:-$LANG) and silenced stderr.
+  * Fixed per-file password handling in pdfinfo-kdialog for batch processing.
+  * Fixed bug in pdfseparate-kdialog: removed incorrect 'shift' inside for-in loops.
+  * Fixed missing '--error' flag in pdfseparate-kdialog binary detection.
+  * Fixed Italian text fragments leaked into Spanish (es) localization.
+  * Refactored variable handling with consistent double-quoting across all scripts.
+  * Cleaned up code: removed unused variables and fixed indentation.
+
+ -- Giuseppe Benigno <giuseppe.benigno@gmail.com>  Sat, 25 Apr 2026 23:25:00 +0200
+
 kde-service-menu-pdf (2.4) unstable; urgency=medium
 
   * Added KDE 6 (Plasma 6) installation support.
