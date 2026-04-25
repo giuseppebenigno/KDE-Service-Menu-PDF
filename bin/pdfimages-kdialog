@@ -108,6 +108,27 @@ load_language_it () {
 	msg_create_dir_error="Non è possibile creare la directory di destinazione per le immagini!"
 }
 
+load_language_pt () {
+	msg_common_software_not_found_title="Componente não encontrado"
+	msg_common_pdfinfo_not_found_text="O software pdfinfo não foi encontrado! Por favor, instale o poppler-utils."
+	msg_common_pdfimages_not_found_text="O software pdfimages não foi encontrado! Por favor, instale o poppler-utils."
+	msg_common_action_not_found_text="A ação solicitada não está implementada."
+	msg_common_file_not_found="Arquivo não encontrado."
+	msg_common_finish_title="Extração de imagens do documento \"${file_name}\""
+	msg_common_finish_ok="Concluído."
+	msg_common_finish_error="Ocorreu um erro."
+
+	msg_insert_password_title="Inserir senha"
+	msg_insert_password_usr="Por favor, insira a senha do usuário:"
+	msg_insert_password_own="Por favor, insira a senha principal:"
+
+	msg_input_pages_range_title="Intervalo de páginas"
+	msg_input_pages_range="O intervalo é definido pela seguinte sintaxe: PRIMEIRA-ULTIMA${new_line}PRIMEIRA e ULTIMA são, respetivamente, a primeira e a última página do intervalo.${new_line}Se quiser referir-se à última página do documento, omita o número.${new_line}${new_line}Exemplos:${new_line}  3 apenas a página 3 será processada${new_line}  3- as páginas da número 3 até à última serão processadas${new_line}  5-8 as páginas de 5 a 8 serão processadas${new_line}  -8 as páginas de 1 a 8 serão processadas${new_line}${new_line}Insira o intervalo de páginas a processar:"
+
+	msg_dest_dir="${file_name} (imagens extraídas)"
+	msg_create_dir_error="Não é possível criar o diretório de destino para as imagens!"
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."

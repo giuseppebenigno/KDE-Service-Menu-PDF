@@ -28,6 +28,7 @@ X-KDE-Submenu[es]=Extraer
 X-KDE-Submenu[fr]=Extraire
 X-KDE-Submenu[gl]=Extrair
 X-KDE-Submenu[it]=Estrai
+X-KDE-Submenu[pt]=Extrair
 X-KDE-Submenu[ru]=Извлечь
 
 
@@ -41,6 +42,7 @@ Name[es]=Imágenes (todas las páginas)
 Name[fr]=Images (de toutes les pages)
 Name[gl]=Images (de todas as páginas)
 Name[it]=Immagini (da tutte le pagine)
+Name[pt]=Imagens (de todas as páginas)
 Name[ru]=изобвражения (Из всех страниц)
 Exec=pdfimages-kdialog allpages %F
 
@@ -52,7 +54,8 @@ Name[es]=Imágenes (del rango de páginas seleccionado)
 Name[fr]=Images (d'une sélection de pages)
 Name[gl]=Images (dum rango de páginas selecionado)
 Name[it]=Immagini (dalle pagine selezionate)
-Name[ru]=изобвражения (Из диапазона выбранных страниц)
+Name[pt]=Imagens (do intervalo de páginas selecionado)
+Name[ru]=изобвражения (Из диапаzona выбранных страниц)
 Exec=pdfimages-kdialog selectpages %F
 
 #----------------------------------------
@@ -65,6 +68,7 @@ Name[es]=Texto (todas las páginas)
 Name[fr]=Texte (toutes les pages)
 Name[gl]=Texto (todas as páginas)
 Name[it]=Testo (tutte le pagine)
+Name[pt]=Texto (todas as páginas)
 Name[ru]=текст (bсе страницы)
 Exec=pdftotext-kdialog allpages %F
 
@@ -76,6 +80,7 @@ Name[es]=Texto (del rango de páginas seleccionado)
 Name[fr]=Texte (d'une sélection de pages)
 Name[gl]=Texto (dum rango de páginas selecionado)
 Name[it]=Testo (dalle pagine selezionate)
+Name[pt]=Texto (do intervalo de páginas selecionado)
 Name[ru]=текст (Из диапазона выбранных страниц)
 Exec=pdftotext-kdialog selectpages %F
 
@@ -89,6 +94,7 @@ Name[es]=Listar todos los archivos incrustados
 Name[fr]=Lister tous les fichiers incorporés
 Name[gl]=Listar todos os arquivos incorporados
 Name[it]=Elenco degli allegati
+Name[pt]=Listar todos os ficheiros incorporados
 Name[ru]=Lister tous les fichiers incorporés
 Exec=pdfdetach-kdialog list %F
 
@@ -100,5 +106,6 @@ Name[es]=Extraer todos los ficheros adjuntados
 Name[fr]=Extraire toutes les pièces jointes
 Name[gl]=Extrair todos os ficheiros anexados
 Name[it]=Estrai gli allegati
+Name[pt]=Extrair todos os ficheiros anexados
 Name[ru]=Извлечь все вложенные файлы
 Exec=pdfdetach-kdialog detach %F

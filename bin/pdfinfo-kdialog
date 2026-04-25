@@ -79,6 +79,19 @@ load_language_it () {
 	msg_info_title="Informazioni"
 }
 
+load_language_pt () {
+	msg_common_software_not_found_title="Componente não encontrado"
+	msg_common_finish_error="Ocorreu um erro."
+	msg_common_finish_title="Fim"
+	msg_common_file_not_found="Arquivo não encontrado."
+
+	msg_insert_password_title="Inserir senha"
+	msg_insert_password_usr="Por favor, insira a senha do usuário:"
+	msg_insert_password_own="Por favor, insira a senha principal:"
+
+	msg_info_title="Informação"
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_finish_error="Ha ocurrido un error."

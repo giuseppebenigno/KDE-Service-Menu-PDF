@@ -26,6 +26,7 @@ Name=PDF Tools service menu
 X-KDE-Submenu=Tools
 X-KDE-Submenu[es]=Herramientas
 X-KDE-Submenu[it]=Strumenti
+X-KDE-Submenu[pt]=Ferramentas
 
 [Desktop Action merge]
 Icon=list-add
@@ -35,6 +36,7 @@ Name[es]=Unir los documentos seleccionados (Orden alfabético)
 Name[fr]=Joindre les documents sélectionnés (Ordre alphabétique)
 Name[gl]=Unir documentos selecionados (orde alfabética)
 Name[it]=Unisci i documenti selezionati (Ordine alfabetico)
+Name[pt]=Unir os documentos selecionados (Ordem alfabética)
 Name[ru]=Присоединить выбранные документы (в алфавитном порядке)
 Exec=pdfunite-kdialog merge %F
 
@@ -46,6 +48,7 @@ Name[es]=Añadir otro documento
 Name[fr]=Ajouter un autre document
 Name[gl]=Engadir outro documento
 Name[it]=Aggiungi un altro documento
+Name[pt]=Adicionar outro documento
 Name[ru]=Добавить другой документ
 Exec=pdfunite-kdialog add %F
 
@@ -59,6 +62,7 @@ Name[es]=Extraer páginas
 Name[fr]=Extraire une sélection de pages
 Name[gl]=Extrair páginas
 Name[it]=Estrai pagine
+Name[pt]=Extrair páginas
 Name[ru]=Извлечь страницы
 Exec=pdfseparate-kdialog range %F
 
@@ -70,6 +74,7 @@ Name[es]=Extraer todas las páginas impares
 Name[fr]=Extraire les pages impaires
 Name[gl]=Extrair todas as páginas impares
 Name[it]=Estrai tutte le pagine dispari
+Name[pt]=Extrair todas as páginas ímpares
 Name[ru]=Извлечь все нечетные страницы
 Exec=pdfseparate-kdialog odd %F
 
@@ -81,6 +86,7 @@ Name[es]=Extraer todas las páginas pares
 Name[fr]=Extraire les pages paires
 Name[gl]=Extrair todas as páginas pares
 Name[it]=Estrai tutte le pagine pari
+Name[pt]=Extrair todas as páginas pares
 Name[ru]=Извлечь все четные страницы
 Exec=pdfseparate-kdialog even %F
 
@@ -92,6 +98,7 @@ Name[es]=Dividir
 Name[fr]=Éclater toutes les pages (un fichier par page)
 Name[gl]=Dividir
 Name[it]=Dividi completamente
+Name[pt]=Dividir em páginas individuais
 Name[ru]=Разорвать на страницы
 Exec=pdfseparate-kdialog burst %F
 
@@ -105,6 +112,7 @@ Name[es]=Rotar a la izquierda
 Name[fr]=Rotation gauche
 Name[gl]=Rotar para a esquerda
 Name[it]=Ruota a sinistra
+Name[pt]=Rodar para a esquerda
 Name[ru]=Повернуть влево
 Exec=pdfjam-kdialog left %F
 
@@ -116,6 +124,7 @@ Name[es]=Rotar a la derecha
 Name[fr]=Rotation droite
 Name[gl]=Rotar para a direita
 Name[it]=Ruota a destra
+Name[pt]=Rodar para a direita
 Name[ru]=Повернуть вправо
 Exec=pdfjam-kdialog right %F
 
@@ -127,6 +136,7 @@ Name[es]=Invertir
 Name[fr]=Renverser
 Name[gl]=Inverter
 Name[it]=Capovolgi
+Name[pt]=Inverter
 Name[ru]=Перевернуть
 Exec=pdfjam-kdialog overturn %F
 
@@ -138,6 +148,7 @@ Name[es]=Voltear horizontalmente
 Name[fr]=Retourner horizontal
 Name[gl]=Para virar horizontal
 Name[it]=Rifletti orizzontalmente
+Name[pt]=Espelhar horizontalmente
 Name[ru]=Отразить по горизонтали
 Exec=pdfjam-kdialog flip %F
 
@@ -151,6 +162,7 @@ Name[es]=Información del documento
 Name[fr]=Informations sur le document
 Name[gl]=Informaçom do documento
 Name[it]=Informazioni sul documento
+Name[pt]=Informações do documento
 Name[ru]=Информация о документе
 Exec=pdfinfo-kdialog %F
 
@@ -163,5 +175,6 @@ Name[de]=Ausgewählte Dokumente drucken
 Name[es]=Imprimir los documentos seleccionados
 Name[fr]=Imprimer les documents sélectionnés
 Name[it]=Stampa i documenti selezionati
+Name[pt]=Imprimir os documentos selecionados
 Name[ru]=Распечатать выбранные документы
 Exec=pdfprint-kdialog %F

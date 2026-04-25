@@ -28,6 +28,7 @@ X-KDE-Submenu[es]=Convertir
 X-KDE-Submenu[fr]=Convertir
 X-KDE-Submenu[gl]=Converter
 X-KDE-Submenu[it]=Converti
+X-KDE-Submenu[pt]=Converter
 X-KDE-Submenu[ru]=Преобразовать
 
 #----------------------------------------
@@ -40,19 +41,20 @@ Name[es]=Optimizar documento
 Name[fr]=Optimiser le document
 Name[gl]=Optimizar documento
 Name[it]=Ottimizza documento
+Name[pt]=Optimizar documento
 Name[ru]=Оптимизация документа
 Exec=pdfgs-kdialog optimize %F
 
 [Desktop Action pdfa1b]
 Icon=application-pdf
 Name=PDF/A-1b
-Name[es]=PDF/A-1b (estándar de archivo)
+Name[pt]=PDF/A-1b (padrão de arquivo)
 Exec=pdfgs-kdialog pdfa1b %F
 
 [Desktop Action pdfa2b]
 Icon=application-pdf
 Name=PDF/A-2b
-Name[es]=PDF/A-2b (estándar de archivo)
+Name[pt]=PDF/A-2b (padrão de arquivo)
 Exec=pdfgs-kdialog pdfa2b %F
 
 #----------------------------------------
@@ -63,6 +65,7 @@ Name=DjVu (resolution: 300 DPI)
 Name[es]=DjVu (resolución: 300 DPI)
 Name[fr]=DjVu (résolution: 300 DPI)
 Name[it]=DjVu (risoluzione: 300 DPI)
+Name[pt]=DjVu (resolução: 300 DPI)
 Name[ru]=DjVu (Разрешение: 300 DPI)
 Exec=pdf2djvu-kdialog dpi 300 %F
 
@@ -72,6 +75,7 @@ Name=DjVu (resolution: 600 DPI)
 Name[es]=DjVu (resolución: 600 DPI)
 Name[fr]=DjVu (résolution: 600 DPI)
 Name[it]=DjVu (risoluzione: 600 DPI)
+Name[pt]=DjVu (resolução: 600 DPI)
 Name[ru]=DjVu (Разрешение: 600 DPI)
 Exec=pdf2djvu-kdialog dpi 600 %F
 
@@ -81,6 +85,7 @@ Name=DjVu (custom resolution)
 Name[es]=DjVu (resolución personalizada)
 Name[fr]=DjVu (résolution personnalisée)
 Name[it]=DjVu (risoluzione personalizzata)
+Name[pt]=DjVu (resolução personalizada)
 Name[ru]=DjVu (Свое разрешение)
 Exec=pdf2djvu-kdialog dpi %F
 
@@ -90,6 +95,7 @@ Name=DjVu (advanced options)
 Name[es]=DjVu (opciones avanzadas)
 Name[fr]=DjVu (options avancées)
 Name[it]=DjVu (opzioni avanzate)
+Name[pt]=DjVu (opções avançadas)
 Name[ru]=DjVu (Дополнительные настройки)
 Exec=pdf2djvu-kdialog advanced %F
 
@@ -103,6 +109,7 @@ Name[es]=JPEG (color)
 Name[fr]=JPEG (couleurs)
 Name[gl]=JPEG (cor)
 Name[it]=JPEG (colore)
+Name[pt]=JPEG (colorido)
 Name[ru]=JPEG (цветой)
 Exec=pdfgs-kdialog jpeg jpeg %F
 
@@ -114,6 +121,7 @@ Name[es]=JPEG (tonos de gris)
 Name[fr]=JPEG (nuances de gris)
 Name[gl]=JPEG (tons aborralhados)
 Name[it]=JPEG (toni di grigio)
+Name[pt]=JPEG (tons de cinza)
 Name[ru]=JPEG (серые тона)
 Exec=pdfgs-kdialog jpeg jpeggray %F
 
@@ -127,6 +135,7 @@ Name[es]=PNG (todos los colores)
 Name[fr]=PNG (toutes les couleurs)
 Name[gl]=PNG (todas as cores)
 Name[it]=PNG (full colors)
+Name[pt]=PNG (todas as cores)
 Name[ru]=PNG (полный диапазон цветов)
 Exec=pdfgs-kdialog png png16m %F
 
@@ -138,6 +147,7 @@ Name[es]=PNG (256 colores)
 Name[fr]=PNG (256 couleurs)
 Name[gl]=PNG (256 cores)
 Name[it]=PNG (256 colors)
+Name[pt]=PNG (256 cores)
 Name[ru]=PNG (256 цветов)
 Exec=pdfgs-kdialog png png256 %F
 
@@ -149,6 +159,7 @@ Name[es]=PNG (16 colores)
 Name[fr]=PNG (16 couleurs)
 Name[gl]=PNG (16 cores)
 Name[it]=PNG (16 colors)
+Name[pt]=PNG (16 cores)
 Name[ru]=PNG (16 цветов)
 Exec=pdfgs-kdialog png png16 %F
 
@@ -160,6 +171,7 @@ Name[es]=PNG (tonos de gris)
 Name[fr]=PNG (nuances de gris)
 Name[gl]=PNG (tons aborralhados)
 Name[it]=PNG (toni di grigio)
+Name[pt]=PNG (tons de cinza)
 Name[ru]=PNG (серые тона)
 Exec=pdfgs-kdialog png pnggray %F
 
@@ -171,6 +183,7 @@ Name[es]=PNG (blanco y negro)
 Name[fr]=PNG (noir et blanc)
 Name[gl]=PNG (branco e negro)
 Name[it]=PNG (bianco e nero)
+Name[pt]=PNG (preto e branco)
 Name[ru]=PNG (черно белый)
 Exec=pdfgs-kdialog png pngmono %F
 
@@ -182,6 +195,7 @@ Name[es]=PNG (con transparencia)
 Name[fr]=PNG (avec transparence)
 Name[gl]=PNG (com transparéncia)
 Name[it]=PNG (con trasparenza)
+Name[pt]=PNG (com transparência)
 Name[ru]=PNG (прозрачный)
 Exec=pdfgs-kdialog png pngalpha %F
 
@@ -195,6 +209,7 @@ Name[es]=TIFF (FAX codificación G3)
 Name[fr]=TIFF (FAX encodage G3)
 Name[gl]=TIFF (FAX codificaçom G3 encoding)
 Name[it]=TIFF (FAX codifica G3)
+Name[pt]=TIFF (codificação FAX G3)
 Name[ru]=TIFF (факс кодирование G3)
 Exec=pdfgs-kdialog tiff tiffg3 %F
 
@@ -206,6 +221,7 @@ Name[es]=TIFF (FAX codificación 2-D G3)
 Name[fr]=TIFF (FAX encodage 2-D G3)
 Name[gl]=TIFF (FAX codificaçom 2-D G3)
 Name[it]=TIFF (FAX codifica 2-D G3)
+Name[pt]=TIFF (codificação FAX 2-D G3)
 Name[ru]=TIFF (факс кодирование 2-D G3)
 Exec=pdfgs-kdialog tiff tiffg32d %F
 
@@ -217,6 +233,7 @@ Name[es]=TIFF (FAX codificación G4)
 Name[fr]=TIFF (FAX encodage G4)
 Name[gl]=TIFF (FAX codificaçom G4)
 Name[it]=TIFF (FAX codifica G4)
+Name[pt]=TIFF (codificação FAX G4)
 Name[ru]=TIFF (факс G4)
 Exec=pdfgs-kdialog tiff tiffg4 %F
 
@@ -230,6 +247,7 @@ Name[es]=PostScript (todas las páginas)
 Name[fr]=PostScript (toutes les pages)
 Name[gl]=PostScript (todas as páginas)
 Name[it]=PostScript (tutte le pagine)
+Name[pt]=PostScript (todas as páginas)
 Name[ru]=PostScript (Все страницы)
 Exec=pdftops-kdialog allpages %F
 
@@ -241,6 +259,7 @@ Name[es]=PostScript (rango de páginas seleccionado)
 Name[fr]=PostScript (sélection de pages)
 Name[gl]=PostScript (um rango de páginas selecionado)
 Name[it]=PostScript (seleziona le pagine)
+Name[pt]=PostScript (do intervalo de páginas selecionado)
 Name[ru]=PostScript (Выбрать диапазон страниц)
 Exec=pdftops-kdialog selectpages %F
 
@@ -254,6 +273,7 @@ Name[es]=PPM (todas las páginas)
 Name[fr]=PPM (toutes les pages)
 Name[gl]=PPM (todas as páginas)
 Name[it]=PPM (tutte le pagine)
+Name[pt]=PPM (todas as páginas)
 Name[ru]=PPM (Все страницы)
 Exec=pdftoppm-kdialog allpages %F
 
@@ -265,6 +285,7 @@ Name[es]=PPM (rango de páginas seleccionado)
 Name[fr]=PPM (sélection de pages)
 Name[gl]=PPM (um rango de páginas selecionado)
 Name[it]=PPM (seleziona le pagine)
+Name[pt]=PPM (do intervalo de páginas selecionado)
 Name[ru]=PPM (Выбрать диапазон страниц)
 Exec=pdftoppm-kdialog selectpages %F
 
@@ -278,6 +299,7 @@ Name[es]=HTML (todas las páginas)
 Name[fr]=HTML (toutes les pages)
 Name[gl]=HTML (todas as páginas)
 Name[it]=HTML (tutte le pagine)
+Name[pt]=HTML (todas as páginas)
 Name[ru]=HTML (Все страницы)
 Exec=pdftohtml-kdialog allpages %F
 
@@ -289,5 +311,6 @@ Name[es]=HTML (rango de páginas seleccionado)
 Name[fr]=HTML (sélection de pages)
 Name[gl]=HTML (um rango de páginas selecionado)
 Name[it]=HTML (seleziona le pagine)
+Name[pt]=HTML (do intervalo de páginas selecionado)
 Name[ru]=HTML (Выбрать диапазон страниц)
 Exec=pdftohtml-kdialog selectpages %F

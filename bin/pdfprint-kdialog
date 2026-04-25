@@ -76,6 +76,19 @@ load_language_it () {
 	msg_print_finish_title="Documenti mandati in stampa: \"${file_name}\""
 }
 
+load_language_pt () {
+	msg_common_software_not_found_title="Componente não encontrado"
+	msg_common_lpstat_not_found_text="O software lpstat não foi encontrado! Por favor, instale o CUPS."
+	msg_common_lpr_not_found_text="O software lpr não foi encontrado! Por favor, instale o CUPS."
+	msg_common_finish_ok="Concluído."
+	msg_common_finish_error="Ocorreu um erro."
+	msg_common_file_not_found="Arquivo não encontrado."
+
+	msg_print_file_missing="Por favor, selecione pelo menos um arquivo."
+	msg_print_choose_printer="Escolha a impressora:"
+	msg_print_finish_title="Documentos enviados para impressão: \"${file_name}\""
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_lpstat_not_found_text="¡No se ha encontrado el software lpstat! Por favor, instale CUPS."

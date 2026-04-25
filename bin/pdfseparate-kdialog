@@ -121,6 +121,30 @@ load_language_it () {
 	msg_burst_finish_title="Divisione completa del documento \"${file_name}\""
 }
 
+load_language_pt () {
+	msg_common_software_not_found_title="Componente não encontrado"
+	msg_common_pdfinfo_not_found_text="O software pdfinfo não foi encontrado! Por favor, instale o poppler-utils."
+	msg_common_pdfseparate_not_found_text="O software pdfseparate não foi encontrado! Por favor, instale o poppler-utils."
+	msg_common_action_not_found_text="A ação solicitada não está implementada."
+	msg_common_file_not_found="Arquivo não encontrado."
+	msg_common_finish_ok="Concluído."
+	msg_common_finish_error="Ocorreu um erro."
+	msg_common_finish_title="Fim"
+	msg_common_select_output_dir="Selecione o diretório de destino"
+
+	msg_range_input_pages_range_title="Intervalo de extração"
+	msg_range_input_pages_range="Insira um ou mais intervalos de páginas para extrair.${new_line}Cada intervalo deve ser especificado usando a seguinte sintaxe: PRIMEIRA-ULTIMA${new_line}PRIMEIRA e ULTIMA são, respetivamente, a primeira e a última página del intervalo.${new_line}Se quiser inserir mais intervalos, separe-os com uma vírgula ou um espaço.${new_line}Se quiser referir-se à última página, pode fazê-lo omitindo o número da página final.${new_line}${new_line}Por exemplo, ao inserir 1 5-8 15-, as páginas 1, 5, 6, 7, 8 serão extraídas e da 15 até à última página."
+	msg_range_finish_title="Páginas extraídas do documento \"${file_name}\""
+
+	msg_odd_output_dir_name="${base_file_name} (páginas ímpares)"
+	msg_odd_finish_title="Extrair todas as páginas ímpares do documento \"${file_name}\""
+
+	msg_even_output_dir_name="${base_file_name} (páginas pares)"
+	msg_even_finish_title="Extrair todas as páginas pares do documento \"${file_name}\""
+
+	msg_burst_finish_title="Dividir o documento \"${file_name}\" em páginas individuais"
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."
