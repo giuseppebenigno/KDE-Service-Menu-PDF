@@ -223,6 +223,39 @@ load_language_pl () {
 	msg_create_dir_error="Nie można utworzyć katalogu docelowego dla obrazów!"
 }
 
+load_language_fa () {
+	msg_common_software_not_found_title="جزء پیدا نشد"
+	msg_common_pdfinfo_not_found_text="نرم‌افزار pdfinfo پیدا نشد! لطفاً poppler-utils را نصب کنید."
+	msg_common_pdftoppm_not_found_text="نرم‌افزار pdftoppm پیدا نشد! لطفاً poppler-utils را نصب کنید."
+	msg_common_action_not_found_text="عمل درخواستی پیاده‌سازی نشده است."
+	msg_common_file_not_found="فایل پیدا نشد."
+	msg_common_finish_title="تبدیل سند \"${file_name}\""
+	msg_common_finish_ok="تکمیل شد."
+	msg_common_finish_error="خطایی رخ داد."
+
+	msg_insert_password_title="درج رمز عبور"
+	msg_insert_password_usr="لطفاً رمز عبور کاربر را برای سند \"${file_name}\" وارد کنید:"
+	msg_insert_password_own="لطفاً رمز عبور اصلی را برای سند \"${file_name}\" وارد کنید:"
+
+	msg_input_pages_range_title="محدوده صفحات"
+	msg_input_pages_range="محدوده با این ترکیب مشخص می‌شود: اولین-آخرین${new_line}اولین و آخرین به ترتیب صفحه اول و آخر محدوده هستند.${new_line}اگر می‌خواهید به آخرین صفحه سند اشاره کنید، شماره آن را نادیده بگیرید.${new_line}${new_line}مثال‌ها:${new_line}  3 فقط صفحه 3 پردازش می‌شود${new_line}  3- صفحات از شماره 3 تا آخر پردازش می‌شوند${new_line}  5-8 صفحات 5 تا 8 پردازش می‌شوند${new_line}  -8 صفحات 1 تا 8 پردازش می‌شوند${new_line}${new_line}محدوده صفحات مورد نظر برای پردازش را وارد کنید:"
+
+	msg_dpi_title="وضوح در DPI"
+	msg_dpi="تبدیل \"${file_name}\". وضوح را در DPI تنظیم کنید (پیش‌فرض 150 است):"
+
+	msg_options_title="تنظیمات"
+	msg_options="گزینه‌های تبدیل برای \"${file_name}\" را انتخاب کنید"
+	msg_options_color="تولید یک فایل PPM رنگی"
+	msg_options_gray="تولید یک فایل PGM خاکستری"
+	msg_options_mono="تولید یک فایل PBM تک‌رنگ"
+
+	msg_images_root_name_title="پیشوند تصاویر را وارد کنید"
+	msg_images_root_name="نام تصاویر شامل یک پیشوند (بدون فاصله) به همراه یک شماره افزایشی خواهد بود (${file_name}-000.ppm, ${file_name}-001.ppm ...). پیشوند را تغییر دهید یا مقدار پیش‌فرض را رها کنید:"
+
+	msg_dest_dir="${base_file_name} (تصاویر)"
+	msg_create_dir_error="ایجاد پوشه مقصد برای تصاویر ممکن نیست!"
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."

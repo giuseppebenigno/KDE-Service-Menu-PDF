@@ -192,6 +192,34 @@ load_language_pl () {
 	msg_save_file_title="Zapisz dokument"
 }
 
+load_language_fa () {
+	msg_common_software_not_found_title="جزء پیدا نشد"
+	msg_common_pdfinfo_not_found_text="نرم‌افزار pdfinfo پیدا نشد! لطفاً poppler-utils را نصب کنید."
+	msg_common_pdftotext_not_found_text="نرم‌افزار pdftotext پیدا نشد! لطفاً poppler-utils را نصب کنید."
+	msg_common_action_not_found_text="عمل درخواستی پیاده‌سازی نشده است."
+	msg_common_file_not_found="فایل پیدا نشد."
+	msg_common_finish_title="تبدیل سند \"${file_name}\""
+	msg_common_finish_ok="تکمیل شد."
+	msg_common_finish_error="خطایی رخ داد."
+
+	msg_insert_password_title="درج رمز عبور"
+	msg_insert_password_usr="لطفاً رمز عبور کاربر را وارد کنید:"
+	msg_insert_password_own="لطفاً رمز عبور اصلی را وارد کنید:"
+
+	msg_input_pages_range_title="محدوده صفحات"
+	msg_input_pages_range="محدوده با این ترکیب مشخص می‌شود: اولین-آخرین${new_line}اولین و آخرین به ترتیب صفحه اول و آخر محدوده هستند.${new_line}اگر می‌خواهید به آخرین صفحه سند اشاره کنید، شماره آن را نادیده بگیرید.${new_line}${new_line}مثال‌ها:${new_line}  3 فقط صفحه 3 پردازش می‌شود${new_line}  3- صفحات از شماره 3 تا آخر پردازش می‌شوند${new_line}  5-8 صفحات 5 تا 8 پردازش می‌شوند${new_line}  -8 صفحات 1 تا 8 پردازش می‌شوند${new_line}${new_line}محدوده صفحات مورد نظر برای پردازش را وارد کنید:"
+
+	msg_options_title="تنظیمات"
+	msg_options="گزینه‌های تبدیل را انتخاب کنید"
+	msg_options_layout="حفظ چیدمان فیزیکی اصلی"
+	msg_options_html="تولید یک فایل HTML ساده"
+	msg_options_no_breaks="عدم درج شکستگی صفحه (همه در یک صفحه)"
+
+	msg_alert_overwrite_title="رونویسی همه؟"
+	msg_alert_overwrite_text="یک یا چند فایل مقصد از قبل وجود دارد! آیا رونویسی شوند؟"
+	msg_save_file_title="ذخیره سند"
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."

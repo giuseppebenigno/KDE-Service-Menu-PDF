@@ -33,6 +33,7 @@ X-KDE-Submenu[pl]=Paginacja
 X-KDE-Submenu[sr]=Repaginate
 X-KDE-Submenu[sr@Latn]=Repaginate
 X-KDE-Submenu[ru]=Разбивка на страницы
+X-KDE-Submenu[fa]=صفحه‌بندی مجدد
 
 [Desktop Action nup_2x1]
 Icon=page-2sides
@@ -47,6 +48,7 @@ Name[pl]=Konwertuj do 2x1 (2 strony na arkusz)
 Name[sr]=Конверзија 2x1 (2 стране по листу)
 Name[sr@Latn]=Konverzija 2x1 (2 strane po listu)
 Name[ru]=Преобразование 2x1 (2 страницы на листе)
+Name[fa]=تبدیل به 2x1 (2 صفحه در هر برگ)
 Exec=pdfjam --batch --nup 2x1 --suffix 2up --landscape %F -
 
 [Desktop Action nup_2x2]
@@ -62,6 +64,7 @@ Name[sr@Latn]=Konverzija 2x2 (4 strane po listu)
 Name[pt]=Converter em 2x2 (4 páginas por folha)
 Name[pl]=Konwertuj do 2x2 (4 strony na arkusz)
 Name[ru]=Преобразование 2x2 (4 страницы на листе)
+Name[fa]=تبدیل به 2x2 (4 صفحه در هر برگ)
 Exec=pdfjam --batch --nup 2x2 --suffix 2up --landscape %F -
 
 [Desktop Action nup_2x3]
@@ -77,6 +80,7 @@ Name[sr@Latn]=Konverzija 2x3 (6 stranica po listu)
 Name[pt]=Converter em 2x3 (6 páginas por folha)
 Name[pl]=Konwertuj do 2x3 (6 stron na arkusz)
 Name[ru]=Преобразование 2x3 (6 страниц на листе)
+Name[fa]=تبدیل به 2x3 (6 صفحه در هر برگ)
 Exec=pdfjam --batch --nup 2x3 --suffix 2up --landscape %F -
 
 [Desktop Action nup_2x4]
@@ -92,6 +96,7 @@ Name[sr@Latn]=Konverzija 2x4 (8 stranica po listu)
 Name[pt]=Converter em 2x4 (8 páginas por folha)
 Name[pl]=Konwertuj do 2x4 (8 stron na arkusz)
 Name[ru]=Преобразование 2x4 (8 страниц на листе)
+Name[fa]=تبدیل به 2x4 (8 صفحه در هر برگ)
 Exec=pdfjam --batch --nup 2x4 --suffix 2up --landscape %F -
 
 [Desktop Action nup_custom]
@@ -107,6 +112,7 @@ Name[sr@Latn]=Personalizovana konverzija
 Name[pt]=Conversão personalizada
 Name[pl]=Paginacja niestandardowa
 Name[ru]=Своя разбивка на страницы
+Name[fa]=صفحه‌بندی مجدد سفارشی
 Exec=pdfjam --batch --nup custom --suffix 2up --landscape %F -
 
 #----------------------------------------
@@ -124,4 +130,5 @@ Name[sr@Latn]=Booklet
 Name[pt]=Livreto
 Name[pl]=Broszura
 Name[ru]=буклет
+Name[fa]=جزوه
 Exec=pdfbook-kdialog --suffix 2up --landscape %F -

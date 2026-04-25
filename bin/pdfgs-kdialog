@@ -288,6 +288,50 @@ load_language_es () {
 	msg_tiff_finish_title="Conversión del documento \"${file_name}\""
 }
 
+load_language_fa () {
+	msg_common_software_not_found_title="جزء پیدا نشد"
+	msg_common_gs_not_found_text="نرم‌افزار gs پیدا نشد! لطفاً Ghostscript را نصب کنید."
+	msg_common_create_dir_error="ایجاد پوشه مقصد برای تصاویر ممکن نیست!"
+	msg_common_action_not_found_text="عمل درخواستی پیاده‌سازی نشده است."
+	msg_common_finish_ok="تکمیل شد."
+	msg_common_finish_error="خطایی رخ داد."
+	msg_common_file_not_found="فایل پیدا نشد."
+	msg_common_save_file_title="ذخیره سند"
+	msg_common_finish_title="پایان"
+
+	msg_optimize_pdfsettings_title="وضوح سند"
+	msg_optimize_pdfsettings_text="وضوح را انتخاب کنید"
+	msg_optimize_initial_output_file_name="${work_dir}/${base_file_name} (بهینه‌شده).pdf"
+	msg_optimize_finish_title="بهینه‌سازی سند \"${file_name}\""
+
+	msg_pdfa1b_finish_title="تبدیل به PDF/A-1b"
+	msg_pdfa2b_finish_title="تبدیل به PDF/A-2b"
+
+	msg_png_select_output_dir_title="یک پوشه مقصد خالی برای فایل‌های png انتخاب کنید"
+	msg_png_dest_dir_png16m="${work_dir}/${base_file_name} (png تمام رنگی)"
+	msg_png_dest_dir_png256="${work_dir}/${base_file_name} (png 256 رنگ)"
+	msg_png_dest_dir_png16="${work_dir}/${base_file_name} (png 16 رنگ)"
+	msg_png_dest_dir_pnggray="${work_dir}/${base_file_name} (png طیف خاکستری)"
+	msg_png_dest_dir_pngmono="${work_dir}/${base_file_name} (png سیاه و سفید)"
+	msg_png_dest_dir_pngalpha="${work_dir}/${base_file_name} (png با شفافیت)"
+	msg_png_dpi_title="ورودی DPI برای \"${base_file_name}\""
+	msg_png_dpi_text="لطفاً وضوح DPI را برای تصاویر وارد کنید. صفحه‌نمایش‌های معمولی دارای 72x72 DPI هستند."
+	msg_png_finish_title="تبدیل سند \"${file_name}\""
+
+	msg_jpg_select_output_dir_title="یک پوشه مقصد خالی برای فایل‌های jpeg انتخاب کنید"
+	msg_jpg_dest_dir_jpeggray="${work_dir}/${base_file_name} (jpeg طیف خاکستری)"
+	msg_jpg_dest_dir_jpeg="${work_dir}/${base_file_name} (jpeg رنگی)"
+	msg_jpg_dpi_title="ورودی DPI برای \"${base_file_name}\""
+	msg_jpg_dpi_text="لطفاً وضوح DPI را برای تصاویر وارد کنید. صفحه‌نمایش‌های معمولی دارای 72x72 DPI هستند."
+	msg_jpg_finish_title="تبدیل سند \"${file_name}\""
+
+	msg_tiff_select_output_dir_title="یک پوشه مقصد خالی برای فایل‌های tiff انتخاب کنید"
+	msg_tiff_dest_dir_tiffg3="${work_dir}/${base_file_name} (کدگذاری فکس G3)"
+	msg_tiff_dest_dir_tiffg32d="${work_dir}/${base_file_name} (کدگذاری فکس 2-D G3)"
+	msg_tiff_dest_dir_tiffg4="${work_dir}/${base_file_name} (کدگذاری فکس G4)"
+	msg_tiff_finish_title="تبدیل سند \"${file_name}\""
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_gs_not_found_text="Программное обеспечение gs не найдено! Установите Ghostscript."

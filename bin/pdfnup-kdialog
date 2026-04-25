@@ -186,6 +186,24 @@ load_language_pl () {
 	msg_finish_title="Konwersja dokumentu \"${file_name}\""
 }
 
+load_language_fa () {
+	msg_common_software_not_found_title="جزء پیدا نشد"
+	msg_common_pdfinfo_not_found_text="نرم‌افزار pdfinfo پیدا نشد! لطفاً poppler-utils را نصب کنید."
+	msg_common_pdfnup_not_found_text="نرم‌افزار pdfnup پیدا نشد! لطفاً texlive-extra-utils را نصب کنید."
+	msg_common_file_not_found="فایل پیدا نشد."
+	msg_common_finish_ok="تکمیل شد."
+	msg_common_finish_error="خطایی رخ داد."
+
+	msg_custom_title="تبدیل سفارشی \"${base_file_name}\""
+	msg_custom="نسبت (ستون‌ها X سطرها):"
+	msg_frames_title="قاب‌های \"${base_file_name}\""
+	msg_frames="آیا می‌خواهید به هر صفحه قاب اضافه کنید؟"
+	msg_frames_no="خیر"
+	msg_frames_yes="بله"
+	msg_save_file_title="ذخیره فایل"
+	msg_finish_title="تبدیل سند \"${file_name}\""
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_pdfinfo_not_found_text="Программное обеспечение pdfinfo не найдено! Установите poppler-utils."

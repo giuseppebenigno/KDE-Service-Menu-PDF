@@ -170,6 +170,30 @@ load_language_pl () {
 	msg_burst_finish_title="Podział dokumentu \"${file_name}\" na pojedyncze strony"
 }
 
+load_language_fa () {
+	msg_common_software_not_found_title="جزء پیدا نشد"
+	msg_common_pdfinfo_not_found_text="نرم‌افزار pdfinfo پیدا نشد! لطفاً poppler-utils را نصب کنید."
+	msg_common_pdfseparate_not_found_text="نرم‌افزار pdfseparate پیدا نشد! لطفاً poppler-utils را نصب کنید."
+	msg_common_action_not_found_text="عمل درخواستی پیاده‌سازی نشده است."
+	msg_common_file_not_found="فایل پیدا نشد."
+	msg_common_finish_ok="تکمیل شد."
+	msg_common_finish_error="خطایی رخ داد."
+	msg_common_finish_title="پایان"
+	msg_common_select_output_dir="پوشه مقصد را انتخاب کنید"
+
+	msg_range_input_pages_range_title="محدوده استخراج"
+	msg_range_input_pages_range="یک یا چند محدوده صفحه برای استخراج وارد کنید.${new_line}هر محدوده باید با استفاده از این ترکیب مشخص شود: اولین-آخرین${new_line}اولین و آخرین به ترتیب صفحه اول و آخر محدوده هستند.${new_line}برای وارد کردن محدوده‌های بیشتر، آن‌ها را با کاما یا فاصله جدا کنید.${new_line}اگر می‌خواهید به آخرین صفحه اشاره کنید، می‌توانید شماره صفحه نهایی را حذف کنید.${new_line}${new_line}برای مثال با وارد کردن 1 5-8 15-، صفحات 1، 5، 6، 7، 8 و از صفحه 15 تا آخرین صفحه استخراج خواهند شد."
+	msg_range_finish_title="صفحات استخراج شده از سند \"${file_name}\""
+
+	msg_odd_output_dir_name="${base_file_name} (صفحات فرد)"
+	msg_odd_finish_title="استخراج تمام صفحات فرد از سند \"${file_name}\""
+
+	msg_even_output_dir_name="${base_file_name} (صفحات زوج)"
+	msg_even_finish_title="استخراج تمام صفحات زوج از سند \"${file_name}\""
+
+	msg_burst_finish_title="تقسیم سند \"${file_name}\" به صفحات مجزا"
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."

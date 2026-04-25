@@ -118,6 +118,19 @@ load_language_es () {
 	msg_info_title="Información"
 }
 
+load_language_fa () {
+	msg_common_software_not_found_title="جزء پیدا نشد"
+	msg_common_finish_error="خطایی رخ داد."
+	msg_common_finish_title="پایان"
+	msg_common_file_not_found="فایل پیدا نشد."
+
+	msg_insert_password_title="درج رمز عبور"
+	msg_insert_password_usr="لطفاً رمز عبور کاربر را وارد کنید:"
+	msg_insert_password_own="لطفاً رمز عبور اصلی را وارد کنید:"
+
+	msg_info_title="اطلاعات"
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_finish_error="Произошла ошибка."

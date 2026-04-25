@@ -276,6 +276,48 @@ load_language_pl () {
 	msg_save_file_title="Zapisz dokument"
 }
 
+load_language_fa () {
+	msg_common_software_not_found_title="جزء پیدا نشد"
+	msg_common_pdfinfo_not_found_text="نرم‌افزار pdfinfo پیدا نشد! لطفاً poppler-utils را نصب کنید."
+	msg_common_pdftops_not_found_text="نرم‌افزار pdftops پیدا نشد! لطفاً poppler-utils را نصب کنید."
+	msg_common_action_not_found_text="عمل درخواستی پیاده‌سازی نشده است."
+	msg_common_file_not_found="فایل پیدا نشد."
+	msg_common_finish_title="تبدیل سند \"${file_name}\""
+	msg_common_finish_ok="تکمیل شد."
+	msg_common_finish_error="خطایی رخ داد."
+
+	msg_insert_password_title="درج رمز عبور"
+	msg_insert_password_usr="لطفاً رمز عبور کاربر را وارد کنید:"
+	msg_insert_password_own="لطفاً رمز عبور اصلی را وارد کنید:"
+
+	msg_input_pages_range_title="محدوده صفحات"
+	msg_input_pages_range="محدوده با این ترکیب مشخص می‌شود: اولین-آخرین${new_line}اولین و آخرین به ترتیب صفحه اول و آخر محدوده هستند.${new_line}اگر می‌خواهید به آخرین صفحه سند اشاره کنید، شماره آن را نادیده بگیرید.${new_line}${new_line}مثال‌ها:${new_line}  3 فقط صفحه 3 پردازش می‌شود${new_line}  3- صفحات از شماره 3 تا آخر پردازش می‌شوند${new_line}  5-8 صفحات 5 تا 8 پردازش می‌شوند${new_line}  -8 صفحات 1 تا 8 پردازش می‌شوند${new_line}${new_line}محدوده صفحات مورد نظر برای پردازش را وارد کنید:"
+
+	msg_options_title="تنظیمات"
+	msg_options="گزینه‌های تبدیل برای \"${base_file_name}\" را انتخاب کنید"
+	msg_options_1="فونت‌های Type 1 جاسازی نشوند"
+	msg_options_2="فونت‌های TrueType جاسازی نشوند"
+	msg_options_3="فونت‌های CID PostScript جاسازی نشوند"
+	msg_options_4="فونت‌های CID TrueType جاسازی نشوند"
+	msg_options_5="گسترش صفحات کوچکتر از اندازه کاغذ"
+	msg_options_6="عدم کوچک کردن صفحات بزرگتر از اندازه کاغذ"
+	msg_options_7="صفحات کوچکتر از اندازه کاغذ وسط چین نشوند"
+	msg_options_8="فعال کردن چاپ دو رو"
+
+	msg_level_options_title="سطح Postscript"
+	msg_level_options="سطح PostScript برای تولید را انتخاب کنید"
+	msg_level_options_1="PostScript سطح 1"
+	msg_level_options_2="PostScript سطح 2 (پیش‌فرض)"
+	msg_level_options_3="PostScript سطح 3"
+	msg_level_options_1sep="PostScript سطح 1 تفکیک‌پذیر"
+	msg_level_options_2sep="PostScript سطح 2 تفکیک‌پذیر"
+	msg_level_options_3sep="PostScript سطح 3 تفکیک‌پذیر"
+
+	msg_alert_overwrite_title="رونویسی همه؟"
+	msg_alert_overwrite_text="یک یا چند فایل مقصد از قبل وجود دارد! آیا رونویسی شوند؟"
+	msg_save_file_title="ذخیره سند"
+}
+
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
 	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."
