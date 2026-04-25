@@ -17,9 +17,6 @@
 # 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-new_line="
-"
-
 #### languages strings messages #################
 # Syntax for strings name is: msg_[$action]_$window_[$section]
 # For languages as sr@Latn use srLatn
@@ -246,8 +243,8 @@ load_language_pl () {
 
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
-	msg_common_gs_not_found_text="¡No si ha encontrado el software gs! Por favor, instale Ghostscript."
-	msg_common_create_dir_error="¡No si ha podido crear el directorio de destino para las imágenes!"
+	msg_common_gs_not_found_text="¡No se ha encontrado el software gs! Por favor, instale Ghostscript."
+	msg_common_create_dir_error="¡No se ha podido crear el directorio de destino para las imágenes!"
 	msg_common_action_not_found_text="La acción solicitada no está implementada."
 	msg_common_finish_ok="Completado."
 	msg_common_finish_error="Ha ocurrido un error."
@@ -379,7 +376,7 @@ load_language_ru () {
 load_language () {
 	## Load localized strings AFTER english strings
 	## - if localized strings not found use english for default
-	## - if localized strings are incomplete use english only fot missing strings :-)
+	## - if localized strings are incomplete use english only for missing strings :-)
 	load_language_en && [ "${lang}" != "en" ] && load_language_${lang}
 }
 
@@ -501,18 +498,25 @@ png () {
 
 		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
 
-		eval output_dir=\$"msg_png_dest_dir_${encoding}"
+		case "${encoding}" in
+			png16m)   output_dir="${msg_png_dest_dir_png16m}" ;;
+			png256)   output_dir="${msg_png_dest_dir_png256}" ;;
+			png16)    output_dir="${msg_png_dest_dir_png16}" ;;
+			pnggray)  output_dir="${msg_png_dest_dir_pnggray}" ;;
+			pngmono)  output_dir="${msg_png_dest_dir_pngmono}" ;;
+			pngalpha) output_dir="${msg_png_dest_dir_pngalpha}" ;;
+			*)        output_dir="${work_dir}/${base_file_name} (${encoding})" ;;
+		esac
 		if [ -d "${output_dir}" ]; then
-			output_dir=$(kdialog --title "${msg_png_select_output_dir_title}" --getexistingdirectory "${work_dir}") || exit 0
+			output_dir=$("${kdialog_bin}" --title "${msg_png_select_output_dir_title}" --getexistingdirectory "${work_dir}") || exit 0
 		fi
 		mkdir -p "${output_dir}" || ( "${kdialog_bin}" --error "${msg_common_create_dir_error}" && exit 3 )
 
-		pages=$(pdfinfo "${work_dir}/${file_name}" | grep Pages | sed "s/.*:\s*//")
-		if [ $pages -eq 1 ]; then
-			#echo "There is only one page"
+		pages=""
+		[ -n "${pdfinfo_bin}" ] && pages=$("${pdfinfo_bin}" "${work_dir}/${file_name}" | grep Pages | sed "s/.*:\s*//")
+		if [ "${pages:-0}" -eq 1 ]; then
 			output_pattern="${base_file_name}"
 		else
-			#echo "There are ${pages} pages"
 			output_pattern='page_%0d'
 		fi
 
@@ -541,18 +545,21 @@ jpeg () {
 
 		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
 
-		eval output_dir=\$"msg_jpg_dest_dir_${encoding}"
+		case "${encoding}" in
+			jpeg)     output_dir="${msg_jpg_dest_dir_jpeg}" ;;
+			jpeggray) output_dir="${msg_jpg_dest_dir_jpeggray}" ;;
+			*)        output_dir="${work_dir}/${base_file_name} (${encoding})" ;;
+		esac
 		if [ -d "${output_dir}" ]; then
-			output_dir=$(kdialog --title "${msg_jpg_select_output_dir_title}" --getexistingdirectory "${work_dir}") || exit 0
+			output_dir=$("${kdialog_bin}" --title "${msg_jpg_select_output_dir_title}" --getexistingdirectory "${work_dir}") || exit 0
 		fi
 		mkdir -p "${output_dir}" || ( "${kdialog_bin}" --error "${msg_common_create_dir_error}" && exit 3 )
 
-		pages=$(pdfinfo "${work_dir}/${file_name}" | grep Pages | sed "s/.*:\s*//")
-		if [ $pages -eq 1 ]; then
-			#echo "There is only one page"
+		pages=""
+		[ -n "${pdfinfo_bin}" ] && pages=$("${pdfinfo_bin}" "${work_dir}/${file_name}" | grep Pages | sed "s/.*:\s*//")
+		if [ "${pages:-0}" -eq 1 ]; then
 			output_pattern="${base_file_name}"
 		else
-			#echo "There are ${pages} pages"
 			output_pattern='page_%0d'
 		fi
 
@@ -579,18 +586,22 @@ tiff () {
 
 		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
 
-		eval output_dir=\$"msg_tiff_dest_dir_${encoding}"
+		case "${encoding}" in
+			tiffg3)   output_dir="${msg_tiff_dest_dir_tiffg3}" ;;
+			tiffg32d) output_dir="${msg_tiff_dest_dir_tiffg32d}" ;;
+			tiffg4)   output_dir="${msg_tiff_dest_dir_tiffg4}" ;;
+			*)        output_dir="${work_dir}/${base_file_name} (${encoding})" ;;
+		esac
 		if [ -d "${output_dir}" ]; then
-			output_dir=$(kdialog --title "${msg_tiff_select_output_dir_title}" --getexistingdirectory "${work_dir}") || exit 0
+			output_dir=$("${kdialog_bin}" --title "${msg_tiff_select_output_dir_title}" --getexistingdirectory "${work_dir}") || exit 0
 		fi
 		mkdir -p "${output_dir}" || ( "${kdialog_bin}" --error "${msg_common_create_dir_error}" && exit 3 )
 
-		pages=$(pdfinfo "${work_dir}/${file_name}" | grep Pages | sed "s/.*:\s*//")
-		if [ $pages -eq 1 ]; then
-			#echo "There is only one page"
+		pages=""
+		[ -n "${pdfinfo_bin}" ] && pages=$("${pdfinfo_bin}" "${work_dir}/${file_name}" | grep Pages | sed "s/.*:\s*//")
+		if [ "${pages:-0}" -eq 1 ]; then
 			output_pattern="${base_file_name}"
 		else
-			#echo "There are ${pages} pages"
 			output_pattern='page_%0d'
 		fi
 
@@ -611,6 +622,8 @@ kdialog_bin=$(command -v kdialog)
 
 gs_bin=$(command -v gs)
 [ -z "${gs_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_gs_not_found_text}" && exit 2
+
+pdfinfo_bin=$(command -v pdfinfo)
 
 action="${1}"
 shift

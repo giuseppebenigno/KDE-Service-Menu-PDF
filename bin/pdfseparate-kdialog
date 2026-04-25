@@ -206,7 +206,7 @@ load_language_es () {
 	msg_common_select_output_dir="Seleccionar carpeta de destino"
 
 	msg_range_input_pages_range_title="Rango de extracción"
-	msg_range_input_pages_range="Introduzca uno o más rangos de páginas a extraer.${new_line}Cada rango debe especificarse con la siguiente sintaxis: PRIMERA-ULTIMA${new_line}PRIMERA e ULTIMA son, respectivamente, la primera e última página del rango.${new_line}Si desea insertar più range, sepárelos con una coma o un espacio.${new_line}Si desea referirse a la última página, lo si può fare omettendo il numero di pagina finale.${new_line}${new_line}Por ejemplo, al introducir 1 5-8 15- se extraerán le páginas 1, 5, 6, 7, 8 e de la 15 hasta la última página."
+	msg_range_input_pages_range="Introduzca uno o más rangos de páginas a extraer.${new_line}Cada rango debe especificarse con la siguiente sintaxis: PRIMERA-ULTIMA${new_line}PRIMERA e ULTIMA son, respectivamente, la primera e última página del rango.${new_line}Si desea insertar más rangos, sepárelos con una coma o un espacio.${new_line}Si desea referirse a la última página, puede hacerlo omitiendo el número de página final.${new_line}${new_line}Por ejemplo, al introducir 1 5-8 15- se extraerán las páginas 1, 5, 6, 7, 8 y de la 15 hasta la última página."
 
 	msg_range_finish_title="Extracción de páginas del documento \"${file_name}\""
 
@@ -246,7 +246,7 @@ load_language_ru () {
 load_language () {
 	## Load localized strings AFTER english strings
 	## - if localized strings not found use english for default
-	## - if localized strings are incomplete use english only fot missing strings :-)
+	## - if localized strings are incomplete use english only for missing strings :-)
 	load_language_en && [ "${lang}" != "en" ] && load_language_${lang}
 }
 
@@ -265,7 +265,7 @@ help () {
 	echo "action:\t\trange, odd, even, burst"
 	echo "files:\t\tfile1 file2 ..."
 	echo
-	echo "example:\t${0##*/} repair /home/user/file1.pdf /home/user/file2.pdf"
+	echo "example:	${0##*/} range /home/user/file1.pdf /home/user/file2.pdf"
 	echo
 	exit 0
 }
@@ -320,6 +320,8 @@ odd () {
 		file_name="${input##*/}"
 		base_file_name="${file_name%.*}"
 
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+
 		pages_qty=$("${pdfinfo_bin}" "${input}" | grep "^Pages:" | sed "s/^.* //")
 		len=${#pages_qty}
 		[ ${len} -eq 1 ] && len=2
@@ -333,10 +335,8 @@ odd () {
 			output_dir_name=$("${kdialog_bin}" --title "${msg_common_select_output_dir}" --getexistingdirectory "${output_dir_name}") || exit 0
 		fi
 
-		pages_list=$(seq 1 2 $pages_qty)
+		pages_list=$(seq 1 2 "${pages_qty:-0}")
 		for page in ${pages_list}; do
-			[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
-
 			output_file_name="${output_dir_name}/"${len}".pdf"
 
 			msg=$(mkdir -p "${output_dir_name}" 2>&1) && \
@@ -354,6 +354,8 @@ even () {
 		file_name="${input##*/}"
 		base_file_name="${file_name%.*}"
 
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+
 		pages_qty=$("${pdfinfo_bin}" "${input}" | grep "^Pages:" | sed "s/^.* //")
 		len=${#pages_qty}
 		[ ${len} -eq 1 ] && len=2
@@ -367,10 +369,8 @@ even () {
 			output_dir_name=$("${kdialog_bin}" --title "${msg_common_select_output_dir}" --getexistingdirectory "${output_dir_name}") || exit 0
 		fi
 
-		pages_list=$(seq 2 2 $pages_qty)
+		pages_list=$(seq 2 2 "${pages_qty:-0}")
 		for page in ${pages_list}; do
-			[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
-
 			output_file_name="${output_dir_name}/"${len}".pdf"
 
 			msg=$(mkdir -p "${output_dir_name}" 2>&1) && \
@@ -406,7 +406,7 @@ burst () {
 		output_file_name="${output_dir_name}/"${len}".pdf"
 
 		msg=$(mkdir -p "${output_dir_name}" 2>&1) && \
- 		msg=$("${pdfseparate_bin}" "${input}" "${output_file_name}" 2>&1) && \
+		msg=$("${pdfseparate_bin}" "${input}" "${output_file_name}" 2>&1) && \
 		"${kdialog_bin}" --icon viewpdf  --title "${msg_burst_finish_title}" --passivepopup "${msg_common_finish_ok}" 5 || \
 		{ "${kdialog_bin}" --title "${msg_burst_finish_title}" --detailederror "${msg_common_finish_error}" "${msg}"; exit 2; }
 	done
@@ -423,7 +423,7 @@ pdfinfo_bin=$(command -v pdfinfo)
 [ -z "${pdfinfo_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfinfo_not_found_text}" && exit 2
 
 pdfseparate_bin=$(command -v pdfseparate)
-[ -z "${pdfseparate_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" "${msg_common_pdfseparate_not_found_text}" && exit 2
+[ -z "${pdfseparate_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfseparate_not_found_text}" && exit 2
 
 action="${1}"
 shift

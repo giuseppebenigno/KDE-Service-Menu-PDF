@@ -162,7 +162,7 @@ load_language_ru () {
 load_language () {
 	## Load localized strings AFTER english strings
 	## - if localized strings not found use english for default
-	## - if localized strings are incomplete use english only fot missing strings :-)
+	## - if localized strings are incomplete use english only for missing strings :-)
 	load_language_en && [ "${lang}" != "en" ] && load_language_${lang}
 }
 
@@ -181,7 +181,7 @@ help () {
 	echo "action:\t\tlist, detach"
 	echo "files:\t\tfile1 file2 ..."
 	echo
-	echo "example:\t${0##*/} repair /home/user/file1.pdf /home/user/file2.pdf"
+	echo "example:	${0##*/} list /home/user/file1.pdf /home/user/file2.pdf"
 	echo
 	exit 0
 }
@@ -201,9 +201,9 @@ list () {
 
 		[ -n "${msg}" ] && msg="${msg}${new_line}"
 		msg="${msg}${msg_detach_list_title} ${base_file_name}${new_line}"
- 		msg="${msg}$("${pdfdetach_bin}" -list "${work_dir}/${file_name}")${new_line}"
+		msg="${msg}$("${pdfdetach_bin}" -list "${work_dir}/${file_name}")${new_line}"
 
- 		shift
+		shift
 	done
 
 	"${kdialog_bin}" --title "${msg_detach_list_title}" --msgbox "${msg}"
@@ -232,9 +232,6 @@ detach () {
 
 kdialog_bin=$(command -v kdialog)
 [ -z "${kdialog_bin}" ] && echo "kdialog not found!" && exit 1
-
-pdfinfo_bin=$(command -v pdfinfo)
-[ -z "${pdfinfo_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfinfo_not_found_text}" && exit 2
 
 pdfdetach_bin=$(command -v pdfdetach)
 [ -z "${pdfdetach_bin}" ] && "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_pdfdetach_not_found_text}" && exit 2

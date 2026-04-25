@@ -17,9 +17,6 @@
 # 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-new_line="
-"
-
 #### languages strings messages #################
 # Syntax for strings name is: msg_[$action]_$window_[$section]
 # For languages as sr@Latn use srLatn
@@ -138,7 +135,7 @@ load_language_fa () {
 
 load_language_es () {
 	msg_common_software_not_found_title="Componente no encontrado"
-	msg_common_pdfunite_not_found_text="¡No si ha encontrado el software pdfunite! Por favor, instale poppler-utils."
+	msg_common_pdfunite_not_found_text="¡No se ha encontrado el software pdfunite! Por favor, instale poppler-utils."
 	msg_common_action_not_found_text="La acción solicitada no está implementada."
 	msg_common_file_not_found="Archivo no encontrado."
 	msg_common_save_file_title="Guardar archivo..."
@@ -171,7 +168,7 @@ load_language_ru () {
 load_language () {
 	## Load localized strings AFTER english strings
 	## - if localized strings not found use english for default
-	## - if localized strings are incomplete use english only fot missing strings :-)
+	## - if localized strings are incomplete use english only for missing strings :-)
 	load_language_en && [ "${lang}" != "en" ] && load_language_${lang}
 }
 

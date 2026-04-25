@@ -17,9 +17,6 @@
 # 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-new_line="
-"
-
 #### languages strings messages #################
 # Syntax for strings name is: msg_[$action]_$window_[$section]
 # For languages as sr@Latn use srLatn
@@ -147,7 +144,7 @@ load_language_ru () {
 load_language () {
 	## Load localized strings AFTER english strings
 	## - if localized strings not found use english for default
-	## - if localized strings are incomplete use english only fot missing strings :-)
+	## - if localized strings are incomplete use english only for missing strings :-)
 	load_language_en && [ "${lang}" != "en" ] && load_language_${lang}
 }
 
@@ -165,13 +162,13 @@ help () {
 	echo
 	echo "files:\t\tfile1 file2 ..."
 	echo
-	echo "example:\t${0##*/} en /home/user/file1.pdf /home/user/file2.pdf"
+	echo "example:	${0##*/} /home/user/file1.pdf /home/user/file2.pdf"
 	echo
 	exit 0
 }
 
 checkIfProtected () {
-	is_protected=$("${pdfinfo_bin}" "${1}" 2>&1 | sed "s/.*Incorrect password.*/Encrypted: yes/" | grep '^Encrypted:' | sed "s/^[^ ]* *\([^ ]*\).*/\1/")
+	is_protected=$("${pdfinfo_bin}" "${1}" 2>&1 | grep '^Encrypted:' | sed "s/^[^ ]* *\(.*\)/\1/")
 }
 
 askPassword () {
@@ -187,10 +184,6 @@ askPassword () {
 }
 
 info () {
-	checkIfProtected $1
-
-	[ "${is_protected}" = 'yes' ] && askPassword
-
 	newline="\n"
 	msg=""
 	while [ $# -ne 0 ]; do
@@ -199,11 +192,15 @@ info () {
 
 		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
 
+		checkIfProtected "${work_dir}/${file_name}"
+		password=''
+		[ "${is_protected}" = 'yes' ] && askPassword
+
 		[ -n "${msg}" ] && msg="${msg}${newline}"
 		msg="${msg}${msg_info_title}    ${file_name}${newline}"
- 		msg="${msg}$("${pdfinfo_bin}" "${work_dir}/${file_name}")${newline}"
+		msg="${msg}$("${pdfinfo_bin}" ${password} "${work_dir}/${file_name}")${newline}"
 
- 		shift
+		shift
 	done
 
 	"${kdialog_bin}" --title "${msg_info_title}" --icon help-about --msgbox "${msg}"
