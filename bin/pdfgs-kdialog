@@ -628,9 +628,11 @@ pdfinfo_bin=$(command -v pdfinfo)
 action="${1}"
 shift
 
-type "${action}" >/dev/null 2>&1 || \
-	{ "${kdialog_bin}" --title "${msg_common_software_not_found_title}" --error "${msg_common_action_not_found_text}" && exit 3; }
-
-"${action}" "${@}"
+case "${action}" in
+	png*)  png "${action}" "${@}" ;;
+	jpeg*) jpeg "${action}" "${@}" ;;
+	tiff*) tiff "${action}" "${@}" ;;
+	*)     "${action}" "${@}" ;;
+esac
 
 exit 0

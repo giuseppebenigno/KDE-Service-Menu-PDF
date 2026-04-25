@@ -1,5 +1,5 @@
 #
-# 	Part of kde-service-menu-pdf Version 2.4
+# 	Part of kde-service-menu-pdf Version 2.5
 # 	Copyright (C) 2007-2026 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
 #
 # 	This program is free software: you can redistribute it and/or modify
@@ -49,7 +49,7 @@ Name[sr]=Конверзија 2x1 (2 стране по листу)
 Name[sr@Latn]=Konverzija 2x1 (2 strane po listu)
 Name[ru]=Преобразование 2x1 (2 страницы на листе)
 Name[fa]=تبدیل به 2x1 (2 صفحه در هر برگ)
-Exec=pdfjam --batch --nup 2x1 --suffix 2up --landscape %F -
+Exec=pdfnup-kdialog 2x1 %F
 
 [Desktop Action nup_2x2]
 Icon=page-4sides
@@ -65,7 +65,7 @@ Name[pt]=Converter em 2x2 (4 páginas por folha)
 Name[pl]=Konwertuj do 2x2 (4 strony na arkusz)
 Name[ru]=Преобразование 2x2 (4 страницы на листе)
 Name[fa]=تبدیل به 2x2 (4 صفحه در هر برگ)
-Exec=pdfjam --batch --nup 2x2 --suffix 2up --landscape %F -
+Exec=pdfnup-kdialog 2x2 %F
 
 [Desktop Action nup_2x3]
 Icon=page-3sides
@@ -81,7 +81,7 @@ Name[pt]=Converter em 2x3 (6 páginas por folha)
 Name[pl]=Konwertuj do 2x3 (6 stron na arkusz)
 Name[ru]=Преобразование 2x3 (6 страниц на листе)
 Name[fa]=تبدیل به 2x3 (6 صفحه در هر برگ)
-Exec=pdfjam --batch --nup 2x3 --suffix 2up --landscape %F -
+Exec=pdfnup-kdialog 2x3 %F
 
 [Desktop Action nup_2x4]
 Icon=page-4sides
@@ -97,7 +97,7 @@ Name[pt]=Converter em 2x4 (8 páginas por folha)
 Name[pl]=Konwertuj do 2x4 (8 stron na arkusz)
 Name[ru]=Преобразование 2x4 (8 страниц на листе)
 Name[fa]=تبدیل به 2x4 (8 صفحه در هر برگ)
-Exec=pdfjam --batch --nup 2x4 --suffix 2up --landscape %F -
+Exec=pdfnup-kdialog 2x4 %F
 
 [Desktop Action nup_custom]
 Icon=page-simple
@@ -113,7 +113,7 @@ Name[pt]=Conversão personalizada
 Name[pl]=Paginacja niestandardowa
 Name[ru]=Своя разбивка на страницы
 Name[fa]=صفحه‌بندی مجدد سفارشی
-Exec=pdfjam --batch --nup custom --suffix 2up --landscape %F -
+Exec=pdfnup-kdialog custom %F
 
 #----------------------------------------
 
@@ -131,4 +131,4 @@ Name[pt]=Livreto
 Name[pl]=Broszura
 Name[ru]=буклет
 Name[fa]=جزوه
-Exec=pdfbook-kdialog --suffix 2up --landscape %F -
+Exec=pdfbook-kdialog %F
