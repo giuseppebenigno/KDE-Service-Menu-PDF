@@ -167,7 +167,7 @@ booklet () {
 
 		suffix="${msg_booklet_suffix}"
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
 
 		msg=$("${pdfbook_bin}" --suffix "${suffix}" "${input}" 2>&1) && \
 		"${kdialog_bin}" --icon viewpdf --title "${msg_booklet_finish_title}" --passivepopup "${msg_booklet_finish_ok}" 5 || \

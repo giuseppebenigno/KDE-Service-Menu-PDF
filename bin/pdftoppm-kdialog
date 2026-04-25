@@ -393,7 +393,7 @@ selectpages () {
 		images_root_name="img"
 		#images_root_name=$("${kdialog_bin}" --title "${msg_images_root_name_title}" --inputbox "${msg_images_root_name}" "${base_file_name}")
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5  && shift && continue
 
 		msg=$("${pdftoppm_bin}" ${password} ${options} ${dpi} ${range} "${work_dir}/${file_name}" "${msg_dest_dir}/${images_root_name}" 2>&1) && \
 		"${kdialog_bin}" --icon image-x-generic --title "${msg_common_finish_title}" --passivepopup "${msg_common_finish_ok}" 5 || \

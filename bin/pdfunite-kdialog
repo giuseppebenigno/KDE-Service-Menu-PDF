@@ -241,7 +241,7 @@ add () {
 			output_file_name=$("${kdialog_bin}" --title "${msg_common_save_file_title}" --getsavefilename "${output_file_name}" application/pdf) || exit 0
 		fi
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --icon viewpdf --title "${msg_add_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --icon viewpdf --title "${msg_add_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
 
 		msg=$("${pdfunite_bin}" "${input}" "${pdf_to_add}" "${output_file_name}" 2>&1) && \
 		"${kdialog_bin}" --icon viewpdf --title "${msg_add_finish_title}" --passivepopup "${msg_common_finish_ok}" 5 || \

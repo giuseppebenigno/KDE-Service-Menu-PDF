@@ -270,7 +270,7 @@ advanced () {
 			fi
 		fi
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5  && shift && continue
 
 		msg=$(${pdf2djvu_bin} -o "${output_file_name}" --dpi="${dpi}" ${options} "${1}" 2>&1) && \
 		"${kdialog_bin}" --icon image-vnd.djvu --title "${msg_common_finish_title}" --passivepopup "${msg_common_finish_ok}" 5 || \

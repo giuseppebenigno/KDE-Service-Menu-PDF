@@ -197,7 +197,7 @@ list () {
 		## Reload language strings with current variables
 		load_language
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --icon mail-forward-attachment --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --icon mail-forward-attachment --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5  && shift && continue
 
 		[ -n "${msg}" ] && msg="${msg}${new_line}"
 		msg="${msg}${msg_detach_list_title} ${base_file_name}${new_line}"
@@ -218,7 +218,7 @@ detach () {
 		## Reload language strings with current variables
 		load_language
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --icon mail-forward-attachment --title "${msg_detach_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --icon mail-forward-attachment --title "${msg_detach_finish_title}" --passivepopup "${msg_common_file_not_found}" 5  && shift && continue
 
 		msg=$("${pdfdetach_bin}" -saveall "${input}" 2>&1) && \
 		"${kdialog_bin}" --icon mail-forward-attachment --title "${msg_detach_finish_title}" --passivepopup "${msg_common_finish_ok}" 5 || \

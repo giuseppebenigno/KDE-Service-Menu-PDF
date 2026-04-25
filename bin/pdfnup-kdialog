@@ -286,7 +286,7 @@ set_nup () {
 		[ ${width} -ge ${height} ] && nup="${lines}x${columns}"
 		[ "$((${width}*${columns}))" -ge "$((${height}*${lines}))" ] && orientation="--landscape" || orientation="--no-landscape"
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
 		run_nup "${input}"
 	done
 }

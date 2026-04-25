@@ -422,7 +422,7 @@ optimize () {
 			output_file_name=$("${kdialog_bin}" --title "${msg_common_save_file_title}" --getsavefilename "${output_file_name}" application/pdf) || exit 0
 		fi
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5  && shift && continue
 
 		msg=$("${gs_bin}" -dSAFER -dBATCH -dNOPAUSE -q -sDEVICE=pdfwrite -dPDFSETTINGS="/${pdfsettings}" -sOutputFile="${output_file_name}" "${1}" 2>&1) && \
 		"${kdialog_bin}" --icon viewpdf --title "${msg_optimize_finish_title}" --passivepopup "${msg_common_finish_ok}" 5 || \
@@ -446,7 +446,7 @@ pdfa1b () {
 			output_file_name=$("${kdialog_bin}" --title "${msg_common_save_file_title}" --getsavefilename "${output_file_name}" application/pdf) || exit 0
 		fi
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5  && shift && continue
 
 		msg=$("${gs_bin}" -dPDFA=1 -dBATCH -dNOPAUSE -dNOOUTERSAVE -sColorConversionStrategy=UseDeviceIndependentColor -sProcessColorModel=DeviceCMYK -sDEVICE=pdfwrite -sPDFACompatibilityPolicy=1 -sOutputFile="${output_file_name}" "${work_dir}/${file_name}" 2>&1) && \
 		"${kdialog_bin}" --icon viewpdf --title "${msg_pdfa1b_finish_title}" --passivepopup "${msg_common_finish_ok}" 5 || \
@@ -470,7 +470,7 @@ pdfa2b () {
 			output_file_name=$("${kdialog_bin}" --title "${msg_common_save_file_title}" --getsavefilename "${output_file_name}" application/pdf) || exit 0
 		fi
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5  && shift && continue
 
 		msg=$("${gs_bin}" -dPDFA=2 -dBATCH -dNOPAUSE -dNOOUTERSAVE -sColorConversionStrategy=UseDeviceIndependentColor -sProcessColorModel=DeviceCMYK -sDEVICE=pdfwrite -sPDFACompatibilityPolicy=1 -sOutputFile="${output_file_name}" "${work_dir}/${file_name}" 2>&1) && \
 		"${kdialog_bin}" --icon viewpdf --title "${msg_pdfa2b_finish_title}" --passivepopup "${msg_common_finish_ok}" 5 || \
@@ -496,15 +496,15 @@ png () {
 		## Reload language strings with current variables
 		load_language
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5  && shift && continue
 
 		case "${encoding}" in
-			png16m)   output_dir="${msg_png_dest_dir_png16m}" ;;
-			png256)   output_dir="${msg_png_dest_dir_png256}" ;;
-			png16)    output_dir="${msg_png_dest_dir_png16}" ;;
-			pnggray)  output_dir="${msg_png_dest_dir_pnggray}" ;;
-			pngmono)  output_dir="${msg_png_dest_dir_pngmono}" ;;
-			pngalpha) output_dir="${msg_png_dest_dir_pngalpha}" ;;
+			png16m)   output_dir="${msg_png_dest_dir_png16m:-${work_dir}/${base_file_name} (png16m)}" ;;
+			png256)   output_dir="${msg_png_dest_dir_png256:-${work_dir}/${base_file_name} (png256)}" ;;
+			png16)    output_dir="${msg_png_dest_dir_png16:-${work_dir}/${base_file_name} (png16)}" ;;
+			pnggray)  output_dir="${msg_png_dest_dir_pnggray:-${work_dir}/${base_file_name} (pnggray)}" ;;
+			pngmono)  output_dir="${msg_png_dest_dir_pngmono:-${work_dir}/${base_file_name} (pngmono)}" ;;
+			pngalpha) output_dir="${msg_png_dest_dir_pngalpha:-${work_dir}/${base_file_name} (pngalpha)}" ;;
 			*)        output_dir="${work_dir}/${base_file_name} (${encoding})" ;;
 		esac
 		if [ -d "${output_dir}" ]; then
@@ -543,11 +543,11 @@ jpeg () {
 		## Reload language strings with current variables
 		load_language
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5  && shift && continue
 
 		case "${encoding}" in
-			jpeg)     output_dir="${msg_jpg_dest_dir_jpeg}" ;;
-			jpeggray) output_dir="${msg_jpg_dest_dir_jpeggray}" ;;
+			jpeg)     output_dir="${msg_jpg_dest_dir_jpeg:-${work_dir}/${base_file_name} (jpeg)}" ;;
+			jpeggray) output_dir="${msg_jpg_dest_dir_jpeggray:-${work_dir}/${base_file_name} (jpeggray)}" ;;
 			*)        output_dir="${work_dir}/${base_file_name} (${encoding})" ;;
 		esac
 		if [ -d "${output_dir}" ]; then
@@ -584,12 +584,12 @@ tiff () {
 		## Reload language strings with current variables
 		load_language
 
-		[ ! -f "${work_dir}/${file_name}" ] && shift && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_common_finish_title}" --passivepopup "${msg_common_file_not_found}" 5  && shift && continue
 
 		case "${encoding}" in
-			tiffg3)   output_dir="${msg_tiff_dest_dir_tiffg3}" ;;
-			tiffg32d) output_dir="${msg_tiff_dest_dir_tiffg32d}" ;;
-			tiffg4)   output_dir="${msg_tiff_dest_dir_tiffg4}" ;;
+			tiffg3)   output_dir="${msg_tiff_dest_dir_tiffg3:-${work_dir}/${base_file_name} (tiffg3)}" ;;
+			tiffg32d) output_dir="${msg_tiff_dest_dir_tiffg32d:-${work_dir}/${base_file_name} (tiffg32d)}" ;;
+			tiffg4)   output_dir="${msg_tiff_dest_dir_tiffg4:-${work_dir}/${base_file_name} (tiffg4)}" ;;
 			*)        output_dir="${work_dir}/${base_file_name} (${encoding})" ;;
 		esac
 		if [ -d "${output_dir}" ]; then
