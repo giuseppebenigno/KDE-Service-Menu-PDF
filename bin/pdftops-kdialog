@@ -192,6 +192,48 @@ load_language_it () {
 	msg_save_file_title="Salva documento"
 }
 
+load_language_es () {
+	msg_common_software_not_found_title="Componente no encontrado"
+	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."
+	msg_common_pdftops_not_found_text="¡No se ha encontrado el software pdftops! Por favor, instale poppler-utils."
+	msg_common_action_not_found_text="La acción solicitada no está implementada."
+	msg_common_file_not_found="Archivo no encontrado."
+	msg_common_finish_title="Conversión del documento \"${file_name}\""
+	msg_common_finish_ok="Completado."
+	msg_common_finish_error="Ha ocurrido un error."
+
+	msg_insert_password_title="Insertar contraseña"
+	msg_insert_password_usr="Por favor, introduzca la contraseña de usuario:"
+	msg_insert_password_own="Por favor, introduzca la contraseña principal:"
+
+	msg_input_pages_range_title="Rango de páginas"
+	msg_input_pages_range="El rango se define con la siguiente sintaxis: PRIMERA-ULTIMA${new_line}PRIMERA e ULTIMA son, respectivamente, la primera e última página del rango.${new_line}Si desea referirse a la última página del documento, omita el número.${new_line}${new_line}Ejemplos:${new_line}  3 se procesará solo la página 3${new_line}  3- se procesarán le páginas desde la número 3 hasta la última${new_line}  5-8 se procesarán le páginas 5 a 8${new_line}  -8 se procesarán le páginas de la 1 a la 8${new_line}${new_line}Introduzca el rango de páginas a procesar:"
+
+	msg_options_title="Preferencias"
+	msg_options="Seleccione las opciones para la conversión de \"${base_file_name}\""
+	msg_options_1="No incrustar fuentes Type 1"
+	msg_options_2="No incrustar fuentes TrueType"
+	msg_options_3="No incrustar fuentes CID PostScript"
+	msg_options_4="No incrustar fuentes CID TrueType"
+	msg_options_5="Expandir páginas más pequeñas que el tamaño del papel"
+	msg_options_6="No reducir páginas más grandes que el tamaño del papel"
+	msg_options_7="No centrar páginas más pequeñas que el tamaño del papel"
+	msg_options_8="Habilitar impresión dúplex"
+
+	msg_level_options_title="Nivel de Postscript"
+	msg_level_options="Seleccione el nivel de PostScript a generar"
+	msg_level_options_1="PostScript Nivel 1"
+	msg_level_options_2="PostScript Nivel 2 (por defecto)"
+	msg_level_options_3="PostScript Nivel 3"
+	msg_level_options_1sep="PostScript Nivel 1 separable"
+	msg_level_options_2sep="PostScript Nivel 2 separable"
+	msg_level_options_3sep="PostScript Nivel 3 separable"
+
+	msg_alert_overwrite_title="¿Sobrescribir todo?"
+	msg_alert_overwrite_text="¡Uno o más archivos de destino existen! ¿Sobrescribir todo?"
+	msg_save_file_title="Guardar documento"
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_pdfinfo_not_found_text="Программное обеспечение pdfinfo не найдено! Установите poppler-utils."

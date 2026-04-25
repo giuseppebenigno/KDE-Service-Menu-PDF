@@ -108,6 +108,27 @@ load_language_it () {
 	msg_create_dir_error="Non è possibile creare la directory di destinazione per le immagini!"
 }
 
+load_language_es () {
+	msg_common_software_not_found_title="Componente no encontrado"
+	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."
+	msg_common_pdfimages_not_found_text="¡No se ha encontrado el software pdfimages! Por favor, instale poppler-utils"
+	msg_common_action_not_found_text="La acción solicitada no está implementada."
+	msg_common_file_not_found="Archivo no encontrado."
+	msg_common_finish_title="Extracción de imágenes del documento \"${file_name}\""
+	msg_common_finish_ok="Completado."
+	msg_common_finish_error="Ha ocurrido un error."
+
+	msg_insert_password_title="Insertar contraseña"
+	msg_insert_password_usr="Por favor, introduzca la contraseña de usuario:"
+	msg_insert_password_own="Por favor, introduzca la contraseña principal:"
+
+	msg_input_pages_range_title="Rango de páginas"
+	msg_input_pages_range="El rango se define con la siguiente sintaxis: PRIMERA-ULTIMA${new_line}PRIMERA e ULTIMA son, respectivamente, la primera e última página del rango.${new_line}Si desea referirse a la última página del documento, omita el número.${new_line}${new_line}Ejemplos:${new_line}  3 se procesará solo la página 3${new_line}  3- se procesarán le páginas desde la número 3 hasta la última${new_line}  5-8 se procesarán le páginas 5 a 8${new_line}  -8 se procesarán le páginas de la 1 a la 8${new_line}${new_line}Introduzca el rango de páginas a procesar:"
+
+	msg_dest_dir="${file_name} (imágenes extraídas)"
+	msg_create_dir_error="¡No se puede crear el directorio de destino para las imágenes!"
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_pdfinfo_not_found_text="Программное обеспечение pdfinfo не найдено! Установите poppler-utils."

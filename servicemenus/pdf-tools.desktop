@@ -24,6 +24,7 @@ Icon=preferences-system
 Actions=merge;add;_SEPARATOR_;extract_range;extract_odd;extract_even;burst;_SEPARATOR_;rotate_left;rotate_right;overturn;flip;_SEPARATOR_;info;_SEPARATOR_;print
 Name=PDF Tools service menu
 X-KDE-Submenu=Tools
+X-KDE-Submenu[es]=Herramientas
 X-KDE-Submenu[it]=Strumenti
 
 [Desktop Action merge]
@@ -159,6 +160,7 @@ Exec=pdfinfo-kdialog %F
 Icon=printer
 Name=Print selected documents
 Name[de]=Ausgewählte Dokumente drucken
+Name[es]=Imprimir los documentos seleccionados
 Name[fr]=Imprimer les documents sélectionnés
 Name[it]=Stampa i documenti selezionati
 Name[ru]=Распечатать выбранные документы

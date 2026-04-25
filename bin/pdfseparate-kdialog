@@ -121,6 +121,31 @@ load_language_it () {
 	msg_burst_finish_title="Divisione completa del documento \"${file_name}\""
 }
 
+load_language_es () {
+	msg_common_software_not_found_title="Componente no encontrado"
+	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."
+	msg_common_pdfseparate_not_found_text="¡No se ha trovato il software pdfseparate! Por favor, instale poppler-utils."
+	msg_common_action_not_found_text="La acción solicitada no está implementada."
+	msg_common_file_not_found="Archivo no encontrado."
+	msg_common_finish_ok="Completado."
+	msg_common_finish_error="Ha ocurrido un error."
+	msg_common_finish_title="Fin"
+	msg_common_select_output_dir="Seleccionar carpeta de destino"
+
+	msg_range_input_pages_range_title="Rango de extracción"
+	msg_range_input_pages_range="Introduzca uno o más rangos de páginas a extraer.${new_line}Cada rango debe especificarse con la siguiente sintaxis: PRIMERA-ULTIMA${new_line}PRIMERA e ULTIMA son, respectivamente, la primera e última página del rango.${new_line}Si desea insertar più range, sepárelos con una coma o un espacio.${new_line}Si desea referirse a la última página, lo si può fare omettendo il numero di pagina finale.${new_line}${new_line}Por ejemplo, al introducir 1 5-8 15- se extraerán le páginas 1, 5, 6, 7, 8 e de la 15 hasta la última página."
+
+	msg_range_finish_title="Extracción de páginas del documento \"${file_name}\""
+
+	msg_odd_output_dir_name="${base_file_name} (páginas impares)"
+	msg_odd_finish_title="Extracción de todas las páginas impares del documento \"${file_name}\""
+
+	msg_even_output_dir_name="${base_file_name} (páginas pares)"
+	msg_even_finish_title="Extracción de todas las páginas pares dal documento \"${file_name}\""
+
+	msg_burst_finish_title="División completa del documento \"${file_name}\""
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_pdfinfo_not_found_text="Программное обеспечение pdfinfo не найдено! Установите poppler-utils."

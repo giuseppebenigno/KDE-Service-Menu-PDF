@@ -88,6 +88,22 @@ load_language_it () {
 	msg_add_finish_title="Aggiunta di un documento a \"${base_file_name}\""
 }
 
+load_language_es () {
+	msg_common_software_not_found_title="Componente no encontrado"
+	msg_common_pdfunite_not_found_text="¡No si ha encontrado el software pdfunite! Por favor, instale poppler-utils."
+	msg_common_action_not_found_text="La acción solicitada no está implementada."
+	msg_common_file_not_found="Archivo no encontrado."
+	msg_common_save_file_title="Guardar archivo..."
+	msg_common_finish_ok="Completado."
+	msg_common_finish_error="Ha ocurrido un error."
+
+	msg_merge_one_file_only="No se puede unir solo un archivo. Por favor, seleccione al menos dos."
+	msg_merge_finish_title="Unión de documentos \"${base_file_name_list}\""
+
+	msg_add_open_file="Seleccione el documento a añadir"
+	msg_add_finish_title="Documento añadido a \"${base_file_name}\""
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_pdfunite_not_found_text="Программное обеспечение pdfunite не найдено! Установите poppler-utils."

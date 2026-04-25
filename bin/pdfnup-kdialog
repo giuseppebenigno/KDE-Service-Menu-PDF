@@ -96,6 +96,24 @@ load_language_it () {
 	msg_finish_title="Rimpaginazione del documento \"${file_name}\""
 }
 
+load_language_es () {
+	msg_common_software_not_found_title="Componente no encontrado"
+	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."
+	msg_common_pdfnup_not_found_text="¡No se ha encontrado el software pdfnup! Por favor, instale texlive-extra-utils."
+	msg_common_file_not_found="Archivo no encontrado."
+	msg_common_finish_ok="Completado."
+	msg_common_finish_error="Ha ocurrido un error."
+
+	msg_custom_title="Repaginación personalizada de \"${base_file_name}\""
+	msg_custom="Establecer nuevas proporciones para \"${base_file_name}\" (columnas X filas):"
+	msg_frames_title="Preferencia de bordes para \"${base_file_name}\""
+	msg_frames="¿Desea bordes para cada página de \"${base_file_name}\"?"
+	msg_frames_no="No"
+	msg_frames_yes="Sí"
+	msg_save_file_title="Guardar documento repaginado"
+	msg_finish_title="Repaginación del documento \"${file_name}\""
+}
+
 load_language_sr () {
 	msg_common_software_not_found_title="Компонента није пронађена"
 	msg_common_pdfinfo_not_found_text="Софтвер pdfinfo није пронађен! Молим вас, инсталирајте poppler-utils."

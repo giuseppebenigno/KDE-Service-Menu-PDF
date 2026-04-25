@@ -46,11 +46,13 @@ Exec=pdfgs-kdialog optimize %F
 [Desktop Action pdfa1b]
 Icon=application-pdf
 Name=PDF/A-1b
+Name[es]=PDF/A-1b (estándar de archivo)
 Exec=pdfgs-kdialog pdfa1b %F
 
 [Desktop Action pdfa2b]
 Icon=application-pdf
 Name=PDF/A-2b
+Name[es]=PDF/A-2b (estándar de archivo)
 Exec=pdfgs-kdialog pdfa2b %F
 
 #----------------------------------------

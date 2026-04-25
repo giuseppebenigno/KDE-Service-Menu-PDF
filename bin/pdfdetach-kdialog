@@ -84,6 +84,21 @@ load_language_it () {
 	msg_detach_list_title="Elenco degli allegati per"
 }
 
+load_language_es () {
+	msg_common_software_not_found_title="Componente no encontrado"
+	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."
+	msg_common_pdfdetach_not_found_text="¡No se ha encontrado el software pdfdetach! Por favor, instale poppler-utils."
+	msg_common_action_not_found_text="La acción solicitada no está implementada."
+	msg_common_file_not_found="Archivo no encontrado."
+	msg_common_save_file_title="Guardar archivo ..."
+	msg_common_finish_ok="Completado."
+	msg_common_finish_error="Ha ocurrido un error."
+	msg_common_finish_title="Fin"
+
+	msg_detach_finish_title="Copia de todos los archivos adjuntos del documento \"${base_file_name}\""
+	msg_detach_list_title="Lista de adjuntos para"
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_pdfinfo_not_found_text="Программное обеспечение pdfinfo не найдено! Установите poppler-utils."

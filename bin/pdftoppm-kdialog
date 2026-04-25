@@ -157,6 +157,39 @@ load_language_it () {
 	msg_create_dir_error="Non é possibile creare la directory di destinazione per le immagini!"
 }
 
+load_language_es () {
+	msg_common_software_not_found_title="Componente no encontrado"
+	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."
+	msg_common_pdftoppm_not_found_text="¡No se ha encontrado el software pdftoppm! Por favor, instale poppler-utils."
+	msg_common_action_not_found_text="La acción solicitada no está implementada."
+	msg_common_file_not_found="Archivo no encontrado."
+	msg_common_finish_title="Conversión del documento \"${file_name}\""
+	msg_common_finish_ok="Completado."
+	msg_common_finish_error="Ha ocurrido un error."
+
+	msg_insert_password_title="Insertar contraseña"
+	msg_insert_password_usr="Por favor, introduzca la contraseña de usuario para \"${file_name}\":"
+	msg_insert_password_own="Por favor, introduzca la contraseña principal para \"${file_name}\":"
+
+	msg_input_pages_range_title="Rango de páginas"
+	msg_input_pages_range="El rango se define con la siguiente sintaxis: PRIMERA-ULTIMA${new_line}PRIMERA e ULTIMA son, respectivamente, la primera e última página del rango.${new_line}Si desea referirse a la última página del documento, omita el número.${new_line}${new_line}Ejemplos:${new_line}  3 se procesará solo la página 3${new_line}  3- se procesarán le páginas desde la número 3 hasta la última${new_line}  5-8 se procesarán le páginas 5 a 8${new_line}  -8 se procesarán le páginas de la 1 a la 8${new_line}${new_line}Introduzca el rango de páginas a procesar:"
+
+	msg_dpi_title="Resolución, en DPI"
+	msg_dpi="Conversión de \"${file_name}\". Establecer resolución en DPI (por defecto 150):"
+
+	msg_options_title="Preferencias"
+	msg_options="Seleccione las opciones para la conversión de \"${file_name}\""
+	msg_options_color="generar un archivo de imagen PPM en color"
+	msg_options_gray="generar un archivo de imagen PGM en escala de grises"
+	msg_options_mono="generar un archivo de imagen PBM monocromo"
+
+	msg_images_root_name_title="Insertar prefijo para las imágenes"
+	msg_images_root_name="El nombre de las imágenes estará compuesto por un prefijo (sin espacios) seguido de un número progresivo (${file_name}-000.ppm, ${file_name}-001.ppm ...). Cambie el prefisso per le immagini o lascia il valore predefinito:"
+
+	msg_dest_dir="${base_file_name} (imágenes)"
+	msg_create_dir_error="¡No se puede crear il direttorio di destinazione per le immagini!"
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_pdfinfo_not_found_text="Программное обеспечение pdfinfo не найдено! Установите poppler-utils."

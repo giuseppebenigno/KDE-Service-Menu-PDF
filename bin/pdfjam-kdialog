@@ -112,6 +112,28 @@ load_language_it () {
 	msg_rotate_flip_finish_title="Riflessione del documento \"${base_file_name}\""
 }
 
+load_language_es () {
+	msg_common_software_not_found_title="Componente no encontrado"
+	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."
+	msg_common_pdfjam_not_found_text="¡No se ha trovato il software pdfjam! Por favor, instale texlive-extra-utils."
+	msg_common_action_not_found_text="La acción solicitada no está implementada."
+	msg_common_file_not_found="Archivo no encontrado."
+	msg_common_finish_ok="Completado."
+	msg_common_finish_error="Ha ocurrido un error."
+
+	msg_rotate_left_save_file_name=" (rotado a la izquierda)"
+	msg_rotate_left_finish_title="Rotación a la izquierda del documento \"${base_file_name}\""
+
+	msg_rotate_right_save_file_name=" (rotado a la derecha)"
+	msg_rotate_right_finish_title="Rotación a la derecha del documento \"${base_file_name}\""
+
+	msg_rotate_overturn_save_file_name=" (invertido)"
+	msg_rotate_overturn_finish_title="Inversión del documento \"${base_file_name}\""
+
+	msg_rotate_flip_save_file_name=" (reflejado)"
+	msg_rotate_flip_finish_title="Reflexión del documento \"${base_file_name}\""
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_pdfinfo_not_found_text="Программное обеспечение pdfinfo не найдено! Установите poppler-utils."

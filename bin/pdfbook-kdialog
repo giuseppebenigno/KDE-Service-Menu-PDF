@@ -60,16 +60,19 @@ load_language_fr () {
 	msg_common_finish_title="Terminée."
 }
 
-load_language_it () {
-	msg_common_software_not_found_title="Componente non trovato"
-	msg_common_pdfbook_not_found_text="Il software pdfbook non è stato trovato! Per favore, installa texlive-extra-utils."
-	msg_common_file_not_found="File non trovato."
-
-	msg_booklet_suffix="Opuscolo"
-	msg_booklet_finish_title="Rimpaginazione del documento \"${base_file_name}\""
-	msg_booklet_finish_ok="Completata."
-	msg_common_finish_error="Si è verificato un errore."
 	msg_common_finish_title="Fine"
+}
+
+load_language_es () {
+	msg_common_software_not_found_title="Componente no encontrado"
+	msg_common_pdfbook_not_found_text="¡No se ha encontrado el software pdfbook! Por favor, instale texlive-extra-utils."
+	msg_common_file_not_found="Archivo no encontrado."
+
+	msg_booklet_suffix="Folleto"
+	msg_booklet_finish_title="Repaginación del documento \"${base_file_name}\""
+	msg_booklet_finish_ok="Completado."
+	msg_common_finish_error="Ha ocurrido un error."
+	msg_common_finish_title="Fin"
 }
 
 load_language_ru () {

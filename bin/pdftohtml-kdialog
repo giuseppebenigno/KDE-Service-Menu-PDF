@@ -148,6 +148,37 @@ load_language_it () {
 	msg_save_file_title="Salva documento"
 }
 
+load_language_es () {
+	msg_common_software_not_found_title="Componente no encontrado"
+	msg_common_pdfinfo_not_found_text="¡No se ha encontrado el software pdfinfo! Por favor, instale poppler-utils."
+	msg_common_pdftohtml_not_found_text="¡No se ha trovato il software pdftohtml! Por favor, instale poppler-utils."
+	msg_common_action_not_found_text="La acción solicitada no está implementada."
+	msg_common_file_not_found="Archivo no encontrado."
+	msg_common_finish_title="Conversión del documento \"${file_name}\""
+	msg_common_finish_ok="Completado."
+	msg_common_finish_error="Ha ocurrido un error."
+
+	msg_insert_password_title="Insertar contraseña"
+	msg_insert_password_usr="Por favor, introduzca la contraseña de usuario:"
+	msg_insert_password_own="Por favor, introduzca la contraseña principal:"
+
+	msg_input_pages_range_title="Rango de páginas"
+	msg_input_pages_range="El rango se define con la siguiente sintaxis: PRIMERA-ULTIMA${new_line}PRIMERA e ULTIMA son, respectivamente, la primera e última página del rango.${new_line}Si desea referirse a la última página del documento, omita el número.${new_line}${new_line}Ejemplos:${new_line}  3 se procesará solo la página 3${new_line}  3- se procesarán le páginas desde la número 3 hasta la última${new_line}  5-8 se procesarán le páginas 5 a 8${new_line}  -8 se procesarán le páginas de la 1 a la 8${new_line}${new_line}Introduzca el rango de páginas a procesar:"
+
+	msg_options_title="Preferencias"
+	msg_options="Seleccione las opciones para la conversión de \"${file_name}\""
+	msg_options_replace_links="Sustituir los enlaces .pdf por .html"
+	msg_options_no_images="Ignorar imágenes"
+	msg_options_no_frames="No generar marcos (todo en una página)"
+	msg_options_force_hidden_text="Forzar extracción de texto oculto"
+	msg_options_no_merge="No unir párrafos"
+	msg_options_no_drm="Ignorar la configuración DRM (Digital Restrictions Management)"
+
+	msg_alert_overwrite_title="¿Sobrescribir todo?"
+	msg_alert_overwrite_text="¡Uno o más archivos de destino existen! ¿Sobrescribir todo?"
+	msg_save_file_title="Guardar documento"
+}
+
 load_language_ru () {
 	msg_common_software_not_found_title="Компонент не найден"
 	msg_common_pdfinfo_not_found_text="Программное обеспечение pdfinfo не найдено! Установите poppler-utils."
