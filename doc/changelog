@@ -1,8 +1,17 @@
 kde-service-menu-pdf (2.4) unstable; urgency=medium
 
-  * Added KDE 6 installation support
+  * Added KDE 6 (Plasma 6) installation support.
+  * Ported all scripts check from 'which' to 'command -v' for better portability.
+  * Fixed critical bug in pdfunite-kdialog: work_dir now correctly initialized from arguments.
+  * Fixed syntax error in pdfunite-kdialog (missing space in kdialog call).
+  * Fixed 'grep' syntax in pdfinfo-kdialog for reliable encrypted PDF detection.
+  * Improved localization: fixed missing window titles in notification popups for all languages.
+  * Corrected desktop file installation permissions to 644.
+  * Optimized uninstall script to correctly target Plasma 6 service menu paths.
+  * Added pdf-repaginate-new.desktop for improved PDF pagination options.
+  * Restructured project layout for cleaner Git management.
 
- -- Giuseppe Benigno <giuseppe.benigno@gmail.com>  Fri, 10 Oct 2025 16:21:24 +0200
+ -- Giuseppe Benigno <giuseppe.benigno@gmail.com>  Sat, 25 Apr 2026 21:10:00 +0200
 
 kde-service-menu-pdf (2.3) unstable; urgency=medium
 

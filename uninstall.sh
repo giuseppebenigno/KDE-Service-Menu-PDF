@@ -15,13 +15,13 @@ if [[ $EUID -eq 0 ]]; then
     echo "Uninstalling system-wide KDE service menu..."
 
     bin_dir="/usr/local/bin"
-    desktop_dir="/usr/share/kio/servicemenus/pdf"
+    desktop_dir="/usr/share/kio/servicemenus"
     doc_dir="/usr/share/doc/kde-service-menu-pdf"
 else
     echo "Uninstalling KDE service menu locally for user..."
 
     bin_dir="$HOME/.local/bin"
-    desktop_dir="$HOME/.local/share/kio/servicemenus/pdf"
+    desktop_dir="$HOME/.local/share/kio/servicemenus"
     doc_dir="$HOME/.local/share/doc/kde-service-menu-pdf"
 fi
 
@@ -41,14 +41,8 @@ done
 
 # Remove documentation
 echo "Removing documentation..."
-if [[ -d "$doc_dir" ]]; then
+if [ -d "$doc_dir" ]; then
     rm -rvf "$doc_dir"
-fi
-
-# Remove the pdf service menu directory if it's empty
-if [[ -d "$desktop_dir" ]] && [[ -z "$(ls -A "$desktop_dir")" ]]; then
-    echo "Removing empty directory: $desktop_dir"
-    rmdir -v "$desktop_dir"
 fi
 
 # Update KDE service cache
