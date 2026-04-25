@@ -250,8 +250,10 @@ load_language () {
 	load_language_en && [ "${lang}" != "en" ] && load_language_${lang}
 }
 
-lang=${LANGUAGE%%:*}
-type load_language_${lang} > /dev/null || lang='en'
+lang=${LANGUAGE:-$LANG}
+lang=${lang%%:*}
+lang=${lang%%_*}
+type load_language_${lang} > /dev/null 2>&1 || lang='en'
 load_language
 
 ################################################################################

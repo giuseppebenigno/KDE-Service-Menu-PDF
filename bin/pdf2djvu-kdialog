@@ -215,8 +215,10 @@ load_language () {
 	load_language_en && [ "${lang}" != "en" ] && load_language_${lang}
 }
 
-lang=${LANGUAGE%%:*}
-type load_language_${lang} > /dev/null || lang='en'
+lang=${LANGUAGE:-$LANG}
+lang=${lang%%:*}
+lang=${lang%%_*}
+type load_language_${lang} > /dev/null 2>&1 || lang='en'
 load_language
 
 ################################################################################
@@ -238,7 +240,7 @@ advanced () {
 
 	if [ ! "$options" ]; then
 		options=$("${kdialog_bin}" --title "${msg_options_title}" --checklist "${msg_options_text}" __monochrome "${msg_options_monochrome}" off __no-metadata "${msg_options_no_metadata}" off __no-hyperlinks "${msg_options_noHyperlinks}" off --separate-output) || exit 0
-		options=$(echo ${options} | sed 'y/_/-/')
+		options=$(echo "${options}" | sed 'y/_/-/')
 	fi
 
 	[ ! "$dpi" ] && { dpi=$("${kdialog_bin}" --title "${msg_png_dpi_title}" --inputbox "${msg_png_dpi_text}" "300") || exit 0; }

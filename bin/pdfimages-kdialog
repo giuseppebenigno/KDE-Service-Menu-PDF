@@ -220,8 +220,10 @@ load_language () {
 	load_language_en && [ "${lang}" != "en" ] && load_language_${lang}
 }
 
-lang=${LANGUAGE%%:*}
-type load_language_${lang} > /dev/null || lang='en'
+lang=${LANGUAGE:-$LANG}
+lang=${lang%%:*}
+lang=${lang%%_*}
+type load_language_${lang} > /dev/null 2>&1 || lang='en'
 load_language
 
 ################################################################################
@@ -244,11 +246,11 @@ checkIfProtected () {
 
 askPassword () {
 	password=$("${kdialog_bin}" --title "${msg_insert_password_title}" --password "${msg_insert_password_usr}") || exit 0
-	password=$(echo ${password} |grep '^.' |sed 's/^/-upw /')
+	password=$(echo "${password}" |grep '^.' |sed 's/^/-upw /')
 
 	if [ -z "${password}" ]; then
 		password=$("${kdialog_bin}" --title "${msg_insert_password_title}" --password "${msg_insert_password_own}") || exit 0
-		password=$(echo ${password} |grep '^.' |sed 's/^/-opw /')
+		password=$(echo "${password}" |grep '^.' |sed 's/^/-opw /')
 	fi
 
 	[ -z "${password}" ] && password=''

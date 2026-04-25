@@ -409,8 +409,10 @@ load_language () {
 	load_language_en && [ "${lang}" != "en" ] && load_language_${lang}
 }
 
-lang=${LANGUAGE%%:*}
-type load_language_${lang} > /dev/null || lang='en'
+lang=${LANGUAGE:-$LANG}
+lang=${lang%%:*}
+lang=${lang%%_*}
+type load_language_${lang} > /dev/null 2>&1 || lang='en'
 load_language
 
 ################################################################################
@@ -432,11 +434,11 @@ checkIfProtected () {
 
 askPassword () {
 	password=$("${kdialog_bin}" --title "${msg_insert_password_title}" --password "${msg_insert_password_usr}") || exit 0
-	password=$(echo ${password} |grep '^.' |sed 's/^/-upw /')
+	password=$(echo "${password}" |grep '^.' |sed 's/^/-upw /')
 
 	if [ -z "${password}" ]; then
 		password=$("${kdialog_bin}" --title "${msg_insert_password_title}" --password "${msg_insert_password_own}") || exit 0
-		password=$(echo ${password} |grep '^.' |sed 's/^/-opw /')
+		password=$(echo "${password}" |grep '^.' |sed 's/^/-opw /')
 	fi
 
 	[ -z "${password}" ] && password=''
@@ -455,10 +457,10 @@ selectpages () {
 	[ -z "${range}" ] && askRange || range=''
 
 	options=$("${kdialog_bin}" --title "${msg_options_title}" --checklist "${msg_options}" _noembt1 "${msg_options_1}" off _noembtt "${msg_options_2}" off _noembcidps "${msg_options_3}" off _noembcidtt "${msg_options_4}" off _expand "${msg_options_5}" on _noshrink "${msg_options_6}" off _nocenter "${msg_options_7}" off _duplex "${msg_options_8}" off --separate-output) || exit 0
-	options=$(echo ${options} | sed 'y/_/-/')
+	options=$(echo "${options}" | sed 'y/_/-/')
 
 	level_options=$("${kdialog_bin}" --title "${msg_level_options_title}" --radiolist "${msg_level_options}" _level1 "${msg_level_options_1}" off _level2 "${msg_level_options_2}" on _level3 "${msg_level_options_3}" off _level1sep "${msg_level_options_1sep}" off _level2sep "${msg_level_options_2sep}" off _level3sep "${msg_level_options_3sep}" off --separate-output) || exit 0
-	level_options=$(echo ${level_options} | sed 'y/_/-/')
+	level_options=$(echo "${level_options}" | sed 'y/_/-/')
 
 	[ $# -gt 1 ] && multi_selection="true" || unset multi_selection
 

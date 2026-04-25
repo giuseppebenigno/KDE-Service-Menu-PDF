@@ -283,8 +283,10 @@ load_language () {
 	load_language_en && [ "${lang}" != "en" ] && load_language_${lang}
 }
 
-lang=${LANGUAGE%%:*}
-type load_language_${lang} > /dev/null || lang='en'
+lang=${LANGUAGE:-$LANG}
+lang=${lang%%:*}
+lang=${lang%%_*}
+type load_language_${lang} > /dev/null 2>&1 || lang='en'
 load_language
 
 ################################################################################
@@ -307,11 +309,11 @@ checkIfProtected () {
 
 askPassword () {
 	password=$("${kdialog_bin}" --title "${msg_insert_password_title}" --password "${msg_insert_password_usr}") || exit 0
-	password=$(echo ${password} |grep '^.' |sed 's/^/-upw /')
+	password=$(echo "${password}" |grep '^.' |sed 's/^/-upw /')
 
 	if [ -z "${password}" ]; then
 		password=$("${kdialog_bin}" --title "${msg_insert_password_title}" --password "${msg_insert_password_own}") || exit 0
-		password=$(echo ${password} |grep '^.' |sed 's/^/-opw /')
+		password=$(echo "${password}" |grep '^.' |sed 's/^/-opw /')
 	fi
 
 	[ -z "${password}" ] && password=''
@@ -330,7 +332,7 @@ selectpages () {
 	[ -z "${range}" ] && askRange || range=''
 
 	options=$("${kdialog_bin}" --title "${msg_options_title}" --checklist "${msg_options}" _layout "${msg_options_layout}" on _htmlmeta "${msg_options_html}" off _nopgbrk "${msg_options_no_breaks}" off --separate-output) || exit 0
-	options=$(echo ${options} | sed 'y/_/-/')
+	options=$(echo "${options}" | sed 'y/_/-/')
 
 	[ $# -gt 1 ] && multi_selection="true" || unset multi_selection
 
