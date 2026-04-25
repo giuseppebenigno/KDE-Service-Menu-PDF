@@ -1,0 +1,19 @@
+# Backup and original structure
+old_structure_backup/
+
+# Archives and packages (should be moved to GitHub Releases)
+*.deb
+*.tar.gz
+*.tar.xz
+*.tar.bz2
+*.zip
+
+# Temporary files
+*~
+*.swp
+*.tmp
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
