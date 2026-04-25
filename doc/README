@@ -1,0 +1,49 @@
+The KDE 6 Service Menu PDF v.2.4
+----------------------------
+
+Here are various KDE 6 service menus for PDF documents
+
+Extract from PDF:
+- Images
+- Text
+- Embedded files
+
+Convert PDF to:
+- Optimize
+- PDF/A-1b
+- PDF/A-2b
+- DjVu
+- HTML
+- PNG
+- TIFF (FAX)
+- PostScript
+
+Repaginate PDF:
+- 2 pages per sheet
+- 4 pages per sheet
+- 6 pages per sheet
+- 8 pages per sheet
+- Custom pages per sheet
+- Booklet
+
+Tools for PDF:
+- Join selected PDF (alphabetic order)
+- Add another PDF to selected file
+-
+- Rotate left
+- Rotate right
+- Rotate overturn
+- Flip horizontal
+-
+- Extract range of pages
+- Extraxt all even pages
+- Extract all odd pages
+- Burst PDF pages
+-
+- Document information
+-
+- Print
+
+Enjoy
+
+ -- Giuseppe Benigno <giuseppe.benigno@gmail.com>  Fri, 10 Oct 2025 16:21:24 +0200
