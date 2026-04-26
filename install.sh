@@ -41,7 +41,7 @@ fi
 
 # Copy service menus
 echo "Copy service menus"
-install -vm 644 servicemenus/* "$desktop_dir/"
+install -vm 755 servicemenus/* "$desktop_dir/"
 
 # Copy documentation (maintaining structure)
 echo "Copy documentation"
