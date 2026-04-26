@@ -1,5 +1,10 @@
 kde-service-menu-pdf (2.5) unstable; urgency=medium
 
+  * Unified all pdfjam-based tools (rotate, n-up, booklet) into a single 'pdfjam-kdialog' script.
+  * Updated core logic to use modern 'pdfjam' command, fixing compatibility with recent TeX Live versions.
+  * Cleaned up legacy 'pdfnup-kdialog' and 'pdfbook-kdialog' scripts.
+  * Fixed Portuguese translation mix-up (Italian words in pt locale).
+  * Updated 'pdf-repaginate.desktop' to use the unified script actions.
   * Hardened dependency checks: scripts now strictly exit if required binaries are missing.
   * Security: removed unsafe 'eval' usage and replaced with secure 'case' statements.
   * Improved locale detection: more reliable fallback ($LANGUAGE:-$LANG) and silenced stderr.
@@ -10,7 +15,7 @@ kde-service-menu-pdf (2.5) unstable; urgency=medium
   * Refactored variable handling with consistent double-quoting across all scripts.
   * Cleaned up code: removed unused variables and fixed indentation.
 
- -- Giuseppe Benigno <giuseppe.benigno@gmail.com>  Sat, 25 Apr 2026 23:25:00 +0200
+ -- Giuseppe Benigno <giuseppe.benigno@gmail.com>  Sun, 26 Apr 2026 10:35:00 +0200
 
 kde-service-menu-pdf (2.4) unstable; urgency=medium
 
@@ -223,4 +228,3 @@ konq-pdf (0.1.0) unstable; urgency=medium
   * First version (for KDE3)
 
  -- Giuseppe Benigno <giuseppe.benigno@gmail.com>  Sun, 04 Nov 2007 11:42:07 +0200
-
