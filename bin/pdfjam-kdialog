@@ -41,6 +41,19 @@ load_language_de () {
 
 	msg_rotate_flip_save_file_name=" (Umdrehen)"
 	msg_rotate_flip_finish_title="Dokument kippen \"${base_file_name}\""
+
+	msg_nup_custom_title="Eigene Aufteilung für \"${base_file_name}\""
+	msg_nup_custom="Neue Seitenaufteilung für \"${base_file_name}\" (Spalten X Zeilen):"
+	msg_nup_frames_title="Rahmen Einstellungen für \"${base_file_name}\""
+	msg_nup_frames="Wollen Sie einen Rahmen um jede Seite von \"${base_file_name}\"?"
+	msg_nup_frames_no="Nein"
+	msg_nup_frames_yes="Ja"
+	msg_nup_save_file_title="Dokument speichern"
+	msg_nup_finish_title="Umwandeln von Dokument \"${file_name}\""
+
+	msg_booklet_suffix="Broschüre"
+	msg_booklet_finish_title="Neugestaltung des Dokuments \"${base_file_name}\""
+	msg_booklet_finish_ok="Fertig."
 }
 
 load_language_en () {
@@ -63,6 +76,19 @@ load_language_en () {
 
 	msg_rotate_flip_save_file_name=" (flipped)"
 	msg_rotate_flip_finish_title="Flipping document \"${base_file_name}\""
+
+	msg_nup_custom_title="Custom \"N-upped\" of \"${base_file_name}\""
+	msg_nup_custom="Set new proportions for \"${base_file_name}\" (columns X row):"
+	msg_nup_frames_title="Frames preference for \"${base_file_name}\""
+	msg_nup_frames="Do you want frames for every pages of \"${base_file_name}\"?"
+	msg_nup_frames_no="No"
+	msg_nup_frames_yes="Yes"
+	msg_nup_save_file_title="Save document"
+	msg_nup_finish_title="Conversion of document \"${file_name}\""
+
+	msg_booklet_suffix="Booklet"
+	msg_booklet_finish_title="Repagination of the \"${base_file_name}\" document"
+	msg_booklet_finish_ok="Done."
 }
 
 load_language_fr () {
@@ -85,6 +111,19 @@ load_language_fr () {
 
 	msg_rotate_flip_save_file_name=" (pour retourner)"
 	msg_rotate_flip_finish_title="Retourner le document \"${base_file_name}\""
+
+	msg_nup_custom_title="Conversion personalisée du \"${base_file_name}\""
+	msg_nup_custom="Proportions (colonnes X lignes):"
+	msg_nup_frames_title="Bordures du \"${base_file_name}\""
+	msg_nup_frames="Voulez-vous imprimer des bordures pour chaques page ?"
+	msg_nup_frames_no="Non"
+	msg_nup_frames_yes="Oui"
+	msg_nup_save_file_title="Enregistrer le document sous"
+	msg_nup_finish_title="Conversion du document \"${file_name}\""
+
+	msg_booklet_suffix="Livret"
+	msg_booklet_finish_title="Repagination du document \"${base_file_name}\""
+	msg_booklet_finish_ok="Terminé."
 }
 
 load_language_it () {
@@ -107,6 +146,19 @@ load_language_it () {
 
 	msg_rotate_flip_save_file_name=" (riflesso)"
 	msg_rotate_flip_finish_title="Riflessione del documento \"${base_file_name}\""
+
+	msg_nup_custom_title="Rimpaginazione personalizzata di \"${base_file_name}\""
+	msg_nup_custom="Imposta le nuove proporzioni per \"${base_file_name}\" (colonne X righe):"
+	msg_nup_frames_title="Preferenza bordi per \"${base_file_name}\""
+	msg_nup_frames="Vuoi i bordi per ogni pagina di \"${base_file_name}\"?"
+	msg_nup_frames_no="No"
+	msg_nup_frames_yes="Si"
+	msg_nup_save_file_title="Salva documento rimpaginato"
+	msg_nup_finish_title="Rimpaginazione del documento \"${file_name}\""
+
+	msg_booklet_suffix="Opuscolo"
+	msg_booklet_finish_title="Rimpaginazione del documento \"${base_file_name}\""
+	msg_booklet_finish_ok="Conclusa."
 }
 
 load_language_pt () {
@@ -129,6 +181,19 @@ load_language_pt () {
 
 	msg_rotate_flip_save_file_name=" (espelhado)"
 	msg_rotate_flip_finish_title="Espelhar o documento \"${base_file_name}\""
+
+	msg_nup_custom_title="Conversão personalizada do \"${base_file_name}\""
+	msg_nup_custom="Proporção (colunas X linhas):"
+	msg_nup_frames_title="Molduras do \"${base_file_name}\""
+	msg_nup_frames="Deseja adicionar molduras a todas as páginas?"
+	msg_nup_frames_no="Não"
+	msg_nup_frames_yes="Sim"
+	msg_nup_save_file_title="Guardar ficheiro"
+	msg_nup_finish_title="Converter o documento \"${file_name}\""
+
+	msg_booklet_suffix="Livreto"
+	msg_booklet_finish_title="Repaginação do documento \"${base_file_name}\""
+	msg_booklet_finish_ok="Concluído."
 }
 
 load_language_pl () {
@@ -151,6 +216,19 @@ load_language_pl () {
 
 	msg_rotate_flip_save_file_name=" (odbity)"
 	msg_rotate_flip_finish_title="Odbicie lustrzane dokumentu \"${base_file_name}\""
+
+	msg_nup_custom_title="Niestandardowa konwersja \"${base_file_name}\""
+	msg_nup_custom="Proporcje (kolumny X wiersze):"
+	msg_nup_frames_title="Ramki do \"${base_file_name}\""
+	msg_nup_frames="Czy chcesz dodać ramki do każdej strony?"
+	msg_nup_frames_no="Nie"
+	msg_nup_frames_yes="Tak"
+	msg_nup_save_file_title="Zapisz plik"
+	msg_nup_finish_title="Konwersja dokumentu \"${file_name}\""
+
+	msg_booklet_suffix="Broszura"
+	msg_booklet_finish_title="Paginacja dokumentu \"${base_file_name}\""
+	msg_booklet_finish_ok="Zakończono."
 }
 
 load_language_es () {
@@ -173,6 +251,19 @@ load_language_es () {
 
 	msg_rotate_flip_save_file_name=" (reflejado)"
 	msg_rotate_flip_finish_title="Reflexión del documento \"${base_file_name}\""
+
+	msg_nup_custom_title="Repaginación personalizada de \"${base_file_name}\""
+	msg_nup_custom="Establecer nuevas proporciones para \"${base_file_name}\" (columnas X filas):"
+	msg_nup_frames_title="Preferencia de bordes para \"${base_file_name}\""
+	msg_nup_frames="¿Desea bordes para cada página de \"${base_file_name}\"?"
+	msg_nup_frames_no="No"
+	msg_nup_frames_yes="Sí"
+	msg_nup_save_file_title="Guardar documento repaginado"
+	msg_nup_finish_title="Repaginación del documento \"${file_name}\""
+
+	msg_booklet_suffix="Folleto"
+	msg_booklet_finish_title="Repaginación del documento \"${base_file_name}\""
+	msg_booklet_finish_ok="Completado."
 }
 
 load_language_fa () {
@@ -195,6 +286,19 @@ load_language_fa () {
 
 	msg_rotate_flip_save_file_name=" (انعکاس)"
 	msg_rotate_flip_finish_title="انعکاس سند \"${base_file_name}\""
+
+	msg_nup_custom_title="تبدیل سفارشی \"${base_file_name}\""
+	msg_nup_custom="نسبت (ستون‌ها X سطرها):"
+	msg_nup_frames_title="قاب‌های \"${base_file_name}\""
+	msg_nup_frames="آیا می‌خواهید به هر صفحه قاب اضافه کنید؟"
+	msg_nup_frames_no="خیر"
+	msg_nup_frames_yes="بله"
+	msg_nup_save_file_title="ذخیره فایل"
+	msg_nup_finish_title="تبدیل سند \"${file_name}\""
+
+	msg_booklet_suffix="جزوه"
+	msg_booklet_finish_title="صفحه‌بندی مجدد سند \"${base_file_name}\""
+	msg_booklet_finish_ok="تکمیل شد."
 }
 
 load_language_ru () {
@@ -217,6 +321,89 @@ load_language_ru () {
 
 	msg_rotate_flip_save_file_name=" (Сделать сальто)"
 	msg_rotate_flip_finish_title="Перевернуть документ \"${base_file_name}\""
+
+	msg_nup_custom_title="Пользовательская нумерация страниц \"${base_file_name}\""
+	msg_nup_custom="Установить новые пропорции (столбцы X строки) для \"${base_file_name}\" :"
+	msg_nup_frames_title="Предпочитаемые кромки для \"${base_file_name}\""
+	msg_nup_frames="Вы хотите кромки для каждой страницы \"${base_file_name}\"?"
+	msg_nup_frames_no="Нет"
+	msg_nup_frames_yes="Да"
+	msg_nup_save_file_title="Сохранить документ"
+	msg_nup_finish_title="Преобразование документа \"${file_name}\""
+
+	msg_booklet_suffix="буклет"
+	msg_booklet_finish_title="Перепечатка документа \"${base_file_name}\""
+	msg_booklet_finish_ok="Готово."
+}
+
+load_language_sr () {
+	msg_common_software_not_found_title="Компонента није пронађена"
+	msg_common_pdfinfo_not_found_text="Софтвер pdfinfo није пронађен! Молим вас, инсталирајте poppler-utils."
+	msg_common_pdfjam_not_found_text="Софтвер pdfjam није пронађен! Молимо вас, инсталирајте texlive-extra-utils."
+	msg_common_action_not_found_text="Затражена акција није имплементирана."
+	msg_common_file_not_found="Фајл није пронађен"
+	msg_common_finish_ok="Готова."
+	msg_common_finish_error="Дошло је до грешке."
+
+	msg_rotate_left_save_file_name=" (ротирано улево)"
+	msg_rotate_left_finish_title="Ротација документа улево \"${base_file_name}\""
+
+	msg_rotate_right_save_file_name=" (ротирано удесно)"
+	msg_rotate_right_finish_title="Ротација документа удесно \"${base_file_name}\""
+
+	msg_rotate_overturn_save_file_name=" (преврнуто)"
+	msg_rotate_overturn_finish_title="Превртање документа \"${base_file_name}\""
+
+	msg_rotate_flip_save_file_name=" (пресликано)"
+	msg_rotate_flip_finish_title="Хоризонтално пресликавање документа \"${base_file_name}\""
+
+	msg_nup_custom_title="Персонализована конверзија документа"
+	msg_nup_custom="Пропорције (врсте X редови):"
+	msg_nup_frames_title="Оквири"
+	msg_nup_frames="Да ли желите оквире за све странице?"
+	msg_nup_frames_no="Не"
+	msg_nup_frames_yes="Да"
+	msg_nup_save_file_title="Сачувајте документ"
+	msg_nup_finish_title="Конверзија документа \"${file_name}\""
+
+	msg_booklet_suffix="Брошура"
+	msg_booklet_finish_title="Конверзија документа \"${base_file_name}\""
+	msg_booklet_finish_ok="Готова."
+}
+
+load_language_srLatn () {
+	msg_common_software_not_found_title="Komponenta nije pronađena"
+	msg_common_pdfinfo_not_found_text="Software pdfinfo not found! Molimo, instalirajte poppler-utils."
+	msg_common_pdfjam_not_found_text="Softver pdfjam nije pronađen! Molimo instalirajte texlive-extra-utils."
+	msg_common_action_not_found_text="Zatražena akcija nije implementirana."
+	msg_common_file_not_found="Datoteka nije pronađena."
+	msg_common_finish_ok="Gotova."
+	msg_common_finish_error="Došlo je do greške."
+
+	msg_rotate_left_save_file_name=" (rotirano ulevo)"
+	msg_rotate_left_finish_title="Rotacija dokumenta ulevo \"${base_file_name}\""
+
+	msg_rotate_right_save_file_name=" (rotirano udesno)"
+	msg_rotate_right_finish_title="Rotacija dokumenta udesno \"${base_file_name}\""
+
+	msg_rotate_overturn_save_file_name=" (prevrnuto)"
+	msg_rotate_overturn_finish_title="Prevrtanje dokumenta \"${base_file_name}\""
+
+	msg_rotate_flip_save_file_name=" (preslikano)"
+	msg_rotate_flip_finish_title="Horizontalno preslikavanje dokumenta \"${base_file_name}\""
+
+	msg_nup_custom_title="Personalizovana konverzija dokumenta"
+	msg_nup_custom="Proporcije (vrste X redovi):"
+	msg_nup_frames_title="Okviri"
+	msg_nup_frames="Da li želite okvire za sve stranice?"
+	msg_nup_frames_no="Ne"
+	msg_nup_frames_yes="Da"
+	msg_nup_save_file_title="Sačuvajte dokument"
+	msg_nup_finish_title="Konverzija dokumenta \"${file_name}\""
+
+	msg_booklet_suffix="Booklet"
+	msg_booklet_finish_title="Konverzija dokumenta \"${base_file_name}\""
+	msg_booklet_finish_ok="Gotova."
 }
 
 load_language () {
@@ -236,15 +423,21 @@ load_language
 
 help () {
 	echo
-	echo "USE:\t\t${0##*/} action files"
+	echo "USE:\t\t${0##*/} action [ratio] files"
 	echo
-	echo "action:\t\tleft, right, overturn, flip"
+	echo "action:\t\tleft, right, overturn, flip, nup, booklet"
+	echo "ratio:\t\tonly for nup (e.g. 2x1, 2x2, custom)"
 	echo "files:\t\tfile1 file2 ..."
 	echo
-	echo "example:	${0##*/} left /home/user/file1.pdf /home/user/file2.pdf"
+	echo "example:	${0##*/} left /home/user/file1.pdf"
+	echo "example:	${0##*/} nup 2x1 /home/user/file1.pdf"
 	echo
 	exit 0
 }
+
+################################################################################
+## ROTATION FUNCTIONS
+################################################################################
 
 ## Rotate to left one or many documents.
 left () {
@@ -327,8 +520,83 @@ flip () {
 }
 
 ################################################################################
+## REPAGINATION FUNCTIONS (N-UP)
+################################################################################
 
-[ "${1}" = "-h" ] || [ "${1}" = "--help" ] || [ ${#} -lt 2 ] && help
+run_nup () {
+	with_frame=$("${kdialog_bin}" --title "${msg_nup_frames_title}" --radiolist "${msg_nup_frames}" false "${msg_nup_frames_no}" on true "${msg_nup_frames_yes}" off) || exit 0
+
+	output_file_name="${work_dir}/${base_file_name} ${nup}.pdf"
+	if [ -e "${output_file_name}" ]; then
+		output_file_name=$("${kdialog_bin}" --title "${msg_nup_save_file_title}" --getsavefilename "${output_file_name}" application/pdf) || exit 0
+	fi
+
+	msg=$("${pdfjam_bin}" "${input}" --nup ${nup} ${orientation} --frame ${with_frame} --outfile "${output_file_name}" 2>&1) && \
+	"${kdialog_bin}" --icon page-4sides --title "${msg_nup_finish_title}" --passivepopup "${msg_common_finish_ok}" 5 || \
+	{ "${kdialog_bin}" --title "${msg_nup_finish_title}" --detailederror "${msg_common_finish_error}"  "${msg}"; exit 2; }
+}
+
+ask_custom_nup () {
+	nup=$("${kdialog_bin}" --title "${msg_nup_custom_title}" --inputbox "${msg_nup_custom}" "2x1") || exit 0
+}
+
+nup () {
+	nup="${1}"
+	shift
+	for input in "${@}"; do
+		work_dir="${input%/*}" && [ ! -d "${work_dir}" ] && work_dir="$(pwd)"
+		file_name="${input##*/}"
+		base_file_name="${file_name%.*}"
+
+		## Reload language strings with current variables
+		load_language
+
+	    size=$(${pdfinfo_bin} "${input}" | grep "^Page size:" | sed "s/^.* \([[:digit:]]*\) x \([[:digit:]]*\).*$/\1x\2/") || exit 3
+		size=$(echo "${size}" | sed "s/\.[[:digit:]]*//g" | sed "s/[^[[:digit:]]*]*:[[:blank:]]*//")
+	    width=$(echo "${size}" | sed 's/\([[:digit:]]*\)[[:blank:]]*x.*/\1/g')
+	    height=$(echo "${size}" | sed 's/.*x[[:blank:]]*\([[:digit:]]*\).*/\1/g')
+
+		[ "${nup}" = "custom" ] && ask_custom_nup
+
+		columns=${nup%x*}
+		lines=${nup##*x}
+		[ ${width} -ge ${height} ] && nup_calc="${lines}x${columns}" || nup_calc="${nup}"
+		[ "$((${width}*${columns}))" -ge "$((${height}*${lines}))" ] && orientation="--landscape" || orientation="--no-landscape"
+
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_nup_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+		
+		## Store calculated nup back to nup variable for run_nup
+		original_nup="${nup}"
+		nup="${nup_calc}"
+		run_nup "${input}"
+		nup="${original_nup}"
+	done
+}
+
+################################################################################
+## BOOKLET FUNCTIONS
+################################################################################
+
+booklet () {
+	for input in "${@}"; do
+		work_dir="${input%/*}" && [ ! -d "${work_dir}" ] && work_dir="$(pwd)"
+		file_name="${input##*/}"
+		base_file_name="${file_name%.*}"
+
+		## Reload language strings with current variables
+		load_language
+
+		suffix="${msg_booklet_suffix}"
+
+		[ ! -f "${work_dir}/${file_name}" ] && "${kdialog_bin}" --title "${msg_booklet_finish_title}" --passivepopup "${msg_common_file_not_found}" 5 && continue
+
+		msg=$("${pdfjam_bin}" --booklet true --suffix "${suffix}" "${input}" 2>&1) && \
+		"${kdialog_bin}" --icon viewpdf --title "${msg_booklet_finish_title}" --passivepopup "${msg_booklet_finish_ok}" 5 || \
+		{ "${kdialog_bin}" --title "${msg_booklet_finish_title}" --detailederror "${msg_common_finish_error}" "${msg}"; exit 2; }
+	done
+}
+
+################################################################################
 
 kdialog_bin=$(command -v kdialog)
 [ -z "${kdialog_bin}" ] && echo "kdialog not found!" && exit 1
