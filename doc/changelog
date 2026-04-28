@@ -14,8 +14,9 @@ kde-service-menu-pdf (2.5) unstable; urgency=medium
   * Fixed Italian text fragments leaked into Spanish (es) localization.
   * Refactored variable handling with consistent double-quoting across all scripts.
   * Cleaned up code: removed unused variables and fixed indentation.
+  * Updated README.md with the list of all supported languages (EN, IT, ES, FR, DE, PT, PL, GL, RU, FA).
 
- -- Giuseppe Benigno <giuseppe.benigno@gmail.com>  Sun, 26 Apr 2026 10:35:00 +0200
+ -- Giuseppe Benigno <giuseppe.benigno@gmail.com>  Tue, 28 Apr 2026 17:10:00 +0200
 
 kde-service-menu-pdf (2.4) unstable; urgency=medium
 

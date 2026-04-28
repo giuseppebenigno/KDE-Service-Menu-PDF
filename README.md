@@ -29,6 +29,18 @@ A powerful and comprehensive KDE Plasma 6 Service Menu for advanced PDF operatio
 *   **Info**: View detailed document information.
 *   **Print**: Quick print directly from the context menu.
 
+### 🌍 Supported Languages
+*   English (Default)
+*   Italian (italiano)
+*   Spanish (español)
+*   French (français)
+*   German (Deutsch)
+*   Portuguese (português)
+*   Polish (polski)
+*   Galician (galego)
+*   Russian (русский)
+*   Persian (فارسی)
+
 ## 📋 Requirements
 
 To use all features, ensure the following tools are installed:
