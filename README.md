@@ -2,7 +2,7 @@
 
 A powerful and comprehensive KDE Plasma 6 Service Menu for advanced PDF operations directly from Dolphin or Konqueror.
 
-![Version](https://img.shields.io/badge/version-2.5-blue)
+![Version](https://img.shields.io/badge/version-2.5.1-blue)
 ![License](https://img.shields.io/badge/license-GPL--3-green)
 
 ## 🌟 Features
@@ -31,15 +31,15 @@ A powerful and comprehensive KDE Plasma 6 Service Menu for advanced PDF operatio
 
 ### 🌍 Supported Languages
 *   English (Default)
-*   Italian (italiano)
-*   Spanish (español)
 *   French (français)
-*   German (Deutsch)
-*   Portuguese (português)
-*   Polish (polski)
 *   Galician (galego)
-*   Russian (русский)
+*   German (Deutsch)
+*   Italian (italiano)
 *   Persian (فارسی)
+*   Polish (polski)
+*   Portuguese (português)
+*   Russian (русский)
+*   Spanish (español)
 
 ## 📋 Requirements
 
@@ -54,7 +54,7 @@ To use all features, ensure the following tools are installed:
 
 ### Local Installation (Recommended)
 ```bash
-git clone https://github.com/yourusername/kde-service-menu-pdf.git
+git clone https://github.com/giuseppebenigno/kde-service-menu-pdf.git
 cd kde-service-menu-pdf
 ./install.sh
 ```
@@ -70,10 +70,13 @@ sudo ./install.sh
 ```
 
 ## 📄 License
+Copyright (C) 2007-2026 Giuseppe Benigno
+
 This project is licensed under the GPL-3 License - see the [doc/copyright](doc/copyright) file for details.
 
 ## ✉️ Contact
-**Giuseppe Benigno** - [giuseppe.benigno@gmail.com](mailto:giuseppe.benigno@gmail.com)
+**Giuseppe Benigno** - [giuseppe.benigno@gmail.com](mailto:giuseppe.benigno@gmail.com)  
+**Project Website**: [https://github.com/giuseppebenigno/kde-service-menu-pdf](https://github.com/giuseppebenigno/kde-service-menu-pdf)
 
 ---
 *Maintained since 2007 for KDE 3, 4, 5, and now 6.*

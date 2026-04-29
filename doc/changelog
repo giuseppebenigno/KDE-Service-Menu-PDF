@@ -1,3 +1,13 @@
+kde-service-menu-pdf (2.5.1) unstable; urgency=medium
+
+  * Updated README.md: sorted supported languages alphabetically.
+  * Updated README.md: added explicit copyright notice.
+  * Updated README.md: fixed GitHub repository URL (removed 'yourusername' placeholder).
+  * Added doc/README.txt: a plain text version of the main README.
+  * Added project website URL to contact information in both README files.
+
+ -- Giuseppe Benigno <giuseppe.benigno@gmail.com>  Wed, 29 Apr 2026 14:52:00 +0200
+
 kde-service-menu-pdf (2.5) unstable; urgency=medium
 
   * Unified all pdfjam-based tools (rotate, n-up, booklet) into a single 'pdfjam-kdialog' script.
