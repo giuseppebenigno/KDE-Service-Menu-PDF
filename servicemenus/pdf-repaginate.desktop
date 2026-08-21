@@ -1,5 +1,5 @@
 #
-# 	Part of kde-service-menu-pdf Version 2.5.1
+# 	Part of kde-service-menu-pdf Version 2.5.2
 # 	Copyright (C) 2007-2026 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
 #
 # 	This program is free software: you can redistribute it and/or modify
@@ -17,23 +17,24 @@
 #
 
 [Desktop Entry]
+Icon=application-pdf
 Type=Service
-ServiceTypes=KonqPopupMenu/Plugin
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
 MimeType=application/pdf;
 Actions=nup_2x1;nup_2x2;nup_2x3;nup_2x4;nup_custom;_SEPARATOR_;booklet;
 Name=PDF Repaginate service menu
-X-KDE-Submenu=Repaginate
-X-KDE-Submenu[de]=Seiten pro Blatt
-X-KDE-Submenu[es]=Repaginar
-X-KDE-Submenu[fr]=Repaginer
-X-KDE-Submenu[gl]=Repaginar
-X-KDE-Submenu[it]=Rimpagina
-X-KDE-Submenu[pt]=Repaginar
-X-KDE-Submenu[pl]=Paginacja
-X-KDE-Submenu[sr]=Repaginate
-X-KDE-Submenu[sr@Latn]=Repaginate
-X-KDE-Submenu[ru]=Разбивка на страницы
-X-KDE-Submenu[fa]=صفحه‌بندی مجدد
+#X-KDE-Submenu=Repaginate
+#X-KDE-Submenu[de]=Seiten pro Blatt
+#X-KDE-Submenu[es]=Repaginar
+#X-KDE-Submenu[fr]=Repaginer
+#X-KDE-Submenu[gl]=Repaginar
+#X-KDE-Submenu[it]=Rimpagina
+#X-KDE-Submenu[pt]=Repaginar
+#X-KDE-Submenu[pl]=Paginacja
+#X-KDE-Submenu[sr]=Repaginate
+#X-KDE-Submenu[sr@Latn]=Repaginate
+#X-KDE-Submenu[ru]=Разбивка на страницы
+#X-KDE-Submenu[fa]=صفحه‌بندی مجدد
 
 [Desktop Action nup_2x1]
 Icon=page-2sides

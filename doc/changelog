@@ -1,3 +1,13 @@
+kde-service-menu-pdf (2.5.2) unstable; urgency=medium
+
+  * Temporary workaround for KDE Frameworks KIO (version 6.29) bug (Bug 524239): commented out
+    X-KDE-Submenu and restored _SEPARATOR_ to ensure service menus remain
+    visible in Dolphin on Plasma 6.7.x until the upstream fix is released.
+  * Added top-level Icon=application-pdf to all .desktop files
+  * Renamed ServiceTypes to X-KDE-ServiceTypes for modern compliance
+
+ -- Giuseppe Benigno <giuseppe.benigno@gmail.com>  Fri, 21 Aug 2026 18:00:00 +0200
+
 kde-service-menu-pdf (2.5.1) unstable; urgency=medium
 
   * Updated README.md: sorted supported languages alphabetically.

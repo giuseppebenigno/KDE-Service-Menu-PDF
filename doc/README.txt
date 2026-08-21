@@ -2,7 +2,7 @@ KDE Service Menu PDF (Plasma 6)
 
 A powerful and comprehensive KDE Plasma 6 Service Menu for advanced PDF operations directly from Dolphin or Konqueror.
 
-Version: 2.5.1
+Version: 2.5.2
 License: GPL-3
 
 Features

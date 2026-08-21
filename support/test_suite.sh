@@ -7,7 +7,7 @@ GREEN='\033[0;32m'
 NC='\033[0m' # No Color
 
 echo "===================================================="
-echo "   KDE Service Menu PDF - Test Suite v2.5.1"
+echo "   KDE Service Menu PDF - Test Suite v2.5.2"
 echo "===================================================="
 echo
 

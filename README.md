@@ -2,10 +2,14 @@
 
 A powerful and comprehensive KDE Plasma 6 Service Menu for advanced PDF operations directly from Dolphin or Konqueror.
 
-![Version](https://img.shields.io/badge/version-2.5.1-blue)
+![Version](https://img.shields.io/badge/version-2.5.2-blue)
 ![License](https://img.shields.io/badge/license-GPL--3-green)
 
-## 🌟 Features
+
+> **⚠️ IMPORTANT NOTICE FOR PLASMA 6.7.x USERS**
+> Due to an upstream bug in KDE Frameworks KIO (version 6.29) ([Bug 524239](https://bugs.kde.org/show_bug.cgi?id=524239)), using `X-KDE-Submenu` hides the entire service menu in Dolphin. 
+> As a temporary workaround in version 2.5.2, submenus have been disabled and all actions are shown directly in the root context menu using legacy separators. This will be reverted back to a cleaner submenu structure once the KIO fix is distributed.
+\n## 🌟 Features
 
 ### 📄 Extract from PDF
 *   **Images**: Extract all images from the document.

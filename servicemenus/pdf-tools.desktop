@@ -1,5 +1,5 @@
 #
-# 	Part of kde-service-menu-pdf Version 2.5.1
+# 	Part of kde-service-menu-pdf Version 2.5.2
 # 	Copyright (C) 2007-2026 Giuseppe Benigno <giuseppe.benigno(at)gmail.com>
 #
 # 	This program is free software: you can redistribute it and/or modify
@@ -17,18 +17,18 @@
 #
 
 [Desktop Entry]
+Icon=application-pdf
 Type=Service
-ServiceTypes=KonqPopupMenu/Plugin
+X-KDE-ServiceTypes=KonqPopupMenu/Plugin
 MimeType=application/pdf;
-Icon=preferences-system
 Actions=merge;add;_SEPARATOR_;extract_range;extract_odd;extract_even;burst;_SEPARATOR_;rotate_left;rotate_right;overturn;flip;_SEPARATOR_;info;_SEPARATOR_;print
 Name=PDF Tools service menu
-X-KDE-Submenu=Tools
-X-KDE-Submenu[es]=Herramientas
-X-KDE-Submenu[it]=Strumenti
-X-KDE-Submenu[pt]=Ferramentas
-X-KDE-Submenu[pl]=Narzędzia
-X-KDE-Submenu[fa]=ابزارها
+#X-KDE-Submenu=Tools
+#X-KDE-Submenu[es]=Herramientas
+#X-KDE-Submenu[it]=Strumenti
+#X-KDE-Submenu[pt]=Ferramentas
+#X-KDE-Submenu[pl]=Narzędzia
+#X-KDE-Submenu[fa]=ابزارها
 
 [Desktop Action merge]
 Icon=list-add
